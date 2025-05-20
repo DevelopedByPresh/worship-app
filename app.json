@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "my-worsship",
-    "slug": "my-worsship",
+    "name": "worsship",
+    "slug": "worsship",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
