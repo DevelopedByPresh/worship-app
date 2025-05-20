@@ -1,0 +1,1834 @@
+
+
+import { StatusBar } from 'expo-status-bar';
+
+import {View, Alert, Pressable, TextInput, ScrollView,   Modal,  Button,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
+
+import { useNavigation} from '@react-navigation/native';
+
+import React, {useState, useEffect, useRef} from 'react'
+
+
+import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
+import CheckBox from 'react-native-check-box'
+
+
+
+import Icon from 'react-native-vector-icons/MaterialIcons'
+import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons'
+import Icon3 from 'react-native-vector-icons/FontAwesome5'
+import Icon4 from 'react-native-vector-icons/FontAwesome'
+
+
+import LottieView from 'lottie-react-native';
+
+import finger from "../../images/finger.json"
+
+import Biometrics from 'react-native-biometrics';
+
+import ReactNativeBiometrics from 'react-native-biometrics';
+
+import * as LocalAuthentication from 'expo-local-authentication'
+
+
+
+
+const AgeCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+const JourneyCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+
+const ExperienceCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+const ChurchStyleCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+
+const DenominationCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     {/* <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} /> */}
+     <Text style={{fontSize:scale(8), fontWeight:900, color:isChecked ? 'white' :'black' }}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+const OftenCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+
+const LanguageCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     {/* <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} /> */}
+     <Text style={{fontSize:scale(9), fontWeight:900, color:isChecked ? 'white' :'black' }}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+const CommunityCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     {/* <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} /> */}
+     <Text style={{fontSize:scale(8), fontWeight:900, color:isChecked ? 'white' :'black' }}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+
+
+const ReminderCheckbox = ({ label, isChecked, onCheck }) => (
+  <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
+    <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+
+     <Icon name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
+     <Text style={styles.label}>{label}</Text>
+    </View>
+  
+  </TouchableOpacity>
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, screenWidth }) => (
+    
+         
+
+    <View style={{flex:1, marginTop:scale(60),  width:screenWidth -40,  }}>
+
+      <Text onPress={()=>navigation.navigate('SignUp')} style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('SignUp')}/>
+      </Text>
+  
+
+    <View style={{ paddingHorizontal:scale(20), marginTop:scale(25), width:screenWidth -40, }}>
+    <Text style={{fontSize:scale(12), fontWeight:800}}>Tell us a little About you.</Text>
+    <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Age range?</Text>
+    <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>We need this for better Personalization for Worsship </Text>
+    <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>content and Recommendation.</Text>
+    </View>
+
+<View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+
+    {options.map((option) => (
+    <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheck(option)}  key={option}  >
+                <View key={option}
+                
+                style={{
+                  height: scale(50),
+                  width:scale(270),
+                  backgroundColor: 'transparent',
+                  marginTop:30,
+                  borderWidth:0.7,
+                  borderColor: selectedOption ===option ? '#2B04DB' : 'gray',
+                  borderRadius:10,
+                  justifyContent:'center',
+                  paddingLeft:scale(20),
+                  textAlign:'center',
+                }}
+                
+                onPress={() => handleCheck(option)} >
+                      <AgeCheckbox 
+                        key={option}
+                        label={option}
+                        isChecked={selectedOption === option}
+                        onCheck={()=>handleCheck(option)}
+                        />   
+                  </View>
+                  
+
+                  </TouchableOpacity>
+                  
+                   ))}
+
+</View>
+
+
+
+                   <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
+                        
+                   
+                                     <TouchableOpacity activeOpacity={0.7} >
+                                   <View style={styles.btn2}>
+                                       <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Skip </Text>
+                                     </View>
+                                     </TouchableOpacity>
+
+                                      <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
+                                   <View style={styles.btn2}  onPress={onNext}>
+                                
+                                       <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Next </Text>
+                                     </View>
+                                     </TouchableOpacity>
+                   
+                   
+                   
+                                    
+                   </View>
+
+               
+
+
+
+   
+         </View>
+              );
+
+
+
+
+
+
+
+
+              
+const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleCheckJourney, screenWidth }) => (
+    
+         
+
+  <View style={{flex:1, marginTop:scale(60),   width:screenWidth -40, }}>
+
+                         <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+
+                         <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn3}>
+                                     <Text style={{fontSize:scale(13), alignItems:'center', fontWeight:'bold', color:'#2ca08e' }}> 1of 8 </Text>
+                                   </View>
+                                   </TouchableOpacity>
+
+                         </View>
+
+                        
+
+
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(30)}}>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>What Best Describes Your</Text>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>Faith Journey?</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  </View>
+
+
+  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+
+  {Journeyoptions.map((option) => (
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckJourney(option)} key={option}  >
+              <View key={option}
+              
+              style={{
+                height: scale(50),
+                width:scale(270),
+                backgroundColor: 'transparent',
+                marginTop:30,
+                borderWidth:0.7,
+                borderColor: selectedJourney ===option ? '#2B04DB' : 'gray',
+                borderRadius:10,
+                justifyContent:'center',
+                paddingLeft:scale(20),
+                textAlign:'center',
+              }}
+              
+              onPress={() => handleCheckJourney(option)} >
+                    <JourneyCheckbox 
+                      key={option}
+                      label={option}
+                      isChecked={selectedJourney === option}
+                      onCheck={()=>handleCheckJourney(option)}
+                      />   
+                </View>
+                
+
+                </TouchableOpacity>
+                
+                 ))}
+
+                 </View>
+
+
+
+                 <View style={{ marginBottom:scale(10), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                 <View style={styles.btn2} onPress={onPrevious}>
+                              
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                                   <TouchableOpacity activeOpacity={0.7} onPress={onNext}>
+                                 <View style={styles.btn2} onPress={onNext}>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  >Next </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                 
+                                  
+                 </View>
+
+             
+
+
+
+ 
+       </View>
+            );
+  
+    
+    
+    
+             
+
+
+
+
+            
+const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, handleCheckExperience, screenWidth }) => (
+    
+         
+
+  <View style={{flex:1, marginTop:scale(80),   width:screenWidth -40, }}>
+
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+                          <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn3}>
+                              
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 2 of 8 </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                                   </View>
+
+
+  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(20)}}>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Worship</Text>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>Experience?</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  </View>
+
+
+  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+  {ExperienceOptions.map((option) => (
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckExperience(option)} key={option}  >
+              <View key={option}
+              
+              style={{
+                height: scale(50),
+                width:scale(270),
+                backgroundColor: 'transparent',
+                marginTop:30,
+                borderWidth:0.7,
+                borderColor: selectedExperience ===option ? '#2B04DB' : 'gray',
+                borderRadius:10,
+                justifyContent:'center',
+                paddingLeft:scale(20),
+                textAlign:'center',
+              }}
+              
+              onPress={() => handleCheckExperience(option)} >
+                    <ExperienceCheckbox 
+                      key={option}
+                      label={option}
+                      isChecked={selectedExperience === option}
+                      onCheck={()=>handleCheckExperience(option)}
+                      />   
+                </View>
+                
+
+                </TouchableOpacity>
+                
+                 ))}
+                 </View>
+
+
+
+                 <View style={{ marginTop:scale(5), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                 <View style={styles.btn2} onPress={onPrevious}>
+                              
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                                   <TouchableOpacity activeOpacity={0.7} onPress={onNext} >
+                                 <View style={styles.btn2} onPress={onNext}>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onNext} >Next </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                 
+                                  
+                 </View>
+
+             
+
+
+
+ 
+       </View>
+            );
+
+
+
+
+
+
+            
+const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, handleCheckChurchStyle, screenWidth }) => (
+    
+         
+
+  <View style={{flex:1, marginTop:scale(80), width:screenWidth -40, }}>
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+                          <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn3}>
+                              
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 3 of 8 </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                                   </View>
+
+
+  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(20)}}>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Church</Text>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>Style?</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:scale(10)}}>Please Select one, we will use this to Personalize </Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  </View>
+
+
+
+  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+  {ChurchStyleOptions.map((option) => (
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckChurchStyle(option)} key={option}  >
+              <View key={option}
+              
+              style={{
+                height: scale(50),
+                width:scale(270),
+                backgroundColor: 'transparent',
+                marginTop:30,
+                borderWidth:0.7,
+                borderColor: selectedChurchStyle ===option ? '#2B04DB' : 'gray',
+                borderRadius:10,
+                justifyContent:'center',
+                paddingLeft:scale(20),
+                textAlign:'center',
+              }}
+              
+              onPress={() => handleCheckChurchStyle(option)} >
+                    <ChurchStyleCheckbox 
+                      key={option}
+                      label={option}
+                      isChecked={selectedChurchStyle === option}
+                      onCheck={()=>handleCheckChurchStyle(option)}
+                      />   
+                </View>
+                
+
+                </TouchableOpacity>
+                
+                 ))}
+                 </View>
+
+
+
+                 <View style={{ marginTop:scale(5), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                 <View style={styles.btn2}  onPress={onPrevious}>
+                              
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onPrevious}>Previous </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext} >
+                                 <View style={styles.btn2}  onPress={onNext}>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                 
+                                  
+                 </View>
+
+             
+
+
+
+ 
+       </View>
+            );
+
+
+
+
+
+
+
+
+
+
+            
+const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, handleCheckDenomination, screenWidth }) => (
+    
+         
+
+  <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
+
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+                          <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn3}>
+                              
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 4 of 8 </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                                   </View>
+
+
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(20)}}>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>What Denomination Do you</Text>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>Prefer?</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  </View>
+
+
+  
+  <View style={{marginTop:scale(25),alignItems:'center', justifyContent:'center'}}>
+  
+  <TextInput
+       placeholder= "Search.."
+       type="text"
+       style={styles.input}
+       editable={false}
+     
+      />
+   
+      <Icon  name= 'search' style={{position:'absolute', left:scale(10), top:scale(18)}} size={scale(12)}  />
+      <Icon  name= 'cancel' style={{position:'absolute', right:scale(10), top:scale(17)}} size={scale(15)}  />
+     
+  </View>
+
+
+
+
+
+
+
+
+
+  <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+  {DenominationOptions.map((option) => (
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckDenomination(option)} key={option}  >
+  
+ 
+    
+              <View key={option}
+              
+              style={{
+                height:scale(35),
+                width:scale(90),
+                backgroundColor: selectedDenomination===option ? '#2B04DB' :  'transparent',
+                marginTop:30,
+                borderWidth:0.7,
+                borderColor: selectedDenomination ===option ? '#2B04DB' : 'gray',
+                borderRadius:50,
+                justifyContent:'center',
+               // paddingLeft:scale(20),
+                textAlign:'center',
+                alignItems:'center',
+                flexDirection:'row'
+              }}
+              
+              onPress={() => handleCheckDenomination(option)} >
+                    <DenominationCheckbox 
+                      key={option}
+                      label={option}
+                      isChecked={selectedDenomination === option}
+                      onCheck={()=>handleCheckDenomination(option)}
+                      />   
+                </View>
+
+
+              
+                
+
+                </TouchableOpacity>
+                
+                
+                 ))}
+
+</View>
+                 
+
+
+
+                 <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                 <View style={styles.btn2}  onPress={onPrevious}>
+                              
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                                   <TouchableOpacity activeOpacity={0.7} onPress={onNext}>
+                                 <View style={styles.btn2} onPress={onNext}>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                 
+                                  
+                 </View>
+
+             
+
+
+
+ 
+       </View>
+            );
+
+
+         
+
+
+
+
+            
+const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOften, screenWidth }) => (
+    
+         
+
+  <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+
+                          <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn3}>
+                              
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 5 of 8 </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                                   </View>
+
+
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(20)}}>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>How Often Do you Attend or Watch</Text>
+  <Text style={{fontSize:scale(12), fontWeight:800}}>Church Services?</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  </View>
+
+  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+  {OftenOptions.map((option) => (
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckOften(option)} key={option}  >
+              <View key={option}
+              
+              style={{
+                height: scale(50),
+                width:scale(270),
+                backgroundColor: 'transparent',
+                marginTop:30,
+                borderWidth:0.7,
+                borderColor: selectedOften ===option ? '#2B04DB' : 'gray',
+                borderRadius:10,
+                justifyContent:'center',
+                paddingLeft:scale(20),
+                textAlign:'center',
+              }}
+              
+              onPress={() => handleCheckOften(option)} >
+                    <OftenCheckbox 
+                      key={option}
+                      label={option}
+                      isChecked={selectedOften === option}
+                      onCheck={()=>handleCheckOften(option)}
+                      />   
+                </View>
+                
+
+                </TouchableOpacity>
+                
+                 ))}
+                 </View>
+
+
+
+                 <View style={{ marginBottom:scale(20), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                 <View style={styles.btn2} onPress={onPrevious}>
+                              
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                                   <TouchableOpacity activeOpacity={0.7} onPress={onNext} >
+                                 <View style={styles.btn2} onPress={onNext}>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
+                                   </View>
+                                   </TouchableOpacity>
+                 
+                 
+                 
+                                  
+                 </View>
+
+             
+
+
+
+ 
+       </View>
+            );
+
+
+
+
+            const Step7 = ({onPrevious, onNext,  LanguageOptions, selectedLanguage, handleCheckLanguage, screenWidth }) => (
+    
+         
+
+              <View style={{flex:1, marginTop:scale(70),  width:screenWidth -40, }}>
+
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+            
+                                      <TouchableOpacity activeOpacity={0.7}  >
+                                             <View style={styles.btn3}>
+                                          
+                                                 <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 6 of 8 </Text>
+                                               </View>
+                                               </TouchableOpacity>
+                                               </View>
+            
+            
+              <View style={{  paddingHorizontal:scale(20), marginTop:scale(10)}}>
+              <Text style={{fontSize:scale(12), fontWeight:800}}>What Language Do you</Text>
+              <Text style={{fontSize:scale(12), fontWeight:800}}>Prefer?</Text>
+              <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+              <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+              </View>
+            
+            
+              
+              <View style={{marginTop:scale(25), alignItems:'center'}}>
+              
+              <TextInput
+                   placeholder= "Search.."
+                   type="text"
+                   style={styles.input}
+                   editable={false}
+                 
+                  />
+               
+               <Icon  name= 'search' style={{position:'absolute', left:scale(10), top:scale(18)}} size={scale(12)}  />
+               <Icon  name= 'cancel' style={{position:'absolute', right:scale(10), top:scale(17)}} size={scale(15)}  />
+              </View>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+              <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+              {LanguageOptions.map((option) => (
+              <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckLanguage(option)} key={option}  >
+              
+             
+                
+                          <View key={option}
+                          
+                          style={{
+                            height:scale(30),
+                            width:scale(90),
+                            backgroundColor: selectedLanguage===option ? '#2B04DB' :  'transparent',
+                            marginTop:30,
+                            borderWidth:0.7,
+                            borderColor: selectedLanguage ===option ? '#2B04DB' : 'gray',
+                            borderRadius:50,
+                            justifyContent:'center',
+                           // paddingLeft:scale(20),
+                            textAlign:'center',
+                            alignItems:'center',
+                            flexDirection:'row'
+                          }}
+                          
+                          onPress={() => handleCheckLanguage(option)} >
+                                <LanguageCheckbox 
+                                  key={option}
+                                  label={option}
+                                  isChecked={selectedLanguage === option}
+                                  onCheck={()=>handleCheckLanguage(option)}
+                                  />   
+                            </View>
+            
+            
+                          
+                            
+            
+                            </TouchableOpacity>
+                            
+                            
+                             ))}
+            
+            </View>
+                             
+            
+            
+            
+                             <View style={{ marginBottom:scale(45), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                   <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                             <View style={styles.btn2}  onPress={onPrevious}>
+                                          
+                                                 <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                               </View>
+                                               </TouchableOpacity>
+                             
+                             
+                                               <TouchableOpacity activeOpacity={0.7} onPress={onNext}>
+                                             <View style={styles.btn2} onPress={onNext}>
+                                                 <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
+                                               </View>
+                                               </TouchableOpacity>
+                             
+                             
+                             
+                                              
+                             </View>
+            
+                         
+            
+            
+            
+             
+                   </View>
+                        );
+            
+
+
+
+
+
+
+
+                        const Step8 = ({onPrevious, onNext,  CommunityOptions, selectedCommunity, handleCheckCommunity, screenWidth }) => (
+    
+         
+
+                          <View style={{flex:1, marginTop:scale(70),  width:screenWidth -40, }}>
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+                        
+                                                  <TouchableOpacity activeOpacity={0.7}  >
+                                                         <View style={styles.btn3}>
+                                                      
+                                                             <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 7 of 8 </Text>
+                                                           </View>
+                                                           </TouchableOpacity>
+                                                           </View>
+                        
+                        
+                          <View style={{   paddingHorizontal:scale(20), marginTop:scale(20)}}>
+                          <Text style={{fontSize:scale(12), fontWeight:800}}>Would You Like to Join a Community</Text>
+                          <Text style={{fontSize:scale(12), fontWeight:800}}>Group?</Text>
+                          <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
+                          <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+                          </View>
+                        
+                        
+                          
+                          <View style={{alignItems:'center', marginTop:scale(20)}}>
+                          
+                          <TextInput
+                               placeholder= "Search.."
+                               type="text"
+                               style={styles.input}
+                               editable={false}
+                             
+                              />
+                           
+                           <Icon  name= 'search' style={{position:'absolute', left:scale(10), top:scale(18)}} size={scale(12)}  />
+                           <Icon  name= 'cancel' style={{position:'absolute', right:scale(10), top:scale(17)}} size={scale(15)}  />
+                             
+                          </View>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                          <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+                          {CommunityOptions.map((option) => (
+                          <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckCommunity(option)} key={option}  >
+                          
+                         
+                            
+                                      <View key={option}
+                                      
+                                      style={{
+                                        height:scale(30),
+                                        width:scale(95),
+                                        backgroundColor: selectedCommunity===option ? '#2B04DB' :  'transparent',
+                                        marginTop:30,
+                                        borderWidth:0.7,
+                                        borderColor: selectedCommunity ===option ? '#2B04DB' : 'gray',
+                                        borderRadius:50,
+                                        justifyContent:'center',
+                                       // paddingLeft:scale(20),
+                                        textAlign:'center',
+                                        alignItems:'center',
+                                        flexDirection:'row'
+                                      }}
+                                      
+                                      onPress={() => handleCheckCommunity(option)} >
+                                            <CommunityCheckbox 
+                                              key={option}
+                                              label={option}
+                                              isChecked={selectedCommunity === option}
+                                              onCheck={()=>handleCheckCommunity(option)}
+                                              />   
+                                        </View>
+                        
+                        
+                                      
+                                        
+                        
+                                        </TouchableOpacity>
+                                        
+                                        
+                                         ))}
+                        
+                        </View>
+                                         
+                        
+                        
+                        
+                                         <View style={{ marginBottom:scale(40), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                               <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                                         <View style={styles.btn2}  onPress={onPrevious}>
+                                                      
+                                                             <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                                           </View>
+                                                           </TouchableOpacity>
+                                         
+                                         
+                                                           <TouchableOpacity activeOpacity={0.7} onPress={onNext}>
+                                                         <View style={styles.btn2} onPress={onNext}>
+                                                             <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
+                                                           </View>
+                                                           </TouchableOpacity>
+                                         
+                                         
+                                         
+                                                          
+                                         </View>
+                        
+                                     
+                        
+                        
+                        
+                         
+                               </View>
+                                    );
+
+
+
+
+                                  
+
+
+
+                                    const Step9 = ({onPrevious, onNext,  ReminderOptions, selectedReminder, handleCheckReminder, screenWidth }) => (
+    
+         
+
+                                      <View style={{flex:1, marginTop:scale(80), width:screenWidth -40, }}>
+
+
+<View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
+                                    
+                                                              <TouchableOpacity activeOpacity={0.7}  >
+                                                                     <View style={styles.btn3}>
+                                                                  
+                                                                         <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 8 of 8 </Text>
+                                                                       </View>
+                                                                       </TouchableOpacity>
+                                                                       </View>
+                                    
+                                    
+                                      <View style={{   paddingHorizontal:scale(20) ,  marginTop:scale(30)}}>
+                                      <Text style={{fontSize:scale(12), fontWeight:800}}>Would you Like to Receive Daily</Text>
+                                      <Text style={{fontSize:scale(12), fontWeight:800}}>faith Reminders?</Text>
+                                      <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>We will like to send you daily Verses and Inspirations </Text>
+                                      <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>to help grow your Faith.</Text>
+                                      </View>
+                                    
+                                    <View style={{width:screenWidth -40, paddingHorizontal:scale(20)}}>
+
+                                    {ReminderOptions.map((option) => (
+                                      <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckReminder(option)} key={option}  >
+                                                  <View key={option}
+                                                  
+                                                  style={{
+                                                    height: scale(50),
+                                                    width:scale(270),
+                                                    backgroundColor: 'transparent',
+                                                    marginTop:30,
+                                                    borderWidth:0.7,
+                                                    borderColor: selectedReminder ===option ? '#2B04DB' : 'gray',
+                                                    borderRadius:10,
+                                                    justifyContent:'center',
+                                                    paddingLeft:scale(20),
+                                                    textAlign:'center',
+                                                  }}
+                                                  
+                                                  onPress={() => handleCheckReminder(option)} >
+                                                        <ReminderCheckbox 
+                                                          key={option}
+                                                          label={option}
+                                                          isChecked={selectedReminder === option}
+                                                          onCheck={()=>handleCheckReminder(option)}
+                                                          />   
+                                                    </View>
+                                                    
+                                    
+                                                    </TouchableOpacity>
+                                                    
+                                                     ))}
+
+                                    </View>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                                     <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                                           <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                                                     <View style={styles.btn2} onPress={onPrevious}>
+                                                                  
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                                                       </View>
+                                                                       </TouchableOpacity>
+                                                     
+                                                     
+                                                                       <TouchableOpacity activeOpacity={0.7} onPress={onNext} >
+                                                                     <View style={styles.btn2} onPress={onNext}>
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Finish </Text>
+                                                                       </View>
+                                                                       </TouchableOpacity>
+                                                     
+                                                     
+                                                     
+                                                                      
+                                                     </View>
+                                    
+                                                 
+                                    
+                                    
+                                    
+                                     
+                                           </View>
+                                                );
+
+
+
+
+
+
+
+
+ 
+                                    const Step10 = ({onPrevious, onNext, animation, authenticate,  screenWidth  }) => (
+    
+         
+
+                                      <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
+                                    
+                                                             
+                                    
+                                    
+                                      <View style={{ paddingHorizontal:scale(20),  marginTop:scale(30)}}>
+                                      <Text style={{fontSize:scale(12), fontWeight:800}}>Make A Pledge to Your Faith</Text>
+                                      <Text style={{fontSize:scale(12), fontWeight:800}}>Journey?</Text>
+                                      <Text style={{fontSize:scale(9), fontWeight:400, marginTop:scale(12), marginTop:scale(10) }}>I, Blessing Pledge to grow in My Faith, Stay Committed to </Text>
+                                      <Text style={{fontSize:scale(9), fontWeight:400, paddingVertical:scale(1) }}>My worship Community, and use <Text style={{color:'#2B04DB', fontWeight:700, fontSize:scale(11)}}>Worsship</Text> to seek</Text>
+                                      <Text style={{fontSize:scale(9), fontWeight:400, paddingVertical:scale(1) }}>Share, and Strenghten my Relationship with God.</Text>
+                                      </View>
+
+                                       <TouchableOpacity onPress={authenticate}>
+
+                                
+                                      <View style={{marginTop:scale(40), alignItems:'center'}} >
+
+                                      <LottieView
+                                    //  onPress={authenticateUser}
+                                       ref={animation}
+                                       source={finger} 
+                                       autoPlay
+                                       loop={true}
+                                       style={styles.animation}
+                                         />
+
+                                         <Image  source={require('../../images/fingerprint.png')} style={{width:scale(120), height:scale(120), position:'absolute',  top:scale(16), left:scale(97)}}/>
+
+              
+
+                                      </View>
+                                      </TouchableOpacity>
+
+                                      <Text style={{fontSize:11, alignItems:'center', textAlign:'center', fontWeight:350, marginTop:scale(13)}}> Kindly touch fingerprint to Pledge</Text>
+
+                                    
+
+                                     
+                                    
+                                  
+                                    
+                                    
+                                    
+                                                     <View style={{ marginBottom:scale(60), flex:1,  gap:35, justifyContent:'center', alignItems:'center'}}>
+                                                           <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
+                                                                     <View style={styles.btn2} onPress={onPrevious}>
+                                                                  
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                                                       </View>
+                                                                       </TouchableOpacity>
+                                                     
+                                                     
+                                                                       {/* <TouchableOpacity activeOpacity={0.7} >
+                                                                     <View style={styles.btn} >
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} >Let's Worsship </Text>
+                                                                       </View>
+                                                                       </TouchableOpacity> */}
+                                                     
+                                                     
+                                                     
+                                                                      
+                                                     </View>
+                                    
+                                                 
+                                    
+                                    
+                                    
+                                     
+                                           </View>
+                                                );
+                                               
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+              const steps = [Step1, Step2, Step3, Step4,Step5, Step6, Step7, Step8, Step9, Step10 ];
+              
+
+const ProfileSetUp = ()=>{
+    
+    const navigation = useNavigation()
+
+    const animation = useRef(null);
+
+
+
+    const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
+  
+
+    const [modalVisible, setModalVisible] = useState(false);
+    const [currentStep, setCurrentStep] = useState(0);
+    const CurrentStepComponent = steps[currentStep];
+    const [selectedOption, setSelectedOption] = useState(null);
+    const [selectedJourney, setSelectedJourney] = useState(null);
+    const [selectedExperience, setSelectedExperience] = useState(null);
+    const [selectedChurchStyle, setSelectedChurchStyle] = useState(null);
+    const [selectedDenomination, setSelectedDenomination] = useState(null);
+    const [selectedOften, setSelectedOften] = useState(null);
+    const [selectedLanguage, setSelectedLanguage] = useState(null);
+    const [selectedCommunity, setSelectedCommunity] = useState(null);
+    const [selectedReminder, setSelectedReminder] = useState(null);
+
+    const options = ['Under 18', '19 -34', '35 - 44', '45 - 64', '65+'];
+    const Journeyoptions = [" I'm new to Faith", " I'm Growing in Faith", " I'm deeply Committed to Faith", ];
+    const ExperienceOptions = ["Live Streaming Sermons", "Worship Music and Choir Sessions", "Bible Study and Devotionals", ];
+    const ChurchStyleOptions = ["Contemporary Worship", "Traditional Worship", "Spirit Filled / Charismatic Worship", "Bible Based Teaching" ];
+    const DenominationOptions = ["Celestial", "Methodist", "Baptist", "Catholic", "Pentecost", "C & S", "The Apostolic", "Lutheran", "Adventism", "Anglican", "CAC", "Presbyterian" ];
+    const OftenOptions = ["Weekly", "Daily", "Bi-Weekly" ];
+    const LanguageOptions = ["Igbo", "French", "Youruba", 'Hausa', 'English', "Pidgin", 'Russian', 'Swahili', 'Italian', 'Spanish' ];
+    const CommunityOptions = ["Bible Study", "Prayer Group", "Worship Group", 'Not Now', 'English', "Word Study", 'Testimony Sharing' ];
+    const ReminderOptions = ["Yes, send me Daily Verses and Inspiration", "No, I will check the App when i want",  ];
+
+
+
+
+
+
+    const checkAvailability = async () => {
+      const isAvailable = await LocalAuthentication.hasHardwareAsync();
+      if (!isAvailable) {
+        console.error("Biometric authentication is not available on this device.");
+        return false;
+      }
+    
+      const supportedMethods = await LocalAuthentication.supportedAuthenticationTypesAsync();
+      if (!supportedMethods.length) {
+         console.error("No supported authentication methods found.");
+         return false;
+      }
+      return true;
+    };
+
+
+
+
+
+    const authenticate = async () => {
+      const isAvailable = await checkAvailability();
+      if (!isAvailable) return;
+    
+      const result = await LocalAuthentication.authenticateAsync({
+        promptMessage: "Pledge to continue",
+        fallbackLabel: "Enter Passcode", // Optional, label for fallback button
+        cancelLabel: "Cancel", // Optional, label for cancel button
+      });
+    
+      if (result.success) {
+        console.log("Authentication successful");
+        setModalVisible(true)
+        // Proceed with the app logic
+      } else {
+        console.log("Authentication failed or cancelled", result.error);
+        // Handle authentication failure
+      }
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    useEffect(() => {
+      animation.current?.play();
+  
+      return () => {
+        animation.current?.reset();
+      };
+    }, []);
+
+
+
+
+
+    const handleCheck = (option) => {
+      setSelectedOption(option === selectedOption ? null : option);
+    };
+
+
+
+    
+
+    const handleCheckJourney = (option) => {
+      setSelectedJourney(option === selectedJourney ? null : option);
+    };
+
+
+    const handleCheckExperience = (option) => {
+      setSelectedExperience(option === selectedExperience ? null : option);
+    };
+
+
+
+    const handleCheckChurchStyle = (option) => {
+      setSelectedChurchStyle(option === selectedChurchStyle ? null : option);
+    };
+
+
+    
+    const handleCheckDenomination = (option) => {
+      setSelectedDenomination(option === selectedDenomination ? null : option);
+    };
+
+
+
+      
+    const handleCheckOften = (option) => {
+      setSelectedOften(option === selectedOften ? null : option);
+    };
+
+
+    const handleCheckLanguage = (option) => {
+      setSelectedLanguage(option === selectedLanguage ? null : option);
+    };
+
+
+
+
+    const handleCheckCommunity = (option) => {
+      setSelectedCommunity(option === selectedCommunity ? null : option);
+    };
+
+
+
+    
+    const handleCheckReminder = (option) => {
+      setSelectedReminder(option === selectedReminder ? null : option);
+    };
+  
+  
+  
+  
+  
+  
+  
+  
+  
+   
+  
+
+
+
+
+
+
+
+
+
+  
+    const handleNext = () => {
+      if (currentStep < steps.length - 1) {
+        setCurrentStep(currentStep + 1);
+      }
+    };
+  
+      const handlePrevious = () => {
+          if (currentStep > 0) {
+            setCurrentStep(currentStep - 1);
+          }
+      };
+
+
+
+      const Move = ()=>{
+        setModalVisible(!modalVisible)
+        navigation.navigate('Home')
+      }
+
+    
+    
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    return(
+//         <SafeAreaView style={{flex:1}}>
+//    <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
+
+//             <ScrollView >
+
+
+//             <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
+
+
+
+// <View style={{marginTop:scale(30), width:screenWidth -40,  marginTop:scale(10), flex:1, justifyContent:'center', alignItems:'center'}}>
+// <Text style={{fontSize:20, fontWeight:800}}>Tell us a little About you</Text>
+// <Text style={{fontSize:20, fontWeight:800}}>What is your Age range?</Text>
+// <Text style={{fontSize:12, fontWeight:300, paddingVertical:10}}>We need this for better Personalization for Worsship </Text>
+// <Text style={{fontSize:12, fontWeight:300, marginTop:scale(-5)}}> content and Recommendation.</Text>
+// </View>
+
+// <View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
+
+
+// <View>
+// <TextInput
+//     placeholder= " New Password.."
+//     type="password"
+//     secureTextEntry={visible}
+//     autoCorrect={false}
+//       style={ styles.input}
+//         onChangeText={text => setPassword(text)}
+//         value={password }
+//     />
+ 
+//   <Icon2  name={visible ? 'eye-off' : 'eye-outline'} style={{position:'absolute',  right:scale(10),   top:scale(32)}} size={scale(17)} onPress={()=>setVisible(!visible)} />
+   
+
+// </View>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// </View>
+
+
+// <View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+// <TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('VerifyEmail')}>
+//             <View style={styles.btn}>
+//                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create New Password</Text>
+//               </View>
+//               </TouchableOpacity>
+
+//               </View>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// </View>
+
+//             </ScrollView>
+
+
+
+
+//         </SafeAreaView>
+
+<View style={{flex:1, width:screenWidth-40, alignItems:'center', alignSelf:'center' }}>
+  <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
+
+    <CurrentStepComponent
+      screenWidth={screenWidth}
+      navigation={navigation}
+     onNext={handleNext} 
+     onPrevious={handlePrevious}
+     options={options}
+     selectedOption={selectedOption}
+     handleCheck={handleCheck}
+
+
+     handleCheckJourney={handleCheckJourney}
+     Journeyoptions={Journeyoptions}
+     selectedJourney={selectedJourney}
+
+
+     selectedExperience={selectedExperience}
+     handleCheckExperience={handleCheckExperience}
+     ExperienceOptions={ExperienceOptions}
+
+
+     ChurchStyleOptions={ChurchStyleOptions}
+     handleCheckChurchStyle={handleCheckChurchStyle}
+     selectedChurchStyle={selectedChurchStyle}
+
+
+     handleCheckDenomination={handleCheckDenomination}
+     DenominationOptions={DenominationOptions}
+     selectedDenomination={selectedDenomination}
+
+
+     handleCheckOften={handleCheckOften}
+     OftenOptions={OftenOptions}
+     selectedOften={selectedOften}
+
+     handleCheckLanguage={handleCheckLanguage}
+     selectedLanguage={selectedLanguage}
+     LanguageOptions={LanguageOptions}
+
+     handleCheckCommunity={handleCheckCommunity}
+     selectedCommunity={selectedCommunity}
+     CommunityOptions={CommunityOptions}
+
+
+     handleCheckReminder={handleCheckReminder}
+     selectedReminder={selectedReminder}
+     ReminderOptions={ReminderOptions}
+
+     animation={animation}
+   
+
+     authenticate={authenticate}
+    
+   
+     
+        
+        />
+
+
+
+
+
+<View>
+
+
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={modalVisible}
+          onRequestClose={() => {
+            setModalVisible(!modalVisible);
+          }}>
+          <View style={styles.centeredView}>
+            <View style={styles.modalView}>
+              <Icon name="check-circle"  size={scale(35)} color='green'/>
+              <Text style={{textAlign:'center',marginTop:scale(5), fontWeight:500}}>Congratulations!</Text>
+              <Text style={{textAlign:'center',marginTop:scale(5), fontWeight:500}}>You have Successfully Pledged!</Text>
+              <Pressable
+                style={[styles.button, styles.buttonClose]}
+                onPress={Move}>
+                <Text style={styles.textStyle}>Let's Worsship</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
+        </View>
+    
+   
+
+</View>
+
+   
+ 
+
+
+    
+      
+    )
+
+
+
+
+
+}
+
+
+export default ProfileSetUp
+
+
+const styles = StyleSheet.create({
+
+
+
+  centeredView: {
+  flex:1,
+ backgroundColor:'rgba(0,0,0,0.5)'
+    
+  },
+
+
+
+  modalView: {
+    margin:scale( 40),
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: scale(15),
+    alignItems: 'center',
+    shadowColor: '#000',
+    marginTop:scale(220),
+    height:scale(185),
+   // width:scale(250),
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  button: {
+    borderRadius: 10,
+    marginTop:scale(20),
+   width:scale(180),
+   height:scale(50),
+   justifyContent:'center',
+   alignItems:'center',
+    elevation: 10,
+  
+  },
+  buttonOpen: {
+    backgroundColor: '#2B04DB',
+  },
+  buttonClose: {
+    backgroundColor: '#2B04DB',
+  },
+  textStyle: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    fontSize:scale(14)
+  },
+  modalText: {
+    marginTop: 20,
+    textAlign: 'center',
+    fontWeight:700
+  },
+
+
+
+
+
+
+  btn3:{
+    height: scale(30),
+    width:scale(50),
+    backgroundColor: '#d3f4ec',
+    marginTop:scale(10),
+    borderRadius:50,
+    justifyContent:'center',
+   
+    textAlign:'center',
+    alignItems:'center'
+  //elevation:5
+    
+
+},
+
+
+
+
+       
+    btn2:{
+        height: scale(30),
+        width:scale(120),
+        backgroundColor: '#2B04DB',
+        marginTop:30,
+        borderWidth:0.3,
+        borderColor: 'gray',
+        borderRadius:50,
+        justifyContent:'center',
+       
+        textAlign:'center',
+        alignItems:'center'
+      //elevation:5
+        
+
+    },
+
+
+
+
+
+    input: {
+        height: scale(48),
+       // margin:scale(12),
+        paddingLeft: 35,
+        width:scale(320),
+        borderRadius:10,
+        borderWidth: 0.2,
+        backgroundColor:'#F2F3F5',
+        elevation:10,
+        borderColor:'gray'
+     
+
+      },
+
+
+    container:{
+        display:'flex',
+        justifyContent:'center',
+        alignItems:'center',
+        marginTop:30
+
+    },
+
+
+
+
+
+    btn:{
+       
+
+
+        height: scale(50),
+        width:scale(270),
+        backgroundColor:'#2B04DB',
+       // marginTop:30,
+        borderWidth:0.3,
+        borderColor:'gray',
+        borderRadius:10,
+        justifyContent:'center',
+        alignItems:'center',
+        flexDirection:'row'
+        
+
+    }, 
+
+
+
+
+
+
+
+
+
+    label: {
+      fontSize: scale(9),
+      fontWeight:600
+      
+    },
+  
+
+  
+
+
+
+
+    animation: {
+      width: scale(150), // Adjust as needed
+      height:scale(150), 
+      alignItems: 'center',
+      justifyContent: 'center',
+    //  zIndex:999
+    },
+
+
+
+
+
+
+
+
+    
+})
