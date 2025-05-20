@@ -62,9 +62,9 @@ const Details = ({route})=>{
       
           const options = ['Sexual Video', 'Violent or Repulsive Video', 'Harmful or Dangerous Acts', 'Unhealthy Video', 'Spam or Misleading', 'Other'];
           const DownloadOptions = [ 
-            'Medium (360p)                                      62mb', 
-            'Low (114p)                                              31mb',
-            'Full HD(1080p)                                      95mb'
+            'Medium (360p)       62mb', 
+            'Low (114p)          31mb',
+            'Full HD(1080p)      95mb'
             ];
 
 
@@ -83,10 +83,10 @@ const Details = ({route})=>{
 
     const ReportCheckbox = ({ label, isChecked, onCheck }) => (
       <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
-        <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
+        <View style={{flexDirection:'row', alignItems:'center',   gap:scale(15) }}>
     
          <Icon2 name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
-         <Text style={{fontSize:scale(10), fontWeight:400}}>{label}</Text>
+         <Text style={{fontSize:scale(8), fontWeight:400}}>{label}</Text>
         </View>
       
       </TouchableOpacity>
@@ -99,7 +99,7 @@ const Details = ({route})=>{
         <View style={{flexDirection:'row', alignItems:'center',   gap:10 }}>
     
          <Icon2 name={ isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ?"#2B04DB" : 'gray'} size={scale(20)} />
-         <Text style={{fontSize:scale(10), fontWeight:400}}>{label}</Text>
+         <Text style={{fontSize:scale(8), fontWeight:400, whiteSpace:'nowrap'}}>{label}</Text>
         </View>
       
       </TouchableOpacity>
@@ -328,12 +328,12 @@ const Details = ({route})=>{
           
           {notification &&
           
-               <View style={{ paddingHorizontal:scale(13),backgroundColor:'whitesmoke', position:'absolute', zIndex:1, right:scale(15), top:scale(350), width:scale(150), height:scale(200), elevation:10, borderWidth:0.2}}>
+               <View style={{ paddingVertical:scale(5), paddingHorizontal:scale(13),backgroundColor:'whitesmoke', position:'absolute', zIndex:1, right:scale(15), top:scale(350), width:scale(150), height:scale(230), elevation:10, borderWidth:0.2}}>
                 
                 <TouchableOpacity activeOpacity={0.7} onPress={()=>setChoose('share')}>
                 <View style={{flexDirection:'row', marginTop:scale(17), alignItems:'center', gap:scale(13)}}>
-                    <Icon name="share-variant" size={scale(15)}/>
-                    <Text style={{fontWeight:500, fontSize:scale(15)}}>Share</Text>
+                    <Icon name="share-variant" size={scale(12)}/>
+                    <Text style={{fontWeight:500, fontSize:scale(12)}}>Share</Text>
                 </View>
                 </TouchableOpacity>
 
@@ -342,18 +342,18 @@ const Details = ({route})=>{
 
 
                     <TouchableOpacity activeOpacity={0.7} onPress={()=>setChoose('download')}>
-                <View style={{flexDirection:'row', marginTop:scale(17), alignItems:'center', gap:scale(13)}}>
-                    <Icon name="tray-arrow-down" size={scale(17)}/>
-                    <Text style={{fontWeight:500, fontSize:scale(15)}}>Download</Text>
+                <View style={{flexDirection:'row', marginTop:scale(20), alignItems:'center', gap:scale(13)}}>
+                    <Icon name="tray-arrow-down" size={scale(12)}/>
+                    <Text style={{fontWeight:500, fontSize:scale(12)}}>Download</Text>
                 </View>
                 </TouchableOpacity>
 
 
 
                     <TouchableOpacity activeOpacity={0.7}>
-                <View style={{flexDirection:'row', marginTop:scale(17), alignItems:'center', gap:scale(13)}}>
-                    <Icon name="volume-variant-off" size={scale(17)}/>
-                    <Text style={{fontWeight:500, fontSize:scale(15)}}>Mute</Text>
+                <View style={{flexDirection:'row', marginTop:scale(20), alignItems:'center', gap:scale(13)}}>
+                    <Icon name="volume-variant-off" size={scale(12)}/>
+                    <Text style={{fontWeight:500, fontSize:scale(12)}}>Mute</Text>
                 </View>
                 </TouchableOpacity>
 
@@ -361,9 +361,9 @@ const Details = ({route})=>{
 
 
                     <TouchableOpacity activeOpacity={0.7} onPress={()=>setChoose('report')}>
-                <View style={{flexDirection:'row', marginTop:scale(17), alignItems:'center', gap:scale(13)}}>
-                    <Icon2 name="report-off" size={scale(15)}/>
-                    <Text style={{fontWeight:500, fontSize:scale(15)}}>Report</Text>
+                <View style={{flexDirection:'row', marginTop:scale(20), alignItems:'center', gap:scale(13)}}>
+                    <Icon2 name="report-off" size={scale(12)}/>
+                    <Text style={{fontWeight:500, fontSize:scale(12)}}>Report</Text>
                 </View>
                 </TouchableOpacity>
 
@@ -372,9 +372,9 @@ const Details = ({route})=>{
 
 
                     <TouchableOpacity activeOpacity={0.7}>
-                <View style={{flexDirection:'row', marginTop:scale(17), alignItems:'center', gap:scale(13)}}>
-                    <Icon2 name="language" size={scale(15)}/>
-                    <Text style={{fontWeight:500, fontSize:scale(15)}}>Language</Text>
+                <View style={{flexDirection:'row', marginTop:scale(20), alignItems:'center', gap:scale(13)}}>
+                    <Icon2 name="language" size={scale(12)}/>
+                    <Text style={{fontWeight:500, fontSize:scale(12)}}>Language</Text>
                 </View>
                 </TouchableOpacity>
 
@@ -393,7 +393,7 @@ const Details = ({route})=>{
 
 
    {choose ==='share' &&
- <View style={{ paddingHorizontal:scale(13),backgroundColor:'whitesmoke', zIndex:999, position:'absolute',  left:scale(20), top:scale(280), width:scale(300), height:scale(220), elevation:10, borderWidth:0.2}}>
+ <View style={{ paddingHorizontal:scale(13),backgroundColor:'whitesmoke', zIndex:999, position:'absolute',  left:scale(20), top:scale(280), width:scale(310), height:scale(250), elevation:10, borderWidth:0.2}}>
                 
             <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(10), marginTop:scale(20), justifyContent:'space-between'}}>
 
@@ -401,7 +401,7 @@ const Details = ({route})=>{
 
                    <TouchableOpacity onPress={()=>setChoose('')}>
                       <Text>
-                             <Icon4 name="x" size={scale(25)} />
+                             <Icon4 name="x" size={scale(23)} />
                            </Text>
 
                    </TouchableOpacity>
@@ -445,13 +445,13 @@ const Details = ({route})=>{
 
             </View>
 
-            <View style={{marginTop:scale(25), marginLeft:scale(10), borderColor:'gray', height:scale(30), alignItems:'center', paddingHorizontal:scale(10), borderWidth:1, flexDirection:'row', justifyContent:'space-between', width:scale(250)}}>
+            <View style={{marginTop:scale(30), marginLeft:scale(10), borderColor:'gray', height:scale(30), alignItems:'center', paddingHorizontal:scale(15), borderWidth:1, flexDirection:'row', justifyContent:'space-between', width:scale(260)}}>
 
-                <Text style={{color:'gray'}}>https//.www.myworrship.praise_praise</Text>
+                <Text style={{color:'black', fontSize:scale(9)}}>https//.www.myworrship.praise_praise</Text>
 
 
                 <TouchableOpacity activeOpacity={0.6} onPress={copyToClipboard}>
-                <Text style={{color:'#2B04DB', fontWeight:700}}>Copy</Text>
+                <Text style={{color:'#2B04DB', fontWeight:700, fontSize:scale(10)}}>Copy</Text>
                    </TouchableOpacity>
                 
           </View>
@@ -498,7 +498,7 @@ const Details = ({route})=>{
             </View>
 
 
-            <Text style={{marginTop:scale(17), paddingHorizontal:scale(10), fontSize:scale(9), fontWeight:300}}>Tell us why you want to report the livestream. we want to protect our platform and make sure you are safe. Your feedback is anonymous and they won’t know that you’ve reported them.</Text>
+            <Text style={{marginTop:scale(17), paddingHorizontal:scale(10), fontSize:scale(8), color:'black', fontWeight:300}}>Tell us why you want to report the livestream. we want to protect our platform and make sure you are safe. Your feedback is anonymous and they won’t know that you’ve reported them.</Text>
 
 
 
@@ -513,7 +513,7 @@ const Details = ({route})=>{
                               height: scale(40),
                               width:scale(220),
                               backgroundColor: 'transparent',
-                              marginTop:scale(30),
+                              marginTop:scale(20),
                               borderWidth:0.7,
                               borderColor: selectedOption ===option ? '#2B04DB' : 'gray',
                               borderRadius:10,
@@ -572,7 +572,7 @@ const Details = ({route})=>{
 
 
   {choose ==='download' &&
- <View style={{ paddingHorizontal:scale(13),backgroundColor:'whitesmoke', zIndex:999, position:'absolute',  left:scale(20), top:scale(300), width:scale(300), height:scale(320), elevation:10, borderWidth:0.2}}>
+ <View style={{ paddingHorizontal:scale(13),backgroundColor:'whitesmoke', zIndex:999, position:'absolute',  left:scale(20), top:scale(280), width:scale(300), height:scale(360), elevation:10, borderWidth:0.2}}>
                 
             <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(10), marginTop:scale(20), justifyContent:'space-between'}}>
 
@@ -747,16 +747,14 @@ const Details = ({route})=>{
 
      
           
-        
 
 
-            </ScrollView>
 
 
-      </View>
 
 
-      <View style={{flexDirection:'row', alignItems:'center', gap:scale(12)}}>
+          
+      <View style={{flexDirection:'row', alignItems:'center', gap:scale(12), marginTop:scale(10)}}>
         
 
       <TextInput
@@ -770,35 +768,44 @@ const Details = ({route})=>{
 
 
         <TouchableOpacity activeOpacity={0.7}> 
-            <Icon name="bookmark-box-multiple-outline" color="gray" size={scale(20)}/>
+            <Icon name="bookmark-box-multiple-outline" color="gray" size={scale(15)}/>
         </TouchableOpacity>
 
 
         
         <TouchableOpacity activeOpacity={0.7}> 
-            <Icon2 name="share" color="gray" size={scale(20)}/>
+            <Icon2 name="share" color="gray" size={scale(15)}/>
         </TouchableOpacity>
 
 
         
         <TouchableOpacity activeOpacity={0.7}> 
-          <Icon2 name="emoji-emotions" size={scale(20)} color="gray"/>
+          <Icon2 name="emoji-emotions" size={scale(15)} color="gray"/>
         </TouchableOpacity>
 
 
         
         <TouchableOpacity activeOpacity={0.7}> 
-            <Icon name="bookmark-outline" color="gray" size={scale(20)}/>
+            <Icon name="bookmark-outline" color="gray" size={scale(15)}/>
         </TouchableOpacity>
 
 
         
         <TouchableOpacity activeOpacity={0.7}> 
-            <Icon name="hand-coin" color="gray" size={scale(20)}/>
+            <Icon name="hand-coin" color="gray" size={scale(15)}/>
         </TouchableOpacity>
 
 
       </View>
+        
+
+
+            </ScrollView>
+
+
+      </View>
+
+
   
     
     
@@ -828,7 +835,7 @@ const styles = StyleSheet.create({
     margin: scale(12),
     borderWidth: 1,
     padding: scale(10),
-    width:scale(130),
+    width:scale(140),
     borderRadius:50,
     borderColor:'gray',
     

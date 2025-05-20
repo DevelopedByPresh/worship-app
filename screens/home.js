@@ -111,8 +111,8 @@ const Home = ()=>{
             <View style={{marginRight:scale(10)}} >
               <Image source={{uri:item.image}} style={{width:scale(200), resizeMode:'cover', height:scale(120),}}/>
             </View>
-             <Text style={{fontWeight:900,marginTop:scale(5), fontSize:scale(13)}}>{item.title}</Text>
-             <Text style={{fontWeight:400, fontSize:scale(10)}}>{item.name}</Text>
+             <Text style={{fontWeight:900,marginTop:scale(5), fontSize:scale(11)}}>{item.title}</Text>
+             <Text style={{fontWeight:400, fontSize:scale(8)}}>{item.name}</Text>
 
 
                <View style={{ position:'absolute', zIndex:999, bottom:scale(50) , right:scale(15),  borderRadius:5,       backgroundColor:'black', width:scale(30), justifyContent:'center', alignItems:'center', height:scale(20)}}>
@@ -162,8 +162,8 @@ const Home = ()=>{
             <View style={{marginRight:scale(10)}} >
               <Image source={{uri:item.image}} style={{width:scale(135), resizeMode:'cover', height:scale(270),}}/>
             </View>
-             <Text style={{fontWeight:600,marginTop:scale(5), fontSize:scale(13)}}>{item.title}</Text>
-             <Text style={{fontWeight:300, fontSize:scale(10)}}>{item.name}</Text>
+             <Text style={{fontWeight:600,marginTop:scale(5), fontSize:scale(11)}}>{item.title}</Text>
+             <Text style={{fontWeight:300, fontSize:scale(8)}}>{item.name}</Text>
                </TouchableOpacity>
 
                   <Text style={{position:'absolute', top:scale(9), left:scale(10)}}>
@@ -291,15 +291,15 @@ const Home = ()=>{
 
 
              <View >
-             <Text style={{color:'black', fontSize:scale(19), fontWeight:900}}>Blessing Ola</Text>
-             <Text style={{color:'black', fontSize:scale(11), fontWeight:400}}>Worsshipper since 2025</Text>
+             <Text style={{color:'black', fontSize:scale(14), fontWeight:900}}>Blessing Ola</Text>
+             <Text style={{color:'black', fontSize:scale(8), fontWeight:400}}>Worsshipper since 2025</Text>
              </View>
 
 
               <TouchableWithoutFeedback onPress={CloseDrawer}>
 
               <Text style={{position:'absolute', right:scale(17), top:scale(45)}}>
-                <Icon4 name="x" size={scale(27)} />
+                <Icon4 name="x" size={scale(25)} />
               </Text>
 
               </TouchableWithoutFeedback>
@@ -503,10 +503,10 @@ const Home = ()=>{
 
             <View style={{flexDirection:'row', gap:10, justifyContent:'center', alignItems:'center', }}>
 
-              <View style={{borderColor:'#2B04DB', borderWidth:1, borderRadius:50}}>
+              <View style={{borderColor:'#2B04DB', borderWidth:1, borderRadius:50,}}>
             <Icon name="bell-outline" size={scale(17)}  style={{borderRadius:50, color:'#2B04DB', padding:scale(5)}} />
 
-            <Text style={{position:'absolute',  fontSize:scale(10),left:scale(18), top:scale(-5), backgroundColor:'#2B04DB', width:scale(12), height:scale(12), color:'white', borderRadius:50, alignItems:'center', justifyContent:'center', textAlign:'center'}}>5</Text>
+            <Text style={{position:'absolute',  fontSize:scale(9),left:scale(18), top:scale(-5), backgroundColor:'#2B04DB', width:scale(13), height:scale(13), color:'white', borderRadius:50, alignItems:'center', justifyContent:'center', textAlign:'center'}}>5</Text>
               </View>
 
             <View style={{  borderColor:'#2B04DB', justifyContent:'center', alignItems:'center', borderWidth:1, width:scale(40), height:scale(40), borderRadius:50, }}>
@@ -648,7 +648,7 @@ const Home = ()=>{
             <TouchableOpacity activeOpacity={0.7}>
 
             <View style={{backgroundColor:'#FE8B6E', paddingHorizontal:scale(10),paddingVertical:scale(10), borderRadius:15, width:scale(150), height:scale(70)}}>
-             <Text>  <Icon name="church" color="white" size={scale(25)}/></Text>
+             <Text><Icon name="church" color="white" size={scale(25)}/></Text>
              
               <Text style={{marginTop:scale(8), color:'white', fontWeight:600}}>My Church</Text>
 
@@ -659,9 +659,9 @@ const Home = ()=>{
 
             <TouchableOpacity activeOpacity={0.7}>
                 <View style={{backgroundColor:'#0980B8', paddingHorizontal:scale(10),paddingVertical:scale(10), borderRadius:15, width:scale(150), height:scale(70)}}>
-             <Text style={{borderColor:'white', paddingTop:scale(1), borderRadius:50, borderWidth:2, width:scale(27), height:scale(25),  }}>  <Icon4 name="thumbs-up" color="white" size={scale(20)}/></Text>
+             <Text><Icon4 name="thumbs-up" color="white" size={scale(20)}/></Text>
              
-                 <Text style={{marginTop:scale(8), color:'white', fontWeight:600}}>  Event</Text>
+                 <Text style={{marginTop:scale(8), color:'white', fontWeight:600}}>Event</Text>
 
             </View>
              </TouchableOpacity>
@@ -817,7 +817,7 @@ const Home = ()=>{
 
 {/* Clips start */}
 
-<View style={{marginTop:scale(10)}}>
+<View style={{marginTop:scale(30)}}>
   <Text style={{fontWeight:700, fontSize:scale(17)}}>Clips</Text>
 
 
