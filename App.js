@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 import SplashScreen1 from "./screens/splashScreen1"
 import SplashScreen2 from "./screens/splashScreen2"
 import OnboardingSwiper from './screens/onBoardingSwiper';
+import Swiper1 from "./screens/swiper1"
+import Swiper2 from "./screens/swiper2"
 
 import SelectUser from './screens/selectUser';
 import SignUp from './screens/Auth/signUp';
@@ -19,6 +21,13 @@ import ResetPassword from './screens/Auth/ResetPassword';
 import ProfileSetUp from './screens/Auth/ProfileSetup';
 import Home from "./screens/home"
 import Details from './screens/details';
+
+
+import Profile from "./screens/Profile/profile"
+import SupportWorrship from "./screens/Profile/supportWorrship"
+import GeneralSettings from "./screens/Profile/GeneralSettings"
+import Privacy from "./screens/Profile/Privacy"
+import EditProfile from "./screens/Profile/EditInfo"
 
 
 import store from "./store"
@@ -74,7 +83,12 @@ export default  function App() {
       <Stack.Screen name="SplashScreen1" component={SplashScreen1} />
       <Stack.Screen name="SplashScreen2" component={SplashScreen2} />
       <Stack.Screen name="OnboardingSwiper" component={OnboardingSwiper} />
+      <Stack.Screen name="Swiper1" component={Swiper1} />
+      <Stack.Screen name="Swiper2" component={Swiper2} />
       <Stack.Screen name="SelectUser" component={SelectUser} />
+
+
+
       <Stack.Screen name="SignUp" component={SignUp} />
       <Stack.Screen name="CreatePassword" component={CreatePassword} />
       <Stack.Screen name="Login" component={Login} />
@@ -85,6 +99,15 @@ export default  function App() {
       <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
       <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="Details" component={Details} />
+
+
+
+
+      <Stack.Screen name="Profile" component={Profile} />
+      <Stack.Screen name="SupportWorrship" component={SupportWorrship} />
+      <Stack.Screen name="GeneralSettings" component={GeneralSettings} />
+      <Stack.Screen name="Privacy" component={Privacy} />
+      <Stack.Screen name="EditProfile" component={EditProfile} />
   
   
 

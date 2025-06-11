@@ -28,7 +28,7 @@ const SelectUser = ()=>{
     return(
 
         <ImageBackground source={require('../images/image4.png')} style={{flex:1}}>
-            <StatusBar translucent   StatusBarStyle='light-content'/>
+            <StatusBar style="light"/>
 
             <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(270)}}>
 

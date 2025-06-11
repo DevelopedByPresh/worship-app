@@ -45,7 +45,7 @@ const ForgotPassword = ()=>{
 
     return(
         <SafeAreaView style={{flex:1}}>
-   <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
+   <StatusBar style="dark"/>
 
             <ScrollView >
 

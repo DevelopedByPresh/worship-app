@@ -25,10 +25,10 @@ const SplashScreen2 = ()=>{
     
         useEffect(()=>{
             setTimeout(()=>{
-                navigation.navigate('OnboardingSwiper')
+                navigation.navigate('Swiper1')
                 
                 
-            },3000)
+            },2000)
         },[])
 
     
@@ -36,7 +36,7 @@ const SplashScreen2 = ()=>{
     return(
 
         <View style={{flex:1, backgroundColor:"#FFFFFF",  display:'flex', justifyContent:'center', alignItems:'center'}}>
- <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
+ <StatusBar style="dark"/>
         <View>
         <Image source={require('../images/whiteLogo.png')} style={{width:scale(250), height:scale(250), resizeMode:'cover'}}/>
 

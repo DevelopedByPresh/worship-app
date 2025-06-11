@@ -257,8 +257,8 @@ const Home = ()=>{
                 <View style={{  gap:20, flexDirection:'row', paddingHorizontal:scale(20), paddingVertical:scale(70), backgroundColor:'white', }}>
 
            
-                     
-          <View onPress={CloseDrawer}>      
+                   <TouchableOpacity onPress={()=>navigation.navigate('Profile')}> 
+          <View >      
              <View style={{backgroundColor:'white', marginTop:moderateScale(-10),  justifyContent:'center', alignItems:'center', borderWidth:1, width:scale(45), height:scale(45), borderRadius:50, borderColor:'black'}}>
                  <Image source={avatar} style={{width:scale(50), height:scale(50), borderRadius:50}}/>
              </View>
@@ -287,7 +287,7 @@ const Home = ()=>{
                </Text>
                
              </View> 
-
+     </TouchableOpacity> 
 
 
              <View >
@@ -473,7 +473,7 @@ const Home = ()=>{
 
   
 
- <StatusBar translucent backgroundColor="white"   />
+ <StatusBar style="dark"/>
 
 
  
@@ -508,10 +508,12 @@ const Home = ()=>{
 
             <Text style={{position:'absolute',  fontSize:scale(9),left:scale(18), top:scale(-5), backgroundColor:'#2B04DB', width:scale(13), height:scale(13), color:'white', borderRadius:50, alignItems:'center', justifyContent:'center', textAlign:'center'}}>5</Text>
               </View>
-
+   
+   <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Profile')}>
             <View style={{  borderColor:'#2B04DB', justifyContent:'center', alignItems:'center', borderWidth:1, width:scale(40), height:scale(40), borderRadius:50, }}>
                  <Image source={avatar} style={{width:scale(29), height:scale(29), borderRadius:50}}/>
              </View>
+             </TouchableOpacity>
 
             </View>
 
@@ -817,7 +819,7 @@ const Home = ()=>{
 
 {/* Clips start */}
 
-<View style={{marginTop:scale(30)}}>
+<View style={{marginBottom:scale(20)}}>
   <Text style={{fontWeight:700, fontSize:scale(17)}}>Clips</Text>
 
 
@@ -881,7 +883,10 @@ const Home = ()=>{
 
 
   
+ <View style={{backgroundColor:'white', height:scale(45)}}>
 
+
+</View> 
 
 
 

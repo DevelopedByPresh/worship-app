@@ -1537,7 +1537,7 @@ const ProfileSetUp = ()=>{
 //         </SafeAreaView>
 
 <View style={{flex:1, width:screenWidth-40, alignItems:'center', alignSelf:'center' }}>
-  <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
+   <StatusBar style="dark"/>
 
     <CurrentStepComponent
       screenWidth={screenWidth}

@@ -1,5 +1,5 @@
 
-import {View, Alert,   Modal,  StyleSheet, Text, StatusBar, ImageBackground, Image, SafeAreaView}from 'react-native';
+import {View, Alert,   Modal,  StyleSheet, Text, ImageBackground, Image, SafeAreaView}from 'react-native';
 
 import { useNavigation} from '@react-navigation/native';
 
@@ -8,6 +8,7 @@ import React, {useState, useEffect} from 'react'
 
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
+import { StatusBar } from 'expo-status-bar';
 
 
 
@@ -24,27 +25,30 @@ const SplashScreen1 = ()=>{
             navigation.navigate('SplashScreen2')
             
             
-        },3000)
+        },2000)
     },[])
 
     
 
     return(
 
-        <View style={{flex:1, backgroundColor:"#2B04DB",  display:'flex', justifyContent:'center', alignItems:'center'}}>
- <StatusBar translucent backgroundColor='rgba(0,0,0,0)'/>
-        <View>
-        <Image source={require('../images/blueLogo.png')} style={{width:scale(250), height:scale(250), resizeMode:'cover'}}/>
+
+
+        
+        <View style={{flex:1, backgroundColor:'#2B04DB', display:'flex', justifyContent:'center', alignItems:'center'}}>
+               <StatusBar style="light"  />
+        <Image source={require('../images/blueLogo.png')} style={{width:scale(200), height:scale(200)}}/>
+       </View>
+
+  
 
 
 
-
-
-    </View>
+    // </View>
 
 
 
-    </View>
+    // </View>
 
 
 
