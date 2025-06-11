@@ -30,15 +30,14 @@ const SelectUser = ()=>{
         <ImageBackground source={require('../images/image4.png')} style={{flex:1}}>
             <StatusBar style="light"/>
 
-            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(270)}}>
+            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(360)}}>
 
 
             <Text style={{color:'white', fontWeight:900, fontSize:scale(20)}}>Welcome To Worsship!</Text>
             <Text style={{color:'white', fontWeight:400, fontSize:scale(13), paddingVertical:10}}>How would you like to join us</Text>
-            <Text style={{color:'white', paddingVertical:scale(10), fontSize:scale(11)}}>Select an Option from Below.</Text>
 
 
-<View style={{marginTop:scale(40)}}>
+<View style={{marginTop:scale(180)}}>
 
 
 
@@ -52,11 +51,7 @@ const SelectUser = ()=>{
 
 
 
-                  <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')}>
-                <View style={styles.btn2}>
-                    <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB'}}>Log in as Admin</Text>
-                  </View>
-                  </TouchableOpacity>
+                
 
 
                   </View>
@@ -106,7 +101,7 @@ const styles = StyleSheet.create({
     
     btn2:{
         height: scale(45),
-        width:scale(250),
+        width:scale(270),
         backgroundColor:'white',
         marginTop:scale(30),
 
@@ -122,7 +117,7 @@ const styles = StyleSheet.create({
 
     btn:{
         height: scale(45),
-        width:scale(250),
+        width:scale(270),
         backgroundColor:'#2B04DB',
 
         borderRadius:50,
