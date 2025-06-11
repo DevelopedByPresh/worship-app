@@ -1061,7 +1061,7 @@ const Details = ({route})=>{
 
 
 
-     const videoSource = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp';
+     const videoSource = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4';
 
 
 
