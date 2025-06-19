@@ -6,7 +6,7 @@ import {View, Alert, TextInput, ScrollView,   Modal,  TouchableOpacity, StyleShe
 
 import { useNavigation} from '@react-navigation/native';
 
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useRef, useMemo, useCallback} from 'react'
 import { OtpInput } from "react-native-otp-entry";
 
 
@@ -17,6 +17,8 @@ import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons'
 import Icon3 from 'react-native-vector-icons/FontAwesome5'
 import Icon4 from 'react-native-vector-icons/FontAwesome'
 
+import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+
 
 
 
@@ -24,14 +26,58 @@ import Icon4 from 'react-native-vector-icons/FontAwesome'
 const VerifyEmail = ()=>{
 
     const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
+       const sheetRef = useRef(null);
+         const navigation = useNavigation()
 
     const [otp, onChangeOtp] = useState('');
 
+    const [show, setShow] = useState(false)
 
+
+    const ShowBottomSheet = ()=>{
+      setShow(true)
+    }
+
+
+    const GoToPersonalization = ()=>{
+       setShow(false)
+       navigation.navigate('ProfileSetUp')
+    }
 
 
     
-        const navigation = useNavigation()
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          // variables
+          const data = useMemo(
+            () =>
+              Array(50)
+                .fill(0)
+                .map((_, index) => `index-${index}`),
+            []
+          );
+          const snapPoints = useMemo(() => ["65%", "65%", "65%"], []);
+        
+          // callbacks
+          const handleSheetChange = useCallback((index) => {
+           
+          }, []);
+        
+        
     
     
     
@@ -44,46 +90,76 @@ const VerifyEmail = ()=>{
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
 
-<Text style={{paddingHorizontal:scale(20)}}  onPress={()=>navigation.navigate('CreatePassword')}>
-    <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('CreatePassword')}/>
+              <TouchableOpacity activeOpacity={0.6} onPress={()=>navigation.navigate('CreatePassword')}>
+                <Text style={{paddingHorizontal:scale(20)}} >
+    <Icon name="arrow-back-ios" size={scale(25)}  />
 </Text>
 
+              </TouchableOpacity>
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, paddingHorizontal:scale(20) }}>
+              
+
+
+
+
+<View style={{marginTop:scale(20), paddingHorizontal:scale(20) }}>
+
+  <View style={{flexDirection:'row', alignItems:'center', justifyContent:'space-between'}}>
+
+
 <Text style={{fontSize:20, fontWeight:600}}>Welcome to <Text style={{color:'#2B04DB'}}>Worsship</Text></Text>
+   <View >
+                        
+                                                  <TouchableOpacity activeOpacity={0.7}  >
+                                                         <View style={styles.btn3}>
+                                                             <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
+                                                           </View>
+                                                           </TouchableOpacity>
+                                                           </View>
+
+                                             </View>                
 <Text style={{fontSize:12, fontWeight:300, paddingVertical:10}}>Verify your email with the 4 digit code we sent to your email.</Text>
 
-</View>
-
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
-
-
-
-
-
-
-
+                             
 
 </View>
 
 
+                            
+
+<View style={{   justifyContent:'center', alignItems:'center',   marginTop:scale(20)}}>
 
 
-<View style={{marginTop:scale(5), width:screenWidth -40,   flex:1, paddingHorizontal:scale(20) }}>
+
+
+
+
+
+
+</View>
+
+
+
+
+<View style={{marginTop:scale(5),  justifyContent:'center',  }}>
 <TouchableOpacity activeOpacity={0.7} >
             <View style={styles.btn2}>
-                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'#2ca08e'}}>preciousatmyworsship@gmail.com  </Text>
+                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'black'}}>preciousatmyworsship@gmail.com  </Text>
                 <Icon name="edit" size={scale(12)} />
               </View>
               </TouchableOpacity>
 
-              </View>
 
 
-              <View style={{marginTop:scale(15), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
-              <OtpInput
+
+
+
+
+
+
+                    <OtpInput
             numberOfDigits={4}
             value={otp} 
             onTextChange={(text) => onChangeOtp(text)}
@@ -101,7 +177,21 @@ const VerifyEmail = ()=>{
           
           />
 
-          </View>
+        
+
+
+              </View>
+
+
+
+              
+
+
+
+             
+        
+
+         
 
 
 
@@ -114,7 +204,7 @@ const VerifyEmail = ()=>{
 
 
 
-          <View style={{display:'flex', marginTop:scale(60), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+          <View style={{display:'flex', marginTop:scale(60),  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
                                     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                               <View style={styles.btn4}>
                                                                                  
@@ -130,8 +220,8 @@ const VerifyEmail = ()=>{
 
 
 
-<View style={{marginTop:scale(50), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
-<TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('ProfileSetUp')}>
+<View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+<TouchableOpacity activeOpacity={0.7} onPress={ShowBottomSheet} >
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Verify</Text>
               </View>
@@ -153,9 +243,72 @@ const VerifyEmail = ()=>{
 
 
 
+
+
+
 </View>
 
             </ScrollView>
+
+
+            {show &&
+
+  <BottomSheet
+        ref={sheetRef}
+        index={0}
+        snapPoints={snapPoints}
+        enableDynamicSizing={false}
+        onChange={handleSheetChange}    
+      >
+
+
+        <BottomSheetScrollView contentContainerStyle={styles.contentContainer}>
+
+          <View style={{alignItems:'center', marginTop:scale(10)}}>
+          <Image source={require('../../images/SuccessMsg.png')} style={{width:scale(250), height:scale(220)}}/>
+
+
+          <Text style={{fontWeight:600, fontSize:scale(13)}}>Congrats!</Text>
+
+          <View style={{alignItems:'center', justifyContent:'center'}}>
+
+         
+
+          <Text style={{marginTop:scale(10), fontSize:scale(11), fontWeight:300, width:scale(210), alignItems:'center', justifyContent:'center'}}>You have successfully verified your account. Let’s personalize your experience in a few steps</Text>
+       </View>
+          </View>
+
+
+
+
+
+          
+         <View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+             <TouchableOpacity activeOpacity={0.7} onPress={GoToPersonalization} >
+            <View style={styles.btn5}>
+                <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Start my Personalization</Text>
+              </View>
+              </TouchableOpacity>
+
+              </View>
+
+
+       
+
+
+  
+
+
+
+
+        </BottomSheetScrollView>
+    
+
+
+
+      </BottomSheet>
+
+} 
 
 
 
@@ -189,9 +342,9 @@ const styles = StyleSheet.create({
   btn4:{
     height: scale(35),
     width:scale(200),
-    backgroundColor: '#ceceff',
+    backgroundColor: '#F1F2FF',
    // backgroundColor: '#aaa7ff',
-    marginTop:scale(20),
+    marginTop:scale(10),
     borderWidth:0.2,
     borderColor: 'gray',
     borderRadius:50,
@@ -224,23 +377,19 @@ backgroundColor:'#2B04DB'
 },
 
 container1:{
-  paddingHorizontal:scale(20),
-  justifyContent:'flex-start',
- 
+  paddingHorizontal:scale(40),
+ // justifyContent:'flex-start',
 
-
-gap:20,
-marginTop:20,
-elevation:20
+marginTop:scale(40),
 
 },
 
 pinCodeContainer:{
-height:50
+height:scale(40)
 
 },
 pinCodeText:{
-fontSize:20
+fontSize:scale(17)
 
 },
 
@@ -252,7 +401,7 @@ fontSize:20
     btn2:{
         height: scale(30),
         width:scale(200),
-        backgroundColor:'#d3f4ec',
+        backgroundColor:'#F1F2FF',
         borderRadius:50,
         justifyContent:'center',
         alignItems:'center',
@@ -280,12 +429,31 @@ fontSize:20
 
 
 
+    
+
+  btn3:{
+    height: scale(30),
+    width:scale(50),
+    backgroundColor: '#F1F2FF',
+    borderRadius:50,
+    justifyContent:'center',
+   
+    textAlign:'center',
+    alignItems:'center'
+  //elevation:5
+    
+
+},
+
+
+
+
 
     btn:{
        
 
 
-        height: scale(40),
+        height: scale(45),
         width:scale(270),
         backgroundColor:'#2B04DB',
        // marginTop:30,
@@ -298,6 +466,34 @@ fontSize:20
         
 
     }, 
+
+
+
+
+
+
+        btn5:{
+       
+
+
+        height: scale(45),
+        width:scale(270),
+        backgroundColor:'#573EFF',
+       // marginTop:30,
+        borderWidth:0.3,
+        borderColor:'gray',
+        borderRadius:50,
+        justifyContent:'center',
+        alignItems:'center',
+        flexDirection:'row'
+        
+
+    }, 
+
+
+
+
+    
 
     
 })

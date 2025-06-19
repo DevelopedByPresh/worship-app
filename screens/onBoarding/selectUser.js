@@ -27,17 +27,17 @@ const SelectUser = ()=>{
 
     return(
 
-        <ImageBackground source={require('../images/image4.png')} style={{flex:1}}>
+        <ImageBackground source={require('../../images/image4.png')} style={{flex:1}}>
             <StatusBar style="light"/>
 
             <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(360)}}>
 
 
-            <Text style={{color:'white', fontWeight:900, fontSize:scale(20)}}>Welcome To Worsship!</Text>
-            <Text style={{color:'white', fontWeight:400, fontSize:scale(13), paddingVertical:10}}>How would you like to join us</Text>
+            <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:900, fontSize:scale(17)}}>Welcome To Worsship!</Text>
+            <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:400, fontSize:scale(15), paddingVertical:10}}>How would you like to join us?</Text>
 
 
-<View style={{marginTop:scale(180)}}>
+<View style={{marginTop:scale(120), justifyContent:'center', alignItems:'center'}}>
 
 
 
@@ -48,10 +48,19 @@ const SelectUser = ()=>{
                   </TouchableOpacity>
 
 
+                  </View>
 
 
 
-                
+                  <View style={{marginTop:scale(30)}}>
+
+
+
+              <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('SignUp')}>
+                <View style={styles.btn2}>
+                    <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white'}}>Use as a Guest</Text>
+                  </View>
+                  </TouchableOpacity>
 
 
                   </View>
@@ -101,9 +110,8 @@ const styles = StyleSheet.create({
     
     btn2:{
         height: scale(45),
-        width:scale(270),
-        backgroundColor:'white',
-        marginTop:scale(30),
+        width:scale(290),
+        backgroundColor:'#5EC4B3',
 
         borderRadius:50,
         justifyContent:'center',
@@ -117,7 +125,7 @@ const styles = StyleSheet.create({
 
     btn:{
         height: scale(45),
-        width:scale(270),
+        width:scale(290),
         backgroundColor:'#2B04DB',
 
         borderRadius:50,

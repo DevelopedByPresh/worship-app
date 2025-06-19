@@ -134,7 +134,7 @@ const EditProfile = ()=>{
                           <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
                                  </View>
                     </TouchableOpacity>
-                    <Text style={{fontWeight:700, fontSize:scale(17)}}>Edit Personal Info</Text>
+                    <Text style={{fontWeight:700, fontSize:scale(15)}}>Edit Personal Info</Text>
                 </View>
 
 
@@ -328,7 +328,7 @@ const EditProfile = ()=>{
 
 
 
-       <View style={{justifyContent:'center', marginTop:scale(40), alignItems:'center'}}>
+       <View style={{justifyContent:'center', marginTop:scale(60), alignItems:'center'}}>
    
                      <TouchableOpacity activeOpacity={0.7}  >
                                              <View style={{ height: scale(45),

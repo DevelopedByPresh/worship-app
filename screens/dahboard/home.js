@@ -17,22 +17,22 @@ import Icon2 from 'react-native-vector-icons/MaterialIcons'
 import Icon3 from 'react-native-vector-icons/SimpleLineIcons'
 import Icon4 from 'react-native-vector-icons/FontAwesome6'
 
-import Video, {VideoRef} from 'react-native-video';
+
 
 
 import { StatusBar } from 'expo-status-bar';
 
 
 
-import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
+import { scale,  moderateScale } from 'react-native-size-matters'
 
-import placeholderImage from "../images/image2.png"
-import avatar from "../images/avatar.png"
+import placeholderImage from "../../images/image2.png"
+import avatar from "../../images/avatar.png"
 
 
 import { useVideoPlayer, VideoView } from 'expo-video';
 
-import {TrendingData, ClipsData} from "./data"
+import {TrendingData, ClipsData} from "../data"
 
 
 
@@ -115,7 +115,7 @@ const Home = ()=>{
              <Text style={{fontWeight:400, fontSize:scale(8)}}>{item.name}</Text>
 
 
-               <View style={{ position:'absolute', zIndex:999, bottom:scale(50) , right:scale(15),  borderRadius:5,       backgroundColor:'black', width:scale(30), justifyContent:'center', alignItems:'center', height:scale(20)}}>
+               <View style={{ position:'absolute', zIndex:999, bottom:scale(50) , right:scale(15),  borderRadius:5,  backgroundColor:'black', width:scale(30), justifyContent:'center', alignItems:'center', height:scale(20)}}>
             <Text style={{color:'white', fontWeight:600, fontSize:scale(9)}}>{item.time}</Text>
           </View>
                </TouchableOpacity>
@@ -222,7 +222,7 @@ const Home = ()=>{
   
 
       Alert.alert(
-        "Alert",
+        "Log out",
         "Are you sure you want to Log out?",
         [
           {
@@ -254,17 +254,17 @@ const Home = ()=>{
             
 
 
-                <View style={{  gap:20, flexDirection:'row', paddingHorizontal:scale(20), paddingVertical:scale(70), backgroundColor:'white', }}>
+                <View style={{  gap:scale(20), flexDirection:'row', paddingHorizontal:scale(20), paddingVertical:scale(70), backgroundColor:'white', }}>
 
            
-                   <TouchableOpacity onPress={()=>navigation.navigate('Profile')}> 
+                   <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Profile')}> 
           <View >      
              <View style={{backgroundColor:'white', marginTop:moderateScale(-10),  justifyContent:'center', alignItems:'center', borderWidth:1, width:scale(45), height:scale(45), borderRadius:50, borderColor:'black'}}>
                  <Image source={avatar} style={{width:scale(50), height:scale(50), borderRadius:50}}/>
              </View>
 
-     <Text 
-     style={{
+        <Text 
+           style={{
           position:'absolute',
           borderColor:'#100076',
           borderWidth:1.5,
@@ -298,8 +298,8 @@ const Home = ()=>{
 
               <TouchableWithoutFeedback onPress={CloseDrawer}>
 
-              <Text style={{position:'absolute', right:scale(17), top:scale(45)}}>
-                <Icon4 name="x" size={scale(25)} />
+              <Text style={{position:'absolute', right:scale(20), top:scale(45)}}>
+                <Icon4 name="x" size={scale(22)} />
               </Text>
 
               </TouchableWithoutFeedback>
@@ -336,7 +336,7 @@ const Home = ()=>{
 
              <TouchableOpacity activeOpacity={0.7}  >
              <View style={{ flexDirection:'row',  marginTop:scale(30), alignItems:'center', gap:scale(12)}} onPress={Logout}  >
-             <Icon name="church" size={scale(13)}  color='white' />
+             <Icon4 name="person-praying" size={scale(13)}  color='white' />
              <Text style={{fontWeight:500, fontSize:scale(12), color:'white'}} >Prayer Request</Text>
 
              </View>
@@ -626,7 +626,7 @@ const Home = ()=>{
               </View>
 
               <View>
-                <Image source={require('../images/oy.png')} style={{width:scale(130), height:scale(130)}}/>
+                <Image source={require('../../images/oy.png')} style={{width:scale(130), height:scale(130)}}/>
               </View>
             </View>
 
@@ -647,7 +647,7 @@ const Home = ()=>{
 
           <View style={{marginTop:scale(10),  flexDirection:'row', gap:scale(15)}}>
 
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('MyChurch')}>
 
             <View style={{backgroundColor:'#FE8B6E', paddingHorizontal:scale(10),paddingVertical:scale(10), borderRadius:15, width:scale(150), height:scale(70)}}>
              <Text><Icon name="church" color="white" size={scale(25)}/></Text>
@@ -717,7 +717,7 @@ const Home = ()=>{
 
              <View style={{marginTop:scale(10),  flexDirection:'row', gap:scale(15)}}>
 
-              <TouchableOpacity activeOpacity={0.7}>
+              <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Donate')}>
 
             <View style={{backgroundColor:'#3032A3', paddingHorizontal:scale(10),paddingVertical:scale(10), borderRadius:15, width:scale(150), height:scale(70)}}>
              <Text>  <Icon name="hand-coin" color="white" size={scale(25)}/></Text>
@@ -819,7 +819,7 @@ const Home = ()=>{
 
 {/* Clips start */}
 
-<View style={{marginBottom:scale(20)}}>
+<View style={{marginTop:scale(15)}}>
   <Text style={{fontWeight:700, fontSize:scale(17)}}>Clips</Text>
 
 
@@ -927,7 +927,7 @@ const styles = StyleSheet.create({
 
         height: scale(25),
         width:scale(130),
-        backgroundColor:'#573eff',
+        backgroundColor:'#573EFF',
         marginTop:scale(30),
         borderWidth:0.3,
         borderColor:'gray',

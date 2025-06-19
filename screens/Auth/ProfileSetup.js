@@ -176,7 +176,7 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
     <View style={{flex:1, marginTop:scale(60),  width:screenWidth -40,  }}>
 
       <Text onPress={()=>navigation.navigate('SignUp')} style={{paddingHorizontal:scale(20),}}>
-          <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('SignUp')}/>
+          <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('VerifyEmail')}/>
       </Text>
   
 
@@ -228,8 +228,8 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
                         
                    
                                      <TouchableOpacity activeOpacity={0.7} >
-                                   <View style={styles.btn2}>
-                                       <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Skip </Text>
+                                   <View style={styles.btn4}>
+                                       <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
                                      </View>
                                      </TouchableOpacity>
 
@@ -267,11 +267,21 @@ const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleChec
 
   <View style={{flex:1, marginTop:scale(60),   width:screenWidth -40, }}>
 
+    <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
+   
+  
+
                          <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
 
                          <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn3}>
-                                     <Text style={{fontSize:scale(13), alignItems:'center', fontWeight:'bold', color:'#2ca08e' }}> 1of 8 </Text>
+                                     <Text style={{fontSize:scale(13), alignItems:'center', fontWeight:'bold', color:'#2B04DB' }}>1 of 8 </Text>
                                    </View>
                                    </TouchableOpacity>
 
@@ -284,7 +294,7 @@ const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleChec
   <Text style={{fontSize:scale(12), fontWeight:800}}>What Best Describes Your</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Faith Journey?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
-  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-7)}}>your Feed.</Text>
   </View>
 
 
@@ -326,10 +336,10 @@ const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleChec
 
 
                  <View style={{ marginBottom:scale(10), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                 <View style={styles.btn2} onPress={onPrevious}>
+                       <TouchableOpacity activeOpacity={0.7}  >
+                                 <View style={styles.btn4}>
                               
-                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip</Text>
                                    </View>
                                    </TouchableOpacity>
                  
@@ -368,12 +378,19 @@ const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, hand
 
   <View style={{flex:1, marginTop:scale(80),   width:screenWidth -40, }}>
 
+    <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
 
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
                           <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn3}>
                               
-                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 2 of 8 </Text>
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 2 of 8 </Text>
                                    </View>
                                    </TouchableOpacity>
                                    </View>
@@ -383,7 +400,7 @@ const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, hand
   <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Worship</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Experience?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
-  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-7)}}>your Feed.</Text>
   </View>
 
 
@@ -423,10 +440,10 @@ const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, hand
 
 
                  <View style={{ marginTop:scale(5), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                 <View style={styles.btn2} onPress={onPrevious}>
+                       <TouchableOpacity activeOpacity={0.7} >
+                                 <View style={styles.btn4} >
                               
-                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
                                    </View>
                                    </TouchableOpacity>
                  
@@ -462,11 +479,18 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
 
   <View style={{flex:1, marginTop:scale(80), width:screenWidth -40, }}>
 
+     <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
                           <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn3}>
                               
-                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 3 of 8 </Text>
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 3 of 8 </Text>
                                    </View>
                                    </TouchableOpacity>
                                    </View>
@@ -476,7 +500,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
   <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Church</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Style?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:scale(10)}}>Please Select one, we will use this to Personalize </Text>
-  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+  <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-7)}}>your Feed.</Text>
   </View>
 
 
@@ -516,11 +540,11 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
 
 
 
-                 <View style={{ marginTop:scale(5), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                 <View style={styles.btn2}  onPress={onPrevious}>
+                 <View style={{ marginTop:scale(-10), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.7} >
+                                 <View style={styles.btn4}  >
                               
-                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onPrevious}>Previous </Text>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }} >Skip </Text>
                                    </View>
                                    </TouchableOpacity>
                  
@@ -561,11 +585,19 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
   <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
 
 
+      <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
                           <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn3}>
                               
-                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 4 of 8 </Text>
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 4 of 8 </Text>
                                    </View>
                                    </TouchableOpacity>
                                    </View>
@@ -649,16 +681,16 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
 
 
 
-                 <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                 <View style={styles.btn2}  onPress={onPrevious}>
+                 <View style={{ marginBottom:scale(50), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity activeOpacity={0.6} >
+                                 <View style={styles.btn4}>
                               
-                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip</Text>
                                    </View>
                                    </TouchableOpacity>
                  
                  
-                                   <TouchableOpacity activeOpacity={0.7} onPress={onNext}>
+                                   <TouchableOpacity activeOpacity={0.6} onPress={onNext}>
                                  <View style={styles.btn2} onPress={onNext}>
                                      <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next </Text>
                                    </View>
@@ -690,12 +722,19 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
 
   <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
 
+       <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
 
                           <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn3}>
                               
-                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 5 of 8 </Text>
+                                     <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 5 of 8 </Text>
                                    </View>
                                    </TouchableOpacity>
                                    </View>
@@ -743,11 +782,11 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
 
 
 
-                 <View style={{ marginBottom:scale(20), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                       <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                 <View style={styles.btn2} onPress={onPrevious}>
+                 <View style={{ marginBottom:scale(40), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                       <TouchableOpacity >
+                                 <View style={styles.btn4}>
                               
-                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                     <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip</Text>
                                    </View>
                                    </TouchableOpacity>
                  
@@ -781,12 +820,21 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
               <View style={{flex:1, marginTop:scale(70),  width:screenWidth -40, }}>
 
 
+                
+       <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
             
                                       <TouchableOpacity activeOpacity={0.7}  >
                                              <View style={styles.btn3}>
                                           
-                                                 <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 6 of 8 </Text>
+                                                 <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 6 of 8 </Text>
                                                </View>
                                                </TouchableOpacity>
                                                </View>
@@ -870,10 +918,10 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
             
             
                              <View style={{ marginBottom:scale(45), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                                   <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                             <View style={styles.btn2}  onPress={onPrevious}>
+                                   <TouchableOpacity activeOpacity={0.7}  >
+                                             <View style={styles.btn4} >
                                           
-                                                 <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                                 <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
                                                </View>
                                                </TouchableOpacity>
                              
@@ -910,12 +958,22 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
 
                           <View style={{flex:1, marginTop:scale(70),  width:screenWidth -40, }}>
 
+
+                            
+                
+       <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
                         
                                                   <TouchableOpacity activeOpacity={0.7}  >
                                                          <View style={styles.btn3}>
                                                       
-                                                             <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 7 of 8 </Text>
+                                                             <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 7 of 8 </Text>
                                                            </View>
                                                            </TouchableOpacity>
                                                            </View>
@@ -925,7 +983,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                           <Text style={{fontSize:scale(12), fontWeight:800}}>Would You Like to Join a Community</Text>
                           <Text style={{fontSize:scale(12), fontWeight:800}}>Group?</Text>
                           <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
-                          <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
+                          <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-7)}}>your Feed.</Text>
                           </View>
                         
                         
@@ -1000,10 +1058,10 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                         
                         
                                          <View style={{ marginBottom:scale(40), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                                               <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                                         <View style={styles.btn2}  onPress={onPrevious}>
+                                               <TouchableOpacity activeOpacity={0.7}  >
+                                                         <View style={styles.btn4}>
                                                       
-                                                             <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}>Previous </Text>
+                                                             <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
                                                            </View>
                                                            </TouchableOpacity>
                                          
@@ -1041,12 +1099,21 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                       <View style={{flex:1, marginTop:scale(80), width:screenWidth -40, }}>
 
 
+                                                   
+       <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+        <Text  style={{paddingHorizontal:scale(20),}}>
+          <Icon name="arrow-back-ios" size={scale(23)} />
+      </Text>
+
+    </TouchableOpacity>
+
+
 <View style={{display:'flex', justifyContent:'center', alignItems:'flex-end', paddingHorizontal:scale(20) }}>
                                     
                                                               <TouchableOpacity activeOpacity={0.7}  >
                                                                      <View style={styles.btn3}>
                                                                   
-                                                                         <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }}> 8 of 8 </Text>
+                                                                         <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2B04DB' }}> 8 of 8 </Text>
                                                                        </View>
                                                                        </TouchableOpacity>
                                                                        </View>
@@ -1099,17 +1166,17 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                     
                                     
                                                      <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
-                                                           <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                                                     <View style={styles.btn2} onPress={onPrevious}>
+                                                           <TouchableOpacity activeOpacity={0.7}  >
+                                                                     <View style={styles.btn4} >
                                                                   
-                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'#2B04DB' }}>Skip </Text>
                                                                        </View>
                                                                        </TouchableOpacity>
                                                      
                                                      
                                                                        <TouchableOpacity activeOpacity={0.7} onPress={onNext} >
                                                                      <View style={styles.btn2} onPress={onNext}>
-                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Finish </Text>
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }}  onPress={onNext}>Next</Text>
                                                                        </View>
                                                                        </TouchableOpacity>
                                                      
@@ -1139,6 +1206,14 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
          
 
                                       <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
+
+
+                                           <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
+                                              <Text  style={{paddingHorizontal:scale(20),}}>
+                                                   <Icon name="arrow-back-ios" size={scale(23)} />
+                                                          </Text>
+
+                                                     </TouchableOpacity>
                                     
                                                              
                                     
@@ -1154,7 +1229,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                        <TouchableOpacity onPress={authenticate}>
 
                                 
-                                      <View style={{marginTop:scale(40), alignItems:'center'}} >
+                                      <View style={{marginTop:scale(40), alignItems:'center',  borderRadius:50}} >
 
                                       <LottieView
                                     //  onPress={authenticateUser}
@@ -1163,16 +1238,32 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                        autoPlay
                                        loop={true}
                                        style={styles.animation}
+                                        colorFilters={[
+                                              {
+                                                keypath: 'button',
+                                                 color: '#2B04DB',
+                                                                  },
+                                             {
+                                               keypath: 'Sending Loader',
+                                               color: '#2B04DB',
+                                                       },
+                                               ]}
+                                       
                                          />
 
-                                         <Image  source={require('../../images/fingerprint.png')} style={{width:scale(120), height:scale(120), position:'absolute',  top:scale(16), left:scale(97)}}/>
+                                         <View style={{ width:scale(70), zIndex:999,  alignItems:'center', justifyContent:'center', height:scale(70), position:'absolute',  backgroundColor:'#2B04DB',  borderRadius:50,  top:scale(40), left:'auto'}}>
+                                          <Image  source={require('../../images/Frame.png')} style={{width:scale(30),  height:scale(30),}}/>
 
+
+                                         </View>
+
+                
               
 
                                       </View>
                                       </TouchableOpacity>
 
-                                      <Text style={{fontSize:11, alignItems:'center', textAlign:'center', fontWeight:350, marginTop:scale(13)}}> Kindly touch fingerprint to Pledge</Text>
+                                      <Text style={{fontSize:scale(11), alignItems:'center', textAlign:'center', fontWeight:350, marginTop:scale(13)}}> Kindly touch fingerprint to Pledge</Text>
 
                                     
 
@@ -1183,10 +1274,10 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                     
                                     
                                                      <View style={{ marginBottom:scale(60), flex:1,  gap:35, justifyContent:'center', alignItems:'center'}}>
-                                                           <TouchableOpacity activeOpacity={0.7}  onPress={onPrevious}>
-                                                                     <View style={styles.btn2} onPress={onPrevious}>
+                                                           <TouchableOpacity activeOpacity={0.7}  >
+                                                                     <View style={styles.btn} >
                                                                   
-                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} onPress={onPrevious}>Previous </Text>
+                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} >Let's Worrship </Text>
                                                                        </View>
                                                                        </TouchableOpacity>
                                                      
@@ -1251,14 +1342,14 @@ const ProfileSetUp = ()=>{
     const [selectedCommunity, setSelectedCommunity] = useState(null);
     const [selectedReminder, setSelectedReminder] = useState(null);
 
-    const options = ['Under 18', '19 -34', '35 - 44', '45 - 64', '65+'];
+    const options = ['Under 18', '18 -34', '35 - 44', '45 - 64', '65+'];
     const Journeyoptions = [" I'm new to Faith", " I'm Growing in Faith", " I'm deeply Committed to Faith", ];
     const ExperienceOptions = ["Live Streaming Sermons", "Worship Music and Choir Sessions", "Bible Study and Devotionals", ];
     const ChurchStyleOptions = ["Contemporary Worship", "Traditional Worship", "Spirit Filled / Charismatic Worship", "Bible Based Teaching" ];
     const DenominationOptions = ["Celestial", "Methodist", "Baptist", "Catholic", "Pentecost", "C & S", "The Apostolic", "Lutheran", "Adventism", "Anglican", "CAC", "Presbyterian" ];
     const OftenOptions = ["Weekly", "Daily", "Bi-Weekly" ];
     const LanguageOptions = ["Igbo", "French", "Youruba", 'Hausa', 'English', "Pidgin", 'Russian', 'Swahili', 'Italian', 'Spanish' ];
-    const CommunityOptions = ["Bible Study", "Prayer Group", "Worship Group", 'Not Now', 'English', "Word Study", 'Testimony Sharing' ];
+    const CommunityOptions = ["Bible Study", "Prayer Group", "Worship Group", 'Not Now', "Word Study", 'Testimony Sharing' ];
     const ReminderOptions = ["Yes, send me Daily Verses and Inspiration", "No, I will check the App when i want",  ];
 
 
@@ -1605,22 +1696,24 @@ const ProfileSetUp = ()=>{
 
         <Modal
           animationType="slide"
-          transparent={true}
-          visible={modalVisible}
-          onRequestClose={() => {
-            setModalVisible(!modalVisible);
-          }}>
+         // transparent={true}
+          visible={modalVisible}>
           <View style={styles.centeredView}>
-            <View style={styles.modalView}>
-              <Icon name="check-circle"  size={scale(35)} color='green'/>
-              <Text style={{textAlign:'center',marginTop:scale(5), fontWeight:500}}>Congratulations!</Text>
+           
+
+              <Image source={require('../../images/SuccessMsg.png')} style={{width:scale(200), height:scale(200)}}/>
+
+
+
+
+              <Text style={{textAlign:'center',marginTop:scale(20), fontWeight:700}}>Congratulations!!</Text>
               <Text style={{textAlign:'center',marginTop:scale(5), fontWeight:500}}>You have Successfully Pledged!</Text>
               <Pressable
                 style={[styles.button, styles.buttonClose]}
                 onPress={Move}>
                 <Text style={styles.textStyle}>Let's Worsship</Text>
               </Pressable>
-            </View>
+           
           </View>
         </Modal>
         </View>
@@ -1653,7 +1746,9 @@ const styles = StyleSheet.create({
 
   centeredView: {
   flex:1,
- backgroundColor:'rgba(0,0,0,0.5)'
+
+ justifyContent:'center',
+ alignItems:'center',
     
   },
 
@@ -1678,9 +1773,9 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   button: {
-    borderRadius: 10,
-    marginTop:scale(20),
-   width:scale(180),
+    borderRadius: 50,
+    marginTop:scale(200),
+   width:scale(290),
    height:scale(50),
    justifyContent:'center',
    alignItems:'center',
@@ -1713,7 +1808,7 @@ const styles = StyleSheet.create({
   btn3:{
     height: scale(30),
     width:scale(50),
-    backgroundColor: '#d3f4ec',
+    backgroundColor: '#F1F2FF',
     marginTop:scale(10),
     borderRadius:50,
     justifyContent:'center',
@@ -1727,6 +1822,24 @@ const styles = StyleSheet.create({
 
 
 
+
+       
+    btn4:{
+        height: scale(30),
+        width:scale(120),
+        backgroundColor: 'transparent',
+        marginTop:30,
+        borderWidth:0.3,
+        borderColor: '#2B04DB',
+        borderRadius:50,
+        justifyContent:'center',
+       
+        textAlign:'center',
+        alignItems:'center'
+      //elevation:5
+        
+
+    },
 
        
     btn2:{
@@ -1787,7 +1900,7 @@ const styles = StyleSheet.create({
        // marginTop:30,
         borderWidth:0.3,
         borderColor:'gray',
-        borderRadius:10,
+        borderRadius:50,
         justifyContent:'center',
         alignItems:'center',
         flexDirection:'row'
@@ -1820,7 +1933,9 @@ const styles = StyleSheet.create({
       height:scale(150), 
       alignItems: 'center',
       justifyContent: 'center',
-    //  zIndex:999
+    //  backgroundColor:'#2B04DB',
+     // borderRadius:50,
+      zIndex:999
     },
 
 

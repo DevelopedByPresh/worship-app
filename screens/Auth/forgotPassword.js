@@ -50,20 +50,26 @@ const ForgotPassword = ()=>{
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(100),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(70),  paddingHorizontal:scale(20)}}>
 
-<Text style={{paddingHorizontal:scale(15)}} onPress={()=>navigation.navigate('Login')}>
-    <Icon name="arrow-back-ios" size={scale(20)}  onPress={()=>navigation.navigate('Login')}/>
-</Text>
+                <TouchableOpacity onPress={()=>navigation.navigate('Login')} activeOpacity={0.6}>
+
+                    <Text style={{   paddingHorizontal:scale(15)}}>
+           <Icon name="arrow-back-ios" size={scale(25)}  />
+              </Text>
+
+                </TouchableOpacity>
 
 
-<View style={{marginTop:scale(35), width:screenWidth -40, flex:1, paddingHorizontal:scale(15) }}>
+
+
+<View style={{marginTop:scale(50), paddingHorizontal:scale(10)  }}>
 <Text style={{fontSize:scale(13), fontWeight:800}}>Reset Password</Text>
 <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(10)}}>Add your email registered to this Account. We will </Text>
 <Text style={{fontSize:scale(9), fontWeight:300,paddingVertical:scale(1) }}>send you a link via email to reset password </Text>
 </View>
 
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
+<View style={{   justifyContent:'center', alignItems:'center',  marginTop:scale(20)}}>
 
 
 
@@ -96,7 +102,7 @@ const ForgotPassword = ()=>{
 </View>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(70),  justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('VerifyPassword')} >
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Send</Text>

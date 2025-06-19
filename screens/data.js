@@ -228,4 +228,83 @@ export  const ClipsData = [
 
 
 
+
+
+
+    
+export  const Churches = [
+
+
+      
+         { 
+        id: '1',
+       name:'House on the rock',
+       location:'Lekki Epe Expressway, Lagos',
+       image:require('../images/houseRock.png'),
+       
+       },
+   
+
+
+         { 
+        id: '2',
+       name:'Daystar Christian Centre',
+       location:'Oregun, Lagos',
+       image:require('../images/dayStar.png'),
+       
+       },
+
+
+
+    
+
+
+
+
+
+       
+         
+         { 
+        id: '3',
+       name:'House on the rock',
+       location:'Lekki Epe Expressway, Lagos',
+       image:require('../images/houseRock.png'),
+       
+       },
+
+       
+
+         { 
+        id: '4',
+       name:'Daystar Christian Centre',
+       location:'Oregun, Lagos',
+       image:require('../images/dayStar.png'),
+       
+       },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+    ];
+
+
+
+
+
+
+
+
+
+
    

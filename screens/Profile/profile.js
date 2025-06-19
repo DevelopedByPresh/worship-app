@@ -64,6 +64,8 @@ const Profile = ()=>{
         <StatusBar style="dark"/>
 
         <View style={styles.container}>
+
+          
           <View style={{   width:'100%', backgroundColor:'whitesmoke', height: scale(170)}}>
 
 
@@ -73,7 +75,7 @@ const Profile = ()=>{
                           <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
                                  </View>
                     </TouchableOpacity>
-                    <Text style={{fontWeight:700, fontSize:scale(17)}}>My Profile</Text>
+                    <Text style={{fontWeight:700, fontSize:scale(15)}}>My Profile</Text>
                 </View>
 
 
@@ -249,7 +251,7 @@ const Profile = ()=>{
   {/* others start */}
           <View style={{paddingHorizontal:scale(5), marginTop:scale(20)}}>
 
-            <Text style={{fontWeight:600, fontSize:scale(15)}}>Others</Text>
+            <Text style={{fontWeight:600, fontSize:scale(13)}}>Others</Text>
 
 
             <View style={{ marginTop:scale(10), flexDirection:'row', gap:scale(5)}}>

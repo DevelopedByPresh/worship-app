@@ -4,13 +4,12 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 import { useEffect, useState } from 'react';
 
-import SplashScreen1 from "./screens/splashScreen1"
-import SplashScreen2 from "./screens/splashScreen2"
-import OnboardingSwiper from './screens/onBoardingSwiper';
-import Swiper1 from "./screens/swiper1"
-import Swiper2 from "./screens/swiper2"
+import SplashScreen1 from "./screens/onBoarding/splashScreen1"
+import SplashScreen2 from "./screens/onBoarding/splashScreen2"
+import Swiper1 from "./screens/onBoarding/swiper1"
+import Swiper2 from "./screens/onBoarding/swiper2"
+import SelectUser from './screens/onBoarding/selectUser';
 
-import SelectUser from './screens/selectUser';
 import SignUp from './screens/Auth/signUp';
 import CreatePassword from './screens/Auth/createPassword';
 import Login from './screens/Auth/Login';
@@ -18,9 +17,22 @@ import VerifyEmail from './screens/Auth/VerifyEmail';
 import ForgotPassword from './screens/Auth/forgotPassword';
 import VerifyPassword from './screens/Auth/verifyPassword';
 import ResetPassword from './screens/Auth/ResetPassword';
+
+
+
+
 import ProfileSetUp from './screens/Auth/ProfileSetup';
-import Home from "./screens/home"
-import Details from './screens/details';
+import Home from "./screens/dahboard/home"
+import Details from './screens/dahboard/details';
+import Donate from "./screens/Donate"
+import MyChurch from "./screens/Church/myChurch"
+import MyChurchDetails from "./screens/Church/myChurchDetails"
+import Calendar from './screens/Church/Calendar';
+import JoinSession from './screens/Church/joinSession';
+import Session from './screens/Church/session';
+import ChurchDetails from './screens/Church/churchDetails';
+
+
 
 
 import Profile from "./screens/Profile/profile"
@@ -32,6 +44,7 @@ import EditProfile from "./screens/Profile/EditInfo"
 
 import store from "./store"
 import {Provider} from 'react-redux'
+
 
 
 
@@ -82,7 +95,6 @@ export default  function App() {
     <Stack.Navigator screenOptions={{headerShown: false}}>
       <Stack.Screen name="SplashScreen1" component={SplashScreen1} />
       <Stack.Screen name="SplashScreen2" component={SplashScreen2} />
-      <Stack.Screen name="OnboardingSwiper" component={OnboardingSwiper} />
       <Stack.Screen name="Swiper1" component={Swiper1} />
       <Stack.Screen name="Swiper2" component={Swiper2} />
       <Stack.Screen name="SelectUser" component={SelectUser} />
@@ -96,9 +108,19 @@ export default  function App() {
       <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
       <Stack.Screen name="VerifyPassword" component={VerifyPassword} />
       <Stack.Screen name="ResetPassword" component={ResetPassword} />
+
+
+
       <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
       <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="Details" component={Details} />
+      <Stack.Screen name="Donate" component={Donate} />
+      <Stack.Screen name="MyChurch" component={MyChurch} />
+      <Stack.Screen name="MyChurchDetails" component={MyChurchDetails} />
+      <Stack.Screen name="Calendar" component={Calendar} />
+      <Stack.Screen name="JoinSession" component={JoinSession} />
+      <Stack.Screen name="Session" component={Session} />
+      <Stack.Screen name="ChurchDetails" component={ChurchDetails} />
 
 
 

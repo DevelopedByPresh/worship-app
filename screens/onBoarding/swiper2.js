@@ -30,7 +30,7 @@ const Swiper2 = ()=>{
 
 
         
-        <ImageBackground source={require('../images/image1.png')} style={{flex:1}}>
+        <ImageBackground source={require('../../images/image1.png')} style={{flex:1}}>
               <StatusBar style="light"  />
 
               <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(550)}}>

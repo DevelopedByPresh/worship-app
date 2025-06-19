@@ -58,26 +58,65 @@ const Login = ()=>{
     
 
     return(
-        <SafeAreaView style={{flex:1}}>
+        <View style={{flex:1}}>
    <StatusBar style="dark"/>
+
+
+<View style={{flex:1}}>
+
+
+
+
+     <View style={{ paddingHorizontal:scale(30),  width:'100%', backgroundColor:'whitesmoke', height: scale(170)}}>
+
+      <TouchableOpacity  onPress={()=>navigation.navigate('SignUp')} activeOpacity={0.6}>
+            <Text style={{ marginTop:scale(60)}} >
+               <Icon name="arrow-back-ios" size={scale(23)}  />
+              </Text>
+
+      </TouchableOpacity>
+   
+           
+   
+   
+   <View style={{marginTop:scale(25),   flex:1, }}>
+ <Text style={{fontSize:scale(13), fontWeight:600}}>Welcome Back <Text style={{color:'#2B04DB'}}>Precious</Text></Text>
+<Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(5)}}>Continue with your Email and Password to Log in.</Text>
+<Text style={{fontSize:scale(9), fontWeight:300,}}>Let's continue your Faith Journey.</Text>
+   </View>
+   
+   
+                 
+   
+   
+   
+                        
+   
+   
+                
+   
+   
+             </View>
+
+
+
+
+
+
+
+
+
+
+
 
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
-
-<Text style={{paddingHorizontal:scale(15), }} onPress={()=>navigation.navigate('SignUp')}>
-    <Icon name="arrow-back-ios" size={scale(20)}  onPress={()=>navigation.navigate('SignUp')}/>
-</Text>
+            <View style={{  marginTop:scale(10),  paddingHorizontal:scale(20)}}>
 
 
-<View style={{marginTop:scale(20), width:screenWidth -40, flex:1, paddingHorizontal:scale(15)}}>
-<Text style={{fontSize:scale(13), fontWeight:600}}>Welcome Back <Text style={{color:'#2B04DB'}}>Precious</Text></Text>
-<Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(5)}}>Continue with your Email and Password to Log in.</Text>
-<Text style={{fontSize:scale(9), fontWeight:300,}}>Let's continue your Faith Journey.</Text>
-</View>
 
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center',  flex:1,  marginTop:scale(20)}}>
+<View style={{  justifyContent:'center', alignItems:'center',  flex:1,  marginTop:scale(20)}}>
 
 
 <View>
@@ -131,7 +170,7 @@ const Login = ()=>{
 
 
 
-<View style={{marginTop:scale(15), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(30),    justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('ForgotPassword')} >
             <View style={styles.btn2}>
                 <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#2ca08e'}}>Forgot Password</Text>
@@ -141,7 +180,7 @@ const Login = ()=>{
               </View>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(30),    justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Home')}>
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Login</Text>
@@ -161,7 +200,7 @@ const Login = ()=>{
 
 
 
-<View style={{display:'flex', marginBottom:scale(5), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{display:'flex', marginTop:scale(140), flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('SignUp')} >
                                     <View style={styles.btn4}>
                                                                        
@@ -183,7 +222,8 @@ const Login = ()=>{
 
 
 
-        </SafeAreaView>
+        </View>
+        </View>
 
    
 
@@ -226,7 +266,7 @@ const styles = StyleSheet.create({
   btn4:{
     height: scale(35),
     width:scale(190),
-    backgroundColor: '#ceceff',
+   backgroundColor: '#F1F2FF',
    // backgroundColor: '#aaa7ff',
     marginTop:scale(30),
     borderWidth:0.2,

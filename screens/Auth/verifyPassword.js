@@ -44,20 +44,24 @@ const VerifyPassword = ()=>{
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
 
-<Text style={{paddingHorizontal:scale(20)}} onPress={()=>navigation.navigate('ForgotPassword')}>
-    <Icon name="arrow-back-ios" size={scale(20)}  onPress={()=>navigation.navigate('ForgotPassword')}/>
+              <TouchableOpacity onPress={()=>navigation.navigate('ForgotPassword')} activeOpacity={0.6}>
+
+<Text style={{paddingHorizontal:scale(20)}} >
+    <Icon name="arrow-back-ios" size={scale(25)} />
 </Text>
 
+    </TouchableOpacity>
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, paddingHorizontal:scale(20)}}>
+
+<View style={{marginTop:scale(30),    paddingHorizontal:scale(20)}}>
 <Text style={{fontSize:scale(13), fontWeight:800}}>We sent a Code</Text>
 <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:scale(5)}}>We sent a 4 digit code to your email to reset Password. </Text>
 
 </View>
 
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
+<View style={{   justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
 
 
 
@@ -71,10 +75,10 @@ const VerifyPassword = ()=>{
 
 
 
-<View style={{marginTop:scale(5), width:screenWidth -40,   flex:1, paddingHorizontal:scale(20) }}>
+<View style={{marginTop:scale(30),  paddingHorizontal:scale(20) }}>
 <TouchableOpacity activeOpacity={0.7} >
             <View style={styles.btn2}>
-                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'#2ca08e'}}>preciousatmyworsship@gmail.com  </Text>
+                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'black'}}>preciousatmyworsship@gmail.com  </Text>
                 <Icon name="edit" size={scale(12)} />
               </View>
               </TouchableOpacity>
@@ -115,7 +119,7 @@ const VerifyPassword = ()=>{
 
 
 
-<View style={{display:'flex', marginTop:scale(60), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{display:'flex', marginTop:scale(40),   flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
           <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                         <View style={styles.btn4}>
                                                                            
@@ -131,7 +135,7 @@ const VerifyPassword = ()=>{
 
 
 
-<View style={{marginTop:scale(40), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(40),   flex:1, justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('ResetPassword')} >
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Verify</Text>
@@ -188,7 +192,7 @@ const styles = StyleSheet.create({
   btn4:{
     height: scale(35),
     width:scale(205),
-    backgroundColor: '#ceceff',
+    backgroundColor: '#F1F2FF',
    // backgroundColor: '#aaa7ff',
     marginTop:scale(20),
     borderWidth:0.2,
@@ -250,7 +254,7 @@ fontSize:20
     btn2:{
         height: scale(30),
         width:scale(200),
-        backgroundColor:'#d3f4ec',
+        backgroundColor:'#F1F2FF',
         borderRadius:50,
         justifyContent:'center',
         alignItems:'center',

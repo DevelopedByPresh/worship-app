@@ -38,7 +38,7 @@ const SplashScreen2 = ()=>{
         <View style={{flex:1, backgroundColor:"#FFFFFF",  display:'flex', justifyContent:'center', alignItems:'center'}}>
  <StatusBar style="dark"/>
         <View>
-        <Image source={require('../images/whiteLogo.png')} style={{width:scale(250), height:scale(250), resizeMode:'cover'}}/>
+        <Image source={require('../../images/whiteLogo.png')} style={{width:scale(250), height:scale(250), resizeMode:'cover'}}/>
 
 
 

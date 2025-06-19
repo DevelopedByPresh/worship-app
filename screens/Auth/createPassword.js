@@ -62,14 +62,14 @@ const CreatePassword = ()=>{
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
 
 <Text style={{paddingHorizontal:scale(15), marginBottom:scale(20)}}  onPress={()=>navigation.navigate('SignUp')}>
     <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('SignUp')}/>
 </Text>
 
 
-<View style={{marginTop:scale(10), width:screenWidth -40, flex:1, paddingHorizontal:scale(15) }}>
+<View style={{marginTop:scale(10),  flex:1, paddingHorizontal:scale(15) }}>
 <Text style={{fontSize:scale(13), fontWeight:600}}>Welcome to <Text style={{color:'#2B04DB'}}>Worsship</Text></Text>
 <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Create your Password to complete Account Registration.</Text>
 </View>
@@ -91,8 +91,6 @@ const CreatePassword = ()=>{
     />
  
   <Icon2  name={visible ? 'eye-off' : 'eye-outline'} style={{position:'absolute',  right:scale(10),   top:scale(13)}} size={scale(15)} onPress={()=>setVisible(!visible)} />
-        <Text style={{ alignItems:'center', marginTop:scale(5), marginLeft:scale(5), justifyContent:'center', fontSize:scale(8), }}>Password must be 8-20 characters, with at least 1 number, 1 letter </Text>
-        <Text style={{ alignItems:'center', marginTop:scale(5), marginLeft:scale(5), justifyContent:'center', fontSize:scale(8), }}>and 1 special Character. </Text>
 
 
 </View>
@@ -120,10 +118,8 @@ const CreatePassword = ()=>{
     />
  
     <Icon2  name={confirmVisible ? 'eye-off' : 'eye-outline'} style={{position:'absolute', right:scale(10), top:scale(13)}} size={scale(15)} onPress={()=>setConfirmVisible(!confirmVisible)} />
-    <Text style={{  flexDirection:'row',  justifyContent:'center', alignItems:'center',marginLeft:scale(3), marginTop:scale(7)}}> 
-
+        <Text style={{ alignItems:'center', width:scale(200), marginTop:scale(5), marginLeft:scale(5), justifyContent:'center', fontSize:scale(8), }}>Password must be 8-20 characters, with at least 1 number, 1 letter, and 1 special Character. </Text>
      
-        </Text>
    
 </View>
 
@@ -137,7 +133,7 @@ const CreatePassword = ()=>{
 </View>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(200),   justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('VerifyEmail')}>
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create Account</Text>
@@ -157,7 +153,7 @@ const CreatePassword = ()=>{
 
 
 
-<View style={{display:'flex', marginTop:scale(60), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{display:'flex', marginTop:scale(20), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
          <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                          <View style={styles.btn4}>
                                                                             
@@ -206,7 +202,7 @@ const styles = StyleSheet.create({
     btn4:{
       height: scale(35),
       width:scale(200),
-      backgroundColor: '#ceceff',
+  backgroundColor: '#F1F2FF',
       marginTop:scale(20),
       borderWidth:0.2,
       borderColor: 'gray',
@@ -296,7 +292,7 @@ const styles = StyleSheet.create({
        
 
 
-        height: scale(40),
+        height: scale(45),
         width:scale(270),
         backgroundColor:'#2B04DB',
        // marginTop:30,

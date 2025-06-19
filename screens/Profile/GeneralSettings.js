@@ -73,7 +73,7 @@ const GeneralSettings = ()=>{
                           <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
                                  </View>
                     </TouchableOpacity>
-                    <Text style={{fontWeight:700, fontSize:scale(17)}}>General Settings</Text>
+                    <Text style={{fontWeight:700, fontSize:scale(15)}}>General Settings</Text>
                 </View>
 
 

@@ -84,20 +84,20 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
 
 
-const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationList, selectedCategory, handleCheckCategory, }) => (
+const Step1 = ({onPrevious, setShow, onNext, showDonate,  setModalVisible,  category, donationList, selectedCategory, handleCheckCategory, }) => (
     
          
 
-  <View style={{marginTop:scale(15),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
-   <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(15),  justifyContent:'space-between'}}>
+   <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(10),  justifyContent:'space-between'}}>
 
-                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Donate</Text>
+                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Give To Worrship</Text>
 
-                   <TouchableOpacity onPress={()=>setShow(false)}>
+                   <TouchableOpacity onPress={()=>setModalVisible(false)}>
                       <Text>
-                             <Icon4 name="x" size={scale(20)} />
+                             <Icon4 name="x" size={scale(25)} />
                            </Text>
 
                    </TouchableOpacity>
@@ -105,7 +105,7 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
 
 
 <View style={{justifyContent:'center', alignItems:'center'}}>
-              <View style={{width:scale(300), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(30), height:scale(80),}}>
+              <View style={{width:scale(310), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(70), height:scale(80),}}>
 
                 <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', marginTop:'auto', marginBottom:'auto'  }}>
                      <Icon5 name="dollar" color="white" size={scale(8)} style={{marginBottom:scale(10)}} />
@@ -122,8 +122,10 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
 
 
  
-<View style={{justifyContent:'center', marginTop:scale(20), alignItems:'center'}}>
+<View style={{justifyContent:'center', paddingHorizontal:scale(10), marginTop:scale(40), }}>
 
+   <Text style={{paddingHorizontal:scale(5), fontSize:scale(11)}} >Select Donation</Text>
+    
             <SelectDropdown
     data={donationList}
     onSelect={(selectedItem, index) => {
@@ -157,11 +159,13 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
        
 
 
-   <Text style={{fontWeight:500, marginTop:scale(40), paddingHorizontal:scale(15), fontSize:scale(10)}}>Category</Text>
+    <Text style={{fontWeight:500, marginTop:scale(60), paddingHorizontal:scale(15),  fontSize:scale(10)}}>Category</Text>
 
-   <View>
+   <View style={{paddingHorizontal:scale(10),}}>
 
-  <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', gap:20,  alignSelf:'center', alignItems:'center'}}>
+    
+
+  <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', gap:scale(15),  alignSelf:'center', alignItems:'center'}}>
   {category.map((option) => (
   <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckCategory(option)} key={option}  >
   
@@ -169,7 +173,7 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
               
               style={{
                 height:scale(30),
-                width:scale(80),
+                width:scale(90),
                 backgroundColor: selectedCategory===option ? '#2B04DB' :  'transparent',
                 marginTop:scale(10),
                 borderWidth:0.7,
@@ -205,7 +209,7 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
 
 
 
-                 <View style={{justifyContent:'center', marginTop:scale(50), alignItems:'center'}}>
+                 <View style={{justifyContent:'center', marginTop:scale(100), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -243,11 +247,11 @@ const Step1 = ({onPrevious, setShow, onNext, showDonate,   category, donationLis
 
 
             
-const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category, donationList, selectedCategory, handleCheckCategory, }) => (
+const Step2 = ({onPrevious, setShow, onNext, currencyList, setModalVisible, showDonate,  category, donationList, selectedCategory, handleCheckCategory, }) => (
     
          
 
-  <View style={{marginTop:scale(15),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
    <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(10),  justifyContent:'space-between'}}>
@@ -255,15 +259,15 @@ const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category
  <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
               <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', gap:scale(2)}}>
               <Icon2 name="arrow-back-ios" color="black" size={scale(17)}/>
-                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Donate</Text>
+                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Give To Worrship</Text>
                      </View>
         </TouchableOpacity>
 
    
 
-                   <TouchableOpacity onPress={()=>setShow(false)}>
+                   <TouchableOpacity onPress={()=>setModalVisible(false)}>
                       <Text>
-                             <Icon4 name="x" size={scale(20)} />
+                             <Icon4 name="x" size={scale(25)} />
                            </Text>
 
                    </TouchableOpacity>
@@ -271,7 +275,7 @@ const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category
 
 
 <View style={{justifyContent:'center', alignItems:'center'}}>
-              <View style={{width:scale(300), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(40), height:scale(80),}}>
+              <View style={{width:scale(300), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(70), height:scale(80),}}>
 
                 <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', marginTop:'auto', marginBottom:'auto'  }}>
                      <Icon5 name="dollar" color="white" size={scale(8)} style={{marginBottom:scale(10)}} />
@@ -285,7 +289,7 @@ const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category
             </View>
 
 
-<View style={{marginTop:scale(50)}}>
+<View style={{marginTop:scale(80)}}>
 
 <TextInput
    // onFocus={handleFocus1}
@@ -340,7 +344,7 @@ const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category
 
   
 
-                 <View style={{justifyContent:'center', marginTop:scale(80), alignItems:'center'}}>
+                 <View style={{justifyContent:'center', marginTop:scale(140), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -375,11 +379,11 @@ const Step2 = ({onPrevious, setShow, onNext, currencyList, showDonate,  category
 
 
 
-const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPaymentMethod, handleCheckPaymentMethod, }) => (
+const Step3 = ({onPrevious, setShow, onNext, setModalVisible,  paymentMethodList, selectedPaymentMethod, handleCheckPaymentMethod, }) => (
     
          
 
-  <View style={{marginTop:scale(15),}}>
+  <View style={{marginTop:scale(20),}}>
 
 
    <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(15),  justifyContent:'space-between'}}>
@@ -387,15 +391,15 @@ const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPayment
  <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
               <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', gap:scale(2)}}>
               <Icon2 name="arrow-back-ios" color="black" size={scale(14)}/>
-                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Donate</Text>
+                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Give To Worrship</Text>
                      </View>
         </TouchableOpacity>
 
    
 
-                   <TouchableOpacity onPress={()=>setShow(false)}>
+                   <TouchableOpacity onPress={()=>setModalVisible(false)}>
                       <Text>
-                             <Icon4 name="x" size={scale(20)} />
+                             <Icon4 name="x" size={scale(25)}  />
                            </Text>
 
                    </TouchableOpacity>
@@ -403,7 +407,7 @@ const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPayment
 
 
 <View style={{justifyContent:'center', alignItems:'center'}}>
-              <View style={{width:scale(320), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(30), height:scale(80),}}>
+              <View style={{width:scale(320), elevation:5, backgroundColor:'#2B04DB', borderColor:'gray', borderWidth:0.3,  borderRadius:20, marginTop:scale(60), height:scale(80),}}>
 
                 <View style={{paddingHorizontal:scale(15), marginTop:scale(15),  }}>
                 <Text style={{color:'whitesmoke', fontSize:scale(10), paddingVertical:scale(2)}}>$100</Text>
@@ -426,19 +430,19 @@ const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPayment
        
 
 
-   <Text style={{fontWeight:600, marginTop:scale(40), fontSize:scale(10), paddingHorizontal:scale(10)}}>Select Payment Method</Text>
+   <Text style={{fontWeight:600, marginTop:scale(90), fontSize:scale(10), paddingHorizontal:scale(10)}}>Select Payment Method</Text>
 
    <View>
 
-  <View style={{ flexDirection:'row', paddingHorizontal:scale(5), justifyContent:'space-between', gap:scale(8), flexWrap:'wrap', width:scale(300),  alignSelf:'center', alignItems:'center'}}>
+  <View style={{ flexDirection:'row',  justifyContent:'space-between', gap:scale(3), flexWrap:'wrap', width:scale(310),  alignSelf:'center', alignItems:'center'}}>
   {paymentMethodList.map((option) => (
-  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckPaymentMethod(option)} key={option}  >
+  <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckPaymentMethod(option)} key={option}>
   
               <View key={option}
               
               style={{
                 height:scale(30),
-                width:scale(85),
+                width:scale(100),
                 backgroundColor: selectedPaymentMethod===option ? '#2B04DB' :  'transparent',
                 marginTop:scale(15),
                 borderWidth:0.7,
@@ -475,7 +479,7 @@ const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPayment
 
 
 
-                 <View style={{justifyContent:'center', marginTop:scale(40), alignItems:'center'}}>
+                 <View style={{justifyContent:'center', marginTop:scale(130), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -510,11 +514,11 @@ const Step3 = ({onPrevious, setShow, onNext,  paymentMethodList, selectedPayment
 
 
 
-const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, AcceptList, accept, CardList,    }) => (
+const Step4 = ({onPrevious, setShow, onNext, showDonate, setModalVisible, handleCheckAccept, AcceptList, accept, CardList,    }) => (
     
          
 
-  <View style={{marginTop:scale(15),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
    <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(10),  justifyContent:'space-between'}}>
@@ -522,15 +526,15 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
  <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
               <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', gap:scale(2)}}>
               <Icon2 name="arrow-back-ios" color="black" size={scale(17)}/>
-                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Donate</Text>
+                   <Text style={{fontWeight:700, fontSize:scale(14)}} >Give To Worrship</Text>
                      </View>
         </TouchableOpacity>
 
    
 
-                   <TouchableOpacity onPress={()=>setShow(false)}>
+                   <TouchableOpacity onPress={()=>setModalVisible(false)}>
                       <Text>
-                             <Icon4 name="x" size={scale(20)} />
+                             <Icon4 name="x" size={scale(25)} />
                            </Text>
 
                    </TouchableOpacity>
@@ -543,34 +547,9 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
  
-<View style={{justifyContent:'center', marginTop:scale(20), alignItems:'center'}}>
+<View style={{justifyContent:'center', marginTop:scale(70), alignItems:'center'}}>
 
-            <SelectDropdown
-    data={CardList}
-    onSelect={(selectedItem, index) => {
-      console.log(selectedItem, index);
-    }}
-    renderButton={(selectedItem, isOpened) => {
-      return (
-        <View style={styles.dropdownButtonStyle}>
-         
-          <Text style={styles.dropdownButtonTxtStyle}>
-            {(selectedItem && selectedItem) || 'Choose Card'}
-          </Text>
-          <Icon name={isOpened ? 'chevron-up' : 'chevron-down'} style={styles.dropdownButtonArrowStyle} />
-        </View>
-      );
-    }}
-    renderItem={(item, index, isSelected) => {
-      return (
-        <View style={{...styles.dropdownItemStyle, ...(isSelected && {backgroundColor: '#D2D9DF'})}}>
-          <Text style={styles.dropdownItemTxtStyle}>{item}</Text>
-        </View>
-      );
-    }}
-    showsVerticalScrollIndicator={false}
-    dropdownStyle={styles.dropdownMenuStyle}
-  />
+    
 
 
  
@@ -586,12 +565,12 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-     <View style={{marginTop:scale(15)}}>
+     <View style={{marginTop:scale(40)}}>
      <TextInput
          type="text"
          placeholder= 'Card number'
          style={styles.focusedInput}
-           editable={false}
+          // editable={false}
        
          />
        
@@ -602,18 +581,18 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-            <View style={{flexDirection:'row', gap:scale(15)}}> 
+       <View style={{flexDirection:'row', marginTop:scale(40), gap:scale(15)}}> 
 
 
-        <View style={{marginTop:scale(15)}}>
+        <View >
        <TextInput
-         editable={false}
+       //  editable={false}
          type="text"
          placeholder= 'Expiry Date'
          style={{  
         height: scale(35),
          padding: 10,
-        width:scale(130),
+        width:scale(140),
         borderRadius:12,
         borderWidth: 0.6,
       }}
@@ -622,15 +601,15 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
      </View>
 
 
- <View style={{marginTop:scale(15)}}>
+ <View >
        <TextInput
          type="text"
          placeholder= 'CVV'
-           editable={false}
+         // editable={false}
          style={{  
         height: scale(35),
          padding: 10,
-        width:scale(130),
+        width:scale(140),
         borderRadius:12,
         borderWidth: 0.6,
 
@@ -649,7 +628,7 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
         
-        <View style={{alignItems:'center',  flexDirection:'row', gap:scale(15), paddingHorizontal:scale(10),marginTop:scale(20) }}>
+        <View style={{alignItems:'center',  flexDirection:'row', gap:scale(15), paddingHorizontal:scale(10),marginTop:scale(60) }}>
         
             {AcceptList.map((option) => (
             <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckAccept(option)}  key={option}  >
@@ -679,7 +658,7 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-                 <View style={{justifyContent:'center', marginTop:scale(60), alignItems:'center'}}>
+                 <View style={{justifyContent:'center', marginTop:scale(90), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -726,29 +705,30 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-            const Step5 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, AcceptList, accept, CardList,    }) => (
+            const Step5 = ({onPrevious, setShow, onNext, showDonate, setModalVisible, handleCheckAccept, AcceptList, accept, CardList,    }) => (
     
          
 
-  <View style={{marginTop:scale(15),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
-   <View style={{flexDirection:'row',  alignItems:'center', justifyContent:'space-between'}}>
+   <View style={{flexDirection:'row', justifyContent:'space-between'  }}>
 
- <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
-              <View style={{flexDirection:'row', justifyContent:'center', alignItems:'center', gap:scale(2)}}>
+
+
+         <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
+              <View style={{flexDirection:'row',  gap:scale(2)}}>
               <Icon2 name="arrow-back-ios" color="black" size={scale(17)}/>
                    <Text style={{fontWeight:700, fontSize:scale(14)}} >Donation Complete</Text>
                      </View>
-        </TouchableOpacity>
+           </TouchableOpacity>
 
    
 
-                   <TouchableOpacity onPress={()=>setShow(false)}>
+                   <TouchableOpacity onPress={()=>setModalVisible(false)}>
                       <Text>
-                             <Icon4 name="x" size={scale(20)} />
+                         <Icon4 name="x" size={scale(25)} />
                            </Text>
-
                    </TouchableOpacity>
             </View>
 
@@ -756,12 +736,12 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-            <Image source={require('../../images/Group.png')} style={{marginTop:scale(50)}}/>
+            <Image source={require('../../images/Group.png')} style={{marginTop:scale(120), width:scale(280), height:scale(200)}}/>
 
 
-            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(40)}}>
+            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(60)}}>
               <Text>You have Successfully Transferred </Text>
-              <Text style={{color:'red'}}>$100  <Text style={{color:'black'}}>to HOTR church!</Text></Text>
+              <Text style={{color:'red'}}>$100  <Text style={{color:'black'}}>to <Text style={{fontWeight:800}}>HOTR</Text> church!</Text></Text>
             </View>
 
 
@@ -831,18 +811,6 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, handleCheckAccept, Acce
 
 
 
-
-
-
-
-
-           
-
-
-
-
-
-
  const steps = [Step1, Step2, Step3, Step4, Step5  ];
 
 
@@ -876,13 +844,15 @@ const SupportWorrship = ({route})=>{
           const paymentMethodList =['Pay with Card', 'Direct Deposit', 'Transfer', 'Pay with Crypto']
           const CardList =['Access Bank', 'First Bank', 'UBA', 'Fidelity Bank']
           const AcceptList = ['yes',]
+          const [modalVisible, setModalVisible] = useState(false);
+
 
 
      
        const DonateDrawer = ()=>{
 
-         setShow(true)
          showDonate(true)
+         setModalVisible(true)
        
 
        }
@@ -1000,7 +970,6 @@ const SupportWorrship = ({route})=>{
 
 
 
-
    
 
     return(
@@ -1022,7 +991,7 @@ const SupportWorrship = ({route})=>{
                                   <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
                                          </View>
                             </TouchableOpacity>
-                            <Text style={{fontWeight:700, fontSize:scale(17)}}>Support Worrship</Text>
+                            <Text style={{fontWeight:700, fontSize:scale(15)}}>Support Worrship</Text>
                         </View>
         
         
@@ -1091,6 +1060,63 @@ const SupportWorrship = ({route})=>{
 
 
 
+          
+ <SafeAreaView style={styles.centeredView}>
+        <Modal
+          animationType="slide"
+        //  transparent={true}
+          visible={modalVisible}>
+          <View style={styles.centeredView}>
+
+            
+   {donate &&
+
+   <View >
+
+<View style={{justifyContent:'center', alignItems:'center'}}>
+
+     <CurrentStepComponent
+ 
+     onNext={handleNext} 
+     onPrevious={handlePrevious}
+     donationList={donationList}
+      handleCheckCategory={handleCheckCategory}
+     category={category}
+     selectedCategory={selectedCategory}
+     showDonate={showDonate}
+     setShow={setShow}
+     currencyList={currencyList}
+     handleCheckPaymentMethod={handleCheckPaymentMethod}
+     paymentMethodList={paymentMethodList}
+     selectedPaymentMethod={selectedPaymentMethod}
+     CardList = {CardList}
+     handleCheckAccept={handleCheckAccept}
+     AcceptList={AcceptList}
+     accept={accept}
+     setModalVisible={setModalVisible}
+        /> 
+
+
+        </View>
+
+
+        </View>
+}
+
+          
+             
+          
+          </View>
+          
+        </Modal>
+      
+      </SafeAreaView>
+
+
+
+
+
+
 
             <View style={{paddingHorizontal:scale(15)}}>
 
@@ -1098,21 +1124,19 @@ const SupportWorrship = ({route})=>{
 
 
             <View style={{paddingHorizontal:scale(10), marginTop:scale(30)}}>
-              <Text style={{fontWeight:700, fontSize:scale(15)}}>Our Mission</Text>
+              <Text style={{fontWeight:700, fontSize:scale(13)}}>Our Mission</Text>
 
               <View style={{width:scale(280), marginTop:scale(10)}}>
-                <Text style={{fontSize:scale(10), fontWeight:400}}>Worsship is powered by people like you. Your donation helps stream services, build faith tools, and keep the app subsidized for churches worldwide.</Text>
+                <Text style={{fontSize:scale(9), fontWeight:400}}>Worsship is powered by people like you. Your donation helps stream services, build faith tools, and keep the app subsidized for churches worldwide.</Text>
               </View>
 
 
                <View style={{ marginTop:scale(30)}}>
-              <Text style={{fontWeight:700, fontSize:scale(15)}}>Where your donation goes</Text>
+              <Text style={{fontWeight:700, fontSize:scale(13)}}>Where your donation goes</Text>
 
 
 
                  <View style={{ marginTop:scale(10)}}>
-              
-              
               
                           <View style={{ marginTop:scale(10), flexDirection:'row', gap:scale(5)}}>
               
@@ -1242,6 +1266,20 @@ const SupportWorrship = ({route})=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+{/* 
 {show &&
 
 
@@ -1309,7 +1347,7 @@ const SupportWorrship = ({route})=>{
       </BottomSheet>
 
 
-}
+} */}
 
 
 
@@ -1348,10 +1386,58 @@ const styles = StyleSheet.create({
 
 
 
+
+
+   centeredView: {
+    flex: 1,
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: 35,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  button: {
+    borderRadius: 20,
+    padding: 10,
+    elevation: 2,
+  },
+  buttonOpen: {
+    backgroundColor: '#F194FF',
+  },
+  buttonClose: {
+    backgroundColor: '#2196F3',
+  },
+  textStyle: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+
+
+
+
+
+
+
+
      focusedInput: {
-        height: scale(35),
+        height: scale(40),
         padding: 10,
-        width:scale(280),
+        width:scale(300),
         borderRadius:12,
         borderWidth: 0.6,
        
@@ -1369,7 +1455,7 @@ const styles = StyleSheet.create({
 
       btn2:{
         height: scale(45),
-        width:scale(250),
+        width:scale(280),
         backgroundColor: '#2B04DB',
         borderWidth:0.3,
         borderColor: 'gray',
@@ -1388,7 +1474,7 @@ const styles = StyleSheet.create({
 
 
  dropdownButtonStyle: {
-      width: scale(280),
+      width: scale(300),
       height: scale(40),
      // backgroundColor: '#E9ECEF',
       marginTop:scale(10),
@@ -1436,7 +1522,7 @@ const styles = StyleSheet.create({
       fontSize: scale(20),
     },
     dropdownButtonIconStyle: {
-      fontSize: 28,
+      fontSize: scale(20),
       marginRight: 8,
     },
     dropdownMenuStyle: {

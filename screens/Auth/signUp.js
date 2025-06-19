@@ -2,7 +2,7 @@
 
 import { StatusBar } from 'expo-status-bar';
 
-import {View, Alert, TextInput, ScrollView,   Modal,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
+import {View, Alert, TextInput, ScrollView, Platform, KeyboardAvoidingView,   Modal,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
 
 import { useNavigation} from '@react-navigation/native';
 
@@ -50,25 +50,57 @@ const SignUp = ()=>{
     
 
     return(
-        <SafeAreaView style={{flex:1}}>
+        <View style={{flex:1}}>
   <StatusBar style="dark"/>
 
-            <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(60),  paddingHorizontal:scale(20)}}>
+        <View style={{flex:1}}>
+          <View style={{ paddingHorizontal:scale(30),  width:'100%', backgroundColor:'whitesmoke', height: scale(170)}}>
 
-<Text style={{paddingHorizontal:scale(15), marginTop:scale(5)}} onPress={()=>navigation.navigate('SelectUser')}>
-    <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('SelectUser')}/>
-</Text>
+            <TouchableOpacity onPress={()=>navigation.navigate('SelectUser')} activeOpacity={0.6}>
+
+               <Text style={{ marginTop:scale(60)}} >
+           <Icon name="arrow-back-ios" size={scale(23)}  />
+              </Text>
+
+            </TouchableOpacity>
+
+           
 
 
-<View style={{marginTop:scale(25), paddingHorizontal:scale(15), width:screenWidth -40,   flex:1, }}>
+<View style={{marginTop:scale(25),   flex:1, }}>
 <Text style={{fontSize:scale(13), fontWeight:600}}>Welcome to <Text style={{color:'#2B04DB'}}>Worsship</Text></Text>
 <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Add your Name and Email address to Create your Account.</Text>
 </View>
 
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
+
+              
+
+
+
+                     
+
+
+             
+
+
+          </View>
+
+
+
+
+            <ScrollView style={{flex:1}}>
+
+
+         
+
+
+            <View style={{  marginTop:scale(5),  paddingHorizontal:scale(20)}}>
+
+
+
+<View style={{  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
 
 
 <View>
@@ -123,43 +155,34 @@ style={ focus1 ? styles.focusedInput : styles.input}
 </View>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
 
 
-                                {/* <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('CreatePassword')} >
-                                 <View style={styles.btn3}>
+<View style={{display:'flex', marginTop:scale(10),   flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:scale(10)}}>
+                    <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('CreatePassword')} >
+                                 <View style={styles.btn4}>
                                                                     
-                                 <Text style={{fontSize:scale(11), fontWeight:'bold', color:'#2ca08e' }} >Continue as a Guest </Text>
+                                 <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#218073' }}>Continue as a Guest </Text>
                                     </View>
                                   </TouchableOpacity>
-                                                        */}
+
+                                                       
+
+
+          </View>
 
 
 
 
+            <View style={{marginTop:scale(40),   display:'flex', justifyContent:'center', alignItems:'center', flexDirection:'row', gap:20}}>
 
-   
-<TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('CreatePassword')} >
-            <View style={styles.btn}>
-                <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Next</Text>
-              </View>
-              </TouchableOpacity> 
-
-              </View>
-
-
-
-
-            <View style={{marginTop:scale(40), width:screenWidth -40,  display:'flex', justifyContent:'center', alignItems:'center', flexDirection:'row', gap:20}}>
-
-<View style={{backgroundColor:'black', borderColor:'gray',  justifyContent:'center', alignItems:'center', width:screenWidth -40,  height:scale(0.5)}}></View>
+<View style={{backgroundColor:'black', borderColor:'gray', width:scale(300),   justifyContent:'center', alignItems:'center',  height:scale(0.5)}}></View>
 <Text style={{fontWeight:400, color:'gray', fontSize:scale(11)}}>Or continue  with</Text>
-<View style={{backgroundColor:'black', borderColor:'black', width:screenWidth -40,   justifyContent:'center', alignItems:'center', height:scale(0.5)}}></View>
+<View style={{backgroundColor:'black', borderColor:'black', width:scale(300),   justifyContent:'center', alignItems:'center', height:scale(0.5)}}></View>
 </View>
 
 
 
-<View style={{ width:screenWidth -40,  marginTop:scale(10), flex:1, justifyContent:'center', alignItems:'center'}}>
+<View style={{  marginTop:scale(10), flex:1, justifyContent:'center', alignItems:'center'}}>
       <TouchableOpacity activeOpacity={0.7} >
                 <View style={styles.btn2}>
                     <Text style={{ fontWeight:'bold', color:'black'}}><Icon2 name="apple" size={scale(20)}/>    </Text>
@@ -186,9 +209,9 @@ style={ focus1 ? styles.focusedInput : styles.input}
 
 
 
-<View style={{display:'flex', marginBottom:scale(10), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{ marginTop:scale(50),  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
                     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
-                                 <View style={styles.btn4}>
+                                 <View style={styles.btn5}>
                                                                     
                                  <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#2B04DB' }} >Already Have an Account?  Login </Text>
                                     </View>
@@ -198,18 +221,22 @@ style={ focus1 ? styles.focusedInput : styles.input}
 
           </View>
 
+          
+
 
 
 
 
 </View>
 
+
             </ScrollView>
 
 
 
 
-        </SafeAreaView>
+        </View>
+        </View>
 
    
 
@@ -235,8 +262,28 @@ const styles = StyleSheet.create({
 
   btn4:{
     height: scale(35),
+    width:scale(160),
+    backgroundColor: '#F1F2FF',
+   // backgroundColor: '#aaa7ff',
+    marginTop:scale(20),
+    borderWidth:0.2,
+    borderColor: 'gray',
+    borderRadius:50,
+    justifyContent:'center',
+   
+    textAlign:'center',
+    alignItems:'center',
+  elevation:5
+    
+
+},
+
+
+
+  btn5:{
+    height: scale(35),
     width:scale(200),
-    backgroundColor: '#ceceff',
+    backgroundColor: '#F1F2FF',
    // backgroundColor: '#aaa7ff',
     marginTop:scale(20),
     borderWidth:0.2,

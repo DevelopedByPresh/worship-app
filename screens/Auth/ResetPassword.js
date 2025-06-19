@@ -66,20 +66,25 @@ const ResetPassword = ()=>{
             <ScrollView >
 
 
-            <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
 
-<Text onPress={()=>navigation.navigate('SignUp')} style={{paddingHorizontal:scale(15)}}>
-    <Icon name="arrow-back-ios" size={scale(20)}  onPress={()=>navigation.navigate('SignUp')}/>
-</Text>
+                <TouchableOpacity onPress={()=>navigation.navigate('SignUp')} activeOpacity={0.6}>
+                    <Text  style={{paddingHorizontal:scale(15)}}>
+                   <Icon name="arrow-back-ios" size={scale(25)}  />
+                    </Text>
+
+                </TouchableOpacity>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, paddingHorizontal:scale(15)}}>
+
+
+<View style={{marginTop:scale(30),  flex:1, paddingHorizontal:scale(10)}}>
 <Text style={{fontSize:scale(13), fontWeight:800}}>Set a new Password</Text>
 <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(10)}}>Help us keep your account secured. Pick a Password  </Text>
 <Text style={{fontSize:scale(9), fontWeight:300,paddingVertical:scale(2)}}>that is both strong and easy for you to remember.</Text>
 </View>
 
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
+<View style={{   justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(60)}}>
 
 
 <View>
@@ -140,7 +145,7 @@ style={ focus1 ? styles.focusedInput : styles.input}
 </View>
 
 
-<View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(30),  justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('ProfileSetUp')}>
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create New Password</Text>
