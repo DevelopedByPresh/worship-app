@@ -282,7 +282,7 @@ const Step2 = ({onPrevious,  onNext, setDate, selectedDate, OndateChange, curren
              previousTitle={ <Icon2 name="arrow-back-ios" color="black" size={scale(17)}/>}
              previousTitleStyle={{paddingHorizontal:scale(40)}}
              nextTitleStyle={{paddingHorizontal:scale(40)}}
-             width='400'
+             width='320'
 
               />
 

@@ -6,7 +6,7 @@ import {View, Alert, Pressable, TextInput, ScrollView,   Modal,  Button,  Toucha
 
 import { useNavigation} from '@react-navigation/native';
 
-import React, {useState, useEffect, useRef} from 'react'
+import React, {useState, useEffect, useMemo, useCallback, useRef} from 'react'
 
 
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
@@ -29,6 +29,8 @@ import Biometrics from 'react-native-biometrics';
 import ReactNativeBiometrics from 'react-native-biometrics';
 
 import * as LocalAuthentication from 'expo-local-authentication'
+
+import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 
 
 
@@ -1282,11 +1284,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                                                        </TouchableOpacity>
                                                      
                                                      
-                                                                       {/* <TouchableOpacity activeOpacity={0.7} >
-                                                                     <View style={styles.btn} >
-                                                                         <Text style={{fontSize:scale(13), fontWeight:'bold', color:'white' }} >Let's Worsship </Text>
-                                                                       </View>
-                                                                       </TouchableOpacity> */}
+                                                                  
                                                      
                                                      
                                                      
@@ -1323,6 +1321,7 @@ const ProfileSetUp = ()=>{
     const navigation = useNavigation()
 
     const animation = useRef(null);
+     const sheetRef = useRef(null);
 
 
 
@@ -1341,6 +1340,7 @@ const ProfileSetUp = ()=>{
     const [selectedLanguage, setSelectedLanguage] = useState(null);
     const [selectedCommunity, setSelectedCommunity] = useState(null);
     const [selectedReminder, setSelectedReminder] = useState(null);
+     const [show, setShow] = useState(false)
 
     const options = ['Under 18', '18 -34', '35 - 44', '45 - 64', '65+'];
     const Journeyoptions = [" I'm new to Faith", " I'm Growing in Faith", " I'm deeply Committed to Faith", ];
@@ -1351,6 +1351,29 @@ const ProfileSetUp = ()=>{
     const LanguageOptions = ["Igbo", "French", "Youruba", 'Hausa', 'English', "Pidgin", 'Russian', 'Swahili', 'Italian', 'Spanish' ];
     const CommunityOptions = ["Bible Study", "Prayer Group", "Worship Group", 'Not Now', "Word Study", 'Testimony Sharing' ];
     const ReminderOptions = ["Yes, send me Daily Verses and Inspiration", "No, I will check the App when i want",  ];
+
+
+
+
+
+
+
+
+              // variables
+              const data = useMemo(
+                () =>
+                  Array(50)
+                    .fill(0)
+                    .map((_, index) => `index-${index}`),
+                []
+              );
+              const snapPoints = useMemo(() => ["65%", "65%", "65%"], []);
+            
+              // callbacks
+              const handleSheetChange = useCallback((index) => {
+               
+              }, []);
+            
 
 
 
@@ -1388,7 +1411,7 @@ const ProfileSetUp = ()=>{
     
       if (result.success) {
         console.log("Authentication successful");
-        setModalVisible(true)
+        setShow(true)
         // Proceed with the app logic
       } else {
         console.log("Authentication failed or cancelled", result.error);
@@ -1517,7 +1540,7 @@ const ProfileSetUp = ()=>{
 
 
       const Move = ()=>{
-        setModalVisible(!modalVisible)
+        setShow(false)
         navigation.navigate('Home')
       }
 
@@ -1539,93 +1562,7 @@ const ProfileSetUp = ()=>{
     
 
     return(
-//         <SafeAreaView style={{flex:1}}>
-//    <StatusBar translucent backgroundColor='rgba(0,0,0,0)' StatusBarStyle='dark-content'/>
 
-//             <ScrollView >
-
-
-//             <View style={{ width:screenWidth -40, marginTop:scale(80),  paddingHorizontal:scale(20)}}>
-
-
-
-// <View style={{marginTop:scale(30), width:screenWidth -40,  marginTop:scale(10), flex:1, justifyContent:'center', alignItems:'center'}}>
-// <Text style={{fontSize:20, fontWeight:800}}>Tell us a little About you</Text>
-// <Text style={{fontSize:20, fontWeight:800}}>What is your Age range?</Text>
-// <Text style={{fontSize:12, fontWeight:300, paddingVertical:10}}>We need this for better Personalization for Worsship </Text>
-// <Text style={{fontSize:12, fontWeight:300, marginTop:scale(-5)}}> content and Recommendation.</Text>
-// </View>
-
-// <View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
-
-
-// <View>
-// <TextInput
-//     placeholder= " New Password.."
-//     type="password"
-//     secureTextEntry={visible}
-//     autoCorrect={false}
-//       style={ styles.input}
-//         onChangeText={text => setPassword(text)}
-//         value={password }
-//     />
- 
-//   <Icon2  name={visible ? 'eye-off' : 'eye-outline'} style={{position:'absolute',  right:scale(10),   top:scale(32)}} size={scale(17)} onPress={()=>setVisible(!visible)} />
-   
-
-// </View>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// </View>
-
-
-// <View style={{marginTop:scale(30), width:screenWidth -40,   flex:1, justifyContent:'center', alignItems:'center' }}>
-// <TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('VerifyEmail')}>
-//             <View style={styles.btn}>
-//                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create New Password</Text>
-//               </View>
-//               </TouchableOpacity>
-
-//               </View>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// </View>
-
-//             </ScrollView>
-
-
-
-
-//         </SafeAreaView>
 
 <View style={{flex:1, width:screenWidth-40, alignItems:'center', alignSelf:'center' }}>
    <StatusBar style="dark"/>
@@ -1691,10 +1628,82 @@ const ProfileSetUp = ()=>{
 
 
 
+                      {show &&
+  
+    <BottomSheet
+          ref={sheetRef}
+          index={0}
+          snapPoints={snapPoints}
+          enableDynamicSizing={false}
+          onChange={handleSheetChange}    
+        >
+  
+  
+          <BottomSheetScrollView contentContainerStyle={styles.contentContainer}>
+  
+            <View style={{alignItems:'center', marginTop:scale(10)}}>
+            <Image source={require('../../images/SuccessMsg.png')} style={{width:scale(250), height:scale(220)}}/>
+  
+  
+            <Text style={{fontWeight:600, fontSize:scale(13)}}>Congrats!</Text>
+  
+            <View style={{alignItems:'center', justifyContent:'center'}}>
+  
+           
+  
+            <Text style={{marginTop:scale(10), fontSize:scale(11), fontWeight:300,  alignItems:'center', justifyContent:'center'}}>You have successfully Pledged!</Text>
+         </View>
+            </View>
+  
+  
+  
+  
+  
+            
+           <View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+               <TouchableOpacity activeOpacity={0.7} onPress={Move} >
+              <View style={styles.btn5}>
+                  <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Let's Worrship</Text>
+                </View>
+                </TouchableOpacity>
+  
+                </View>
+  
+  
+         
+  
+  
+    
+  
+  
+  
+  
+          </BottomSheetScrollView>
+      
+  
+  
+  
+        </BottomSheet>
+  
+  } 
+  
+
+
+
+
+
 <View>
 
 
-        <Modal
+
+
+
+
+
+
+
+
+        {/* <Modal
           animationType="slide"
          // transparent={true}
           visible={modalVisible}>
@@ -1715,7 +1724,7 @@ const ProfileSetUp = ()=>{
               </Pressable>
            
           </View>
-        </Modal>
+        </Modal> */}
         </View>
     
    
@@ -1741,6 +1750,28 @@ export default ProfileSetUp
 
 
 const styles = StyleSheet.create({
+
+
+
+
+          btn5:{
+         
+  
+  
+          height: scale(45),
+          width:scale(270),
+          backgroundColor:'#573EFF',
+         // marginTop:30,
+          borderWidth:0.3,
+          borderColor:'gray',
+          borderRadius:50,
+          justifyContent:'center',
+          alignItems:'center',
+          flexDirection:'row'
+          
+  
+      }, 
+  
 
 
 

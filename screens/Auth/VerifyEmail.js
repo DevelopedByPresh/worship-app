@@ -220,7 +220,7 @@ const VerifyEmail = ()=>{
 
 
 
-<View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(150), justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={ShowBottomSheet} >
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Verify</Text>

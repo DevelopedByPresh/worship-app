@@ -5,6 +5,9 @@
 
 import {React, useState,  useRef, useEffect, useCallback, useMemo} from 'react'
 
+
+import { useIsFocused } from '@react-navigation/native';
+
 import { useNavigation} from '@react-navigation/native';
 
 import {View, Animated, FlatList, TouchableWithoutFeedback, Pressable, Platform, Alert,  Button, ImageBackground,  Modal, ActivityIndicator, Text,  Image, TouchableOpacity, TextInput,  Dimensions, ScrollView, SafeAreaView, StyleSheet} from "react-native"
@@ -863,6 +866,7 @@ const Step4 = ({onPrevious, setShow, onNext, showDonate, setModalVisible, handle
 const Details = ({route})=>{
      const item = route.params
        const sheetRef = useRef(null);
+        const isFocused = useIsFocused();
 
       
 
@@ -1074,18 +1078,23 @@ const Details = ({route})=>{
 
 
      const videoSource = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4';
+     const videoSource1 = 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp';
 
 
 
 
-      const player = useVideoPlayer(videoSource, (player) => {
-        player.loop = true; // Optional: enable looping
-        player.play(); // Optional: start playing immediately
-        player.showNowPlayingNotification = true
+      const player = useVideoPlayer( isFocused ? videoSource : videoSource1, (player) => {
+       player.loop = true  // Optional: enable looping
+       player.play(); // Optional: start playing immediately
+       player.showNowPlayingNotification = true
+      //  player.muted = true
+       
       });
 
       
       const { isPlaying } = useEvent(player, 'playingChange', { isPlaying: player.playing });
+
+
 
 
   

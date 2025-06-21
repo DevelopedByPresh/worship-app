@@ -34,27 +34,26 @@ const Swiper1 = ()=>{
               <StatusBar style="light"  />
 
               <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(550)}}>
-                 <Text style={{  color:'white', alignItems:'center',  fontSize:scale(17), fontWeight:'bold'}}>Experience  Worship</Text>
-               <Text style={{  color:'white',  marginTop:scale(10), alignItems:'center',  fontSize:scale(17), fontWeight:'bold'}}>Anytime,  Anywhere </Text>
-
+                 <Text style={{  color:'white', alignItems:'center', fontWeight:900,  fontSize:scale(23), fontWeight:'bold'}}>Experience  Worship</Text>
+               <Text style={{  color:'white',  marginTop:scale(10), fontWeight:900, alignItems:'center',  fontSize:scale(23), fontWeight:'bold'}}>Anytime,  Anywhere</Text>
               </View>
       
 
-        <View style={{marginTop:scale(50), paddingHorizontal:scale(40), flexDirection:'row', justifyContent:'space-between'}}>
-            <TouchableOpacity activeOpacity={0.3} onPress={()=>navigation.navigate('SelectUser')}>
+        <View style={{ paddingHorizontal:scale(40), position:'absolute', right:scale(0), top:scale(100) }}>
+            <TouchableOpacity activeOpacity={0.3} onPress={()=>navigation.navigate('Swiper2')}>
             <Text style={{color:'white', fontSize:scale(17), fontWeight:500}}>Skip</Text>
             </TouchableOpacity>
 
 
 
 
-             <TouchableOpacity activeOpacity={0.3} onPress={()=>navigation.navigate('Swiper2')}>
+             {/* <TouchableOpacity activeOpacity={0.3} onPress={()=>navigation.navigate('Swiper2')}>
                 <View style={styles.next}>
                       <Icon name="arrow-right-long" color="white" size={scale(17)}/>
 
                 </View>
                 
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
                 
         </View>

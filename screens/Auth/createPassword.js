@@ -33,13 +33,18 @@ const CreatePassword = ()=>{
 
       const [focus, setFocused] = useState(false)
         const [focus1, setFocused1] = useState(false)
-    
+
+
+
+    // this function changes the border color of one and sets the other one to a different color
     
         const handleFocus =  ()=>{
           setFocused(true)
           setFocused1(false)
         }
-    
+
+
+      // this function changes the border color of one and sets the other one to a different color
         const handleFocus1 =  ()=>{
           setFocused1(true)
           setFocused(false)
@@ -153,16 +158,14 @@ const CreatePassword = ()=>{
 
 
 
-<View style={{display:'flex', marginTop:scale(20), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
-         <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
+           <View style={{display:'flex', marginTop:scale(20), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+                              <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                          <View style={styles.btn4}>
                                                                             
                                          <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#2B04DB' }} >Already Have an Account?  Login </Text>
                                             </View>
                                           </TouchableOpacity>
-
-
-          </View>
+                                    </View>
 
 
 

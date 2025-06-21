@@ -36,11 +36,15 @@ const Login = ()=>{
         const [focus1, setFocused1] = useState(false)
     
     
+    // this function changes the border color of one and sets the other one to a different color
         const handleFocus =  ()=>{
           setFocused(true)
           setFocused1(false)
         }
     
+
+        
+    // this function changes the border color of one and sets the other one to a different color
         const handleFocus1 =  ()=>{
           setFocused1(true)
           setFocused(false)
