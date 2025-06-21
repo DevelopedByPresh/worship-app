@@ -30,14 +30,14 @@ const SelectUser = ()=>{
         <ImageBackground source={require('../../images/image4.png')} style={{flex:1}}>
             <StatusBar style="light"/>
 
-            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(350)}}>
+            <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(230)}}>
 
 
-            <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:900, fontSize:scale(20)}}>Welcome To Worsship!</Text>
+            <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:900, fontSize:scale(23)}}>Welcome To Worsship!</Text>
             <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:400, fontSize:scale(17), paddingVertical:10}}>How would you like to join us?</Text>
 
 
-<View style={{marginTop:scale(100), justifyContent:'center', alignItems:'center'}}>
+<View style={{marginTop:scale(120), justifyContent:'center', alignItems:'center'}}>
 
 
 

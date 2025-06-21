@@ -56,11 +56,11 @@ const SignUp = ()=>{
 
 
         <View style={{flex:1}}>
-          <View style={{ paddingHorizontal:scale(30),  width:'100%', backgroundColor:'whitesmoke', height: scale(170)}}>
+          <View style={{ paddingHorizontal:scale(30),  width:'100%', backgroundColor:'whitesmoke', height: scale(140)}}>
 
             <TouchableOpacity onPress={()=>navigation.navigate('SelectUser')} activeOpacity={0.6}>
 
-               <Text style={{ marginTop:scale(60)}} >
+               <Text style={{ marginTop:scale(50)}} >
            <Icon name="arrow-back-ios" size={scale(23)}  />
               </Text>
 
@@ -69,7 +69,7 @@ const SignUp = ()=>{
            
 
 
-<View style={{marginTop:scale(25),   flex:1, }}>
+<View style={{marginTop:scale(25),   }}>
 <Text style={{fontSize:scale(13), fontWeight:600}}>Welcome to <Text style={{color:'#2B04DB'}}>Worsship</Text></Text>
 <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Add your Name and Email address to Create your Account.</Text>
 </View>
@@ -209,7 +209,7 @@ style={ focus1 ? styles.focusedInput : styles.input}
 
 
 
-<View style={{ marginTop:scale(25),  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{ marginTop:scale(10),   alignItems:'center', justifyContent:'center',}}>
                     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                  <View style={styles.btn5}>
                                                                     

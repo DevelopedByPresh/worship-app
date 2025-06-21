@@ -675,7 +675,7 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
   <View >
 
 
-   <View style={{ paddingHorizontal:scale(20), borderBottomRightRadius:70, borderBottomLeftRadius:70,  height:scale(250), width:scale(350), backgroundColor:'#2406AC'  }}>
+   <View style={{ paddingHorizontal:scale(20), borderBottomRightRadius:70, borderBottomLeftRadius:70,  height:scale(220), width:scale(350), backgroundColor:'#2406AC'  }}>
 
 
 
@@ -692,7 +692,7 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
                    <View style={{ }}>
                    <View style={{ alignItems:'center'}}>
 
-                     <Image source={require('../../images/smith.png')} style={{ marginTop:scale(10), width:scale(230), height:scale(200)}}/>
+                     <Image source={require('../../images/smith.png')} style={{ marginTop:scale(10), width:scale(230), height:scale(170)}}/>
                          </View>
 
                      <View style={{position:'absolute', bottom:scale(20), left:scale(50)}}>
@@ -709,14 +709,14 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
 
             </View>
 
- <View style={{marginTop:scale(30), paddingHorizontal:scale(20)}}>
+ <View style={{marginTop:scale(20), justifyContent:'center', alignItems:'center'}}>
 
  
               
        <TouchableOpacity activeOpacity={0.7} > 
 
 
-           <View style={{borderWidth:0.3,  paddingVertical:scale(5), paddingHorizontal:scale(30), width:scale(300), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(110), borderRadius:10}}>
+           <View style={{borderWidth:0.3,  paddingVertical:scale(5), paddingHorizontal:scale(30), width:scale(320), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(110), borderRadius:10}}>
 
            
 
@@ -738,7 +738,10 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
            </TouchableOpacity>
 
 
+</View>
  
+  <View style={{paddingHorizontal:scale(20)}}>
+
 
  
 
@@ -785,11 +788,12 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
         <View style={{borderWidth:0.3, borderColor:'gray', width:scale(310), marginTop:scale(20)}}></View>
 
 
+  </View>
 
 
 
 
-   <View style={{justifyContent:'center', marginTop:scale(35), alignItems:'center'}}>
+   <View style={{justifyContent:'center', marginTop:scale(25), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -802,7 +806,6 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
 
 
 
-</View>
 
           
 

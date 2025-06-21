@@ -138,7 +138,7 @@ const CreatePassword = ()=>{
 </View>
 
 
-<View style={{marginTop:scale(120),   justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(100),   justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('VerifyEmail')}>
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create Account</Text>
@@ -278,14 +278,6 @@ const styles = StyleSheet.create({
 
       },
 
-
-    container:{
-        display:'flex',
-        justifyContent:'center',
-        alignItems:'center',
-        marginTop:30
-
-    },
 
 
 

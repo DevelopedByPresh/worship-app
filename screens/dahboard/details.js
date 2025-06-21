@@ -1983,8 +1983,8 @@ const Details = ({route})=>{
             <View  style={{ backgroundColor:'#218073', height:scale(100) }}>
               
                      <TouchableOpacity onPress={()=>setModalVisible(false)}>
-                      <Text style={{position:'absolute', right:scale(20), top:scale(15)}}>
-                             <Icon4 name="x" size={scale(25)} color='white' />
+                      <Text style={{position:'absolute', right:scale(25), top:scale(25)}}>
+                             <Icon4 name="x" size={scale(20)} color='white' />
                            </Text>
                    </TouchableOpacity>
 
@@ -2075,12 +2075,12 @@ const Details = ({route})=>{
 
 
               
-       <View style={{marginTop:scale(40),backgroundColor:'#218073',  borderRadius:50, width:scale(300), height:scale(40),  flexDirection:'row', alignItems:'center', gap:scale(10), paddingHorizontal:scale(10)}}>
+       <View style={{marginTop:scale(40),backgroundColor:'#218073',  borderRadius:50, width:scale(270), height:scale(40),  flexDirection:'row', alignItems:'center', gap:scale(10), paddingHorizontal:scale(10)}}>
 
 
         
 
-               <View style={{flexDirection:'row', gap:scale(30), justifyContent:'space-between', alignItems:'center'}}>
+               <View style={{flexDirection:'row',  justifyContent:'space-between', alignItems:'center'}}>
                <View style={{flexDirection:'row', alignItems:'center', gap:10  }}>
                
                    <Text style={{fontWeight:600, paddingHorizontal:scale(10), color:'whitesmoke', fontSize:scale(9)}}>Do you want to Share your Testimony Live?</Text>
@@ -2097,7 +2097,7 @@ const Details = ({route})=>{
 
 
                <TouchableOpacity activeOpacity={0.6}>
-                <Text style={{color:'white', fontSize:scale(9)}}>Request</Text>
+                <Text style={{color:'white', paddingHorizontal:scale(20), fontSize:scale(9)}}>Request</Text>
               </TouchableOpacity>
 
                

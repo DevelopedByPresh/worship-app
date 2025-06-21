@@ -226,7 +226,7 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
 
 
 
-                   <View style={{ marginTop:scale(40),  flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
+                   <View style={{marginTop:scale(30),  flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
                         
                    
                                      <TouchableOpacity activeOpacity={0.7} >
@@ -542,7 +542,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
 
 
 
-                 <View style={{ marginTop:scale(40),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(30),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.7} >
                                  <View style={styles.btn4}  >
                               
@@ -584,7 +584,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
     
          
 
-  <View style={{flex:1, marginTop:scale(80),  width:screenWidth -40, }}>
+  <View style={{flex:1, marginTop:scale(70),  width:screenWidth -40, }}>
 
 
       <TouchableOpacity onPress={onPrevious} activeOpacity={0.6}>
@@ -605,7 +605,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
                                    </View>
 
 
-  <View style={{  paddingHorizontal:scale(20), marginTop:scale(20)}}>
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(5)}}>
   <Text style={{fontSize:scale(12), fontWeight:800}}>What Denomination Do you</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Prefer?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
@@ -614,7 +614,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
 
 
   
-  <View style={{marginTop:scale(25),alignItems:'center', justifyContent:'center'}}>
+  <View style={{marginTop:scale(20),alignItems:'center', justifyContent:'center'}}>
   
   <TextInput
        placeholder= "Search.."
@@ -637,7 +637,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
 
 
 
-  <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+  <View style={{ flexDirection:'row', justifyContent:'space-between', marginTop:scale(20), gap:scale(15), flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
   {DenominationOptions.map((option) => (
   <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckDenomination(option)} key={option}  >
   
@@ -649,7 +649,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
                 height:scale(35),
                 width:scale(90),
                 backgroundColor: selectedDenomination===option ? '#2B04DB' :  'transparent',
-                marginTop:30,
+            
                 borderWidth:0.7,
                 borderColor: selectedDenomination ===option ? '#2B04DB' : 'gray',
                 borderRadius:50,
@@ -683,7 +683,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
 
 
 
-                 <View style={{ marginTop:scale(40), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(30), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.6} >
                                  <View style={styles.btn4}>
                               
@@ -742,7 +742,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                    </View>
 
 
-  <View style={{  paddingHorizontal:scale(20), marginTop:scale(20)}}>
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(10)}}>
   <Text style={{fontSize:scale(12), fontWeight:800}}>How Often Do you Attend or Watch</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Church Services?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
@@ -851,7 +851,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
             
             
               
-              <View style={{marginTop:scale(25), alignItems:'center'}}>
+              <View style={{marginTop:scale(20), alignItems:'center'}}>
               
               <TextInput
                    placeholder= "Search.."
@@ -873,7 +873,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
             
             
             
-              <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+              <View style={{ flexDirection:'row', justifyContent:'space-between', marginTop:scale(15), gap:scale(15), flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
               {LanguageOptions.map((option) => (
               <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckLanguage(option)} key={option}  >
               
@@ -885,7 +885,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                             height:scale(30),
                             width:scale(90),
                             backgroundColor: selectedLanguage===option ? '#2B04DB' :  'transparent',
-                            marginTop:30,
+                          
                             borderWidth:0.7,
                             borderColor: selectedLanguage ===option ? '#2B04DB' : 'gray',
                             borderRadius:50,
@@ -919,7 +919,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
             
             
             
-                             <View style={{ marginTop:scale(45), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                             <View style={{ marginTop:scale(30), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                                    <TouchableOpacity activeOpacity={0.7}  >
                                              <View style={styles.btn4} >
                                           
@@ -981,7 +981,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                                            </View>
                         
                         
-                          <View style={{   paddingHorizontal:scale(20), marginTop:scale(20)}}>
+                          <View style={{   paddingHorizontal:scale(20), marginTop:scale(10)}}>
                           <Text style={{fontSize:scale(12), fontWeight:800}}>Would You Like to Join a Community</Text>
                           <Text style={{fontSize:scale(12), fontWeight:800}}>Group?</Text>
                           <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
@@ -1013,7 +1013,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                         
                         
                         
-                          <View style={{ flexDirection:'row', justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
+                          <View style={{ flexDirection:'row', marginTop:scale(20), gap:scale(15), justifyContent:'space-between', flexWrap:'wrap', width:screenWidth-40, alignSelf:'center', alignItems:'center'}}>
                           {CommunityOptions.map((option) => (
                           <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckCommunity(option)} key={option}  >
                           
@@ -1025,7 +1025,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                         height:scale(30),
                                         width:scale(95),
                                         backgroundColor: selectedCommunity===option ? '#2B04DB' :  'transparent',
-                                        marginTop:30,
+                                     
                                         borderWidth:0.7,
                                         borderColor: selectedCommunity ===option ? '#2B04DB' : 'gray',
                                         borderRadius:50,
@@ -1059,7 +1059,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                         
                         
                         
-                                         <View style={{ marginTop:scale(110),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                         <View style={{ marginTop:scale(50),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                                                <TouchableOpacity activeOpacity={0.7}  >
                                                          <View style={styles.btn4}>
                                                       
@@ -1121,7 +1121,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                                                        </View>
                                     
                                     
-                                      <View style={{   paddingHorizontal:scale(20) ,  marginTop:scale(30)}}>
+                                      <View style={{   paddingHorizontal:scale(20) ,  marginTop:scale(10)}}>
                                       <Text style={{fontSize:scale(12), fontWeight:800}}>Would you Like to Receive Daily</Text>
                                       <Text style={{fontSize:scale(12), fontWeight:800}}>faith Reminders?</Text>
                                       <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>We will like to send you daily Verses and Inspirations </Text>

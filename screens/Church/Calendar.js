@@ -706,7 +706,7 @@ const Calendar = ()=>{
 
 
             
-            <View style={{marginTop:scale(10)}} key={item}>
+            <View style={{marginTop:scale(10), }} key={item}>
 
 
 
@@ -774,7 +774,7 @@ const Calendar = ()=>{
       </View>
 
 
-      <View style={{backgroundColor:'white', height:scale(45)}}>
+      <View style={{backgroundColor:'white', height:scale(40)}}>
 
       </View>
 

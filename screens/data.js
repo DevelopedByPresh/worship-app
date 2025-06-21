@@ -33,7 +33,7 @@ export  const TrendingData = [
        { 
         id: '4',
        title: 'Sunday Service',
-       name:'Redeemed christian church of God',
+       name:'Redeemed church of God',
        image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYLXmzHqqkTZAlNDfqwKSbFIaWJ-kJhP5ASQ&s',
           time:'16:47'
        
