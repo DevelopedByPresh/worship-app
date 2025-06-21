@@ -209,7 +209,7 @@ style={ focus1 ? styles.focusedInput : styles.input}
 
 
 
-<View style={{ marginTop:scale(50),  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{ marginTop:scale(25),  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
                     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
                                  <View style={styles.btn5}>
                                                                     

@@ -383,7 +383,7 @@ const Step3 = ({onPrevious, setShow, onNext, setModalVisible,  paymentMethodList
     
          
 
-  <View style={{marginTop:scale(20),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
    <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(15),  justifyContent:'space-between'}}>

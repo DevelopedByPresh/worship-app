@@ -116,7 +116,7 @@ const Login = ()=>{
             <ScrollView >
 
 
-            <View style={{  marginTop:scale(10),  paddingHorizontal:scale(20)}}>
+            <View style={{  marginTop:scale(5),  paddingHorizontal:scale(20)}}>
 
 
 
@@ -204,7 +204,7 @@ const Login = ()=>{
 
 
 
-<View style={{display:'flex', marginTop:scale(140), flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
+<View style={{display:'flex', marginTop:scale(60), flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
     <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('SignUp')} >
                                     <View style={styles.btn4}>
                                                                        
@@ -340,8 +340,8 @@ const styles = StyleSheet.create({
        
 
 
-        height: scale(45),
-        width:scale(270),
+        height: scale(50),
+        width:scale(280),
         backgroundColor:'#2B04DB',
         marginTop:scale(10),
         borderWidth:0.3,

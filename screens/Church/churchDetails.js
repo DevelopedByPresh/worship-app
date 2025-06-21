@@ -653,7 +653,7 @@ const ChurchDetails = ()=>{
       </View>
 
 
-      <View style={{backgroundColor:'white', height:scale(45)}}>
+      <View style={{backgroundColor:'white', height:scale(40)}}>
 
       </View>
 

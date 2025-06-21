@@ -226,7 +226,7 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
 
 
 
-                   <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
+                   <View style={{ marginTop:scale(40),  flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
                         
                    
                                      <TouchableOpacity activeOpacity={0.7} >
@@ -337,7 +337,7 @@ const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleChec
 
 
 
-                 <View style={{ marginBottom:scale(10), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(40),  flexDirection:'row', gap: scale(35), justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.7}  >
                                  <View style={styles.btn4}>
                               
@@ -441,7 +441,7 @@ const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, hand
 
 
 
-                 <View style={{ marginTop:scale(5), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(40),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.7} >
                                  <View style={styles.btn4} >
                               
@@ -542,7 +542,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
 
 
 
-                 <View style={{ marginTop:scale(-10), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(40),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.7} >
                                  <View style={styles.btn4}  >
                               
@@ -620,7 +620,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
        placeholder= "Search.."
        type="text"
        style={styles.input}
-       editable={false}
+      // editable={false}
      
       />
    
@@ -683,7 +683,7 @@ const Step5 = ({onPrevious, onNext,  DenominationOptions, selectedDenomination, 
 
 
 
-                 <View style={{ marginBottom:scale(50), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(40), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity activeOpacity={0.6} >
                                  <View style={styles.btn4}>
                               
@@ -784,7 +784,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
 
 
 
-                 <View style={{ marginBottom:scale(40), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                 <View style={{ marginTop:scale(50),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                        <TouchableOpacity >
                                  <View style={styles.btn4}>
                               
@@ -857,7 +857,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                    placeholder= "Search.."
                    type="text"
                    style={styles.input}
-                   editable={false}
+                  // editable={false}
                  
                   />
                
@@ -919,7 +919,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
             
             
             
-                             <View style={{ marginBottom:scale(45), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                             <View style={{ marginTop:scale(45), flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                                    <TouchableOpacity activeOpacity={0.7}  >
                                              <View style={styles.btn4} >
                                           
@@ -996,7 +996,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                placeholder= "Search.."
                                type="text"
                                style={styles.input}
-                               editable={false}
+                              // editable={false}
                              
                               />
                            
@@ -1059,7 +1059,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                         
                         
                         
-                                         <View style={{ marginBottom:scale(40), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                         <View style={{ marginTop:scale(110),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                                                <TouchableOpacity activeOpacity={0.7}  >
                                                          <View style={styles.btn4}>
                                                       
@@ -1167,7 +1167,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                     
                                     
                                     
-                                                     <View style={{ marginBottom:scale(30), flex:1, flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
+                                                     <View style={{ marginTop:scale(50),  flexDirection:'row', gap:35, justifyContent:'center', alignItems:'center'}}>
                                                            <TouchableOpacity activeOpacity={0.7}  >
                                                                      <View style={styles.btn4} >
                                                                   
@@ -1275,7 +1275,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                                     
                                     
                                     
-                                                     <View style={{ marginBottom:scale(60), flex:1,  gap:35, justifyContent:'center', alignItems:'center'}}>
+                                                     <View style={{ marginTop:scale(110),   gap:35, justifyContent:'center', alignItems:'center'}}>
                                                            <TouchableOpacity activeOpacity={0.7}  >
                                                                      <View style={styles.btn} >
                                                                   
@@ -1660,7 +1660,7 @@ const ProfileSetUp = ()=>{
   
   
             
-           <View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+           <View style={{marginTop:scale(40), justifyContent:'center', alignItems:'center' }}>
                <TouchableOpacity activeOpacity={0.7} onPress={Move} >
               <View style={styles.btn5}>
                   <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Let's Worrship</Text>

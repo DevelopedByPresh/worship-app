@@ -22,7 +22,6 @@ const Swiper2 = ()=>{
 
 
 
-    
 
     return(
 
@@ -30,16 +29,16 @@ const Swiper2 = ()=>{
 
 
         
-        <ImageBackground source={require('../../images/image1.png')} style={{flex:1}}>
+        <ImageBackground source={require('../../images/image1.png')} style={{flex:1, paddingBottom:scale(20)}}>
               <StatusBar style="light"  />
 
-              <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(550)}}>
-                 <Text style={{  color:'white', alignItems:'center',  fontSize:scale(18), fontWeight:'bold'}}>Discover .   Connect .   Worship .</Text>
+              <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(450)}}>
+                 <Text style={{  color:'white', alignItems:'center',  fontSize:scale(20), fontWeight:'bold'}}>Discover .   Connect .   Worship .</Text>
 
               </View>
       
 
-        <View style={{marginTop:scale(40), alignItems:'center',  justifyContent:'center'}}>
+        <View style={{marginTop:scale(60),  alignItems:'center',  justifyContent:'center'}}>
             <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('SelectUser')}>
                           <View style={styles.btn2}>
                               <Text style={{fontSize:scale(17), fontWeight:'bold', color:'white' }}>Get Started</Text>

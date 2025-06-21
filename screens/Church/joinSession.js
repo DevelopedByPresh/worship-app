@@ -193,7 +193,7 @@ const JoinSession = ()=>{
 
 
             
-            <View style={{marginTop:scale(20)}} >
+            <View style={{marginTop:scale(5)}} >
 
 
 
@@ -215,7 +215,7 @@ const JoinSession = ()=>{
                   
 
 
-                          <TouchableOpacity activeOpacity={0.7}  onPress={()=>setShowCard(!showCard)}>
+                          <TouchableOpacity activeOpacity={0.7}  >
                           <Text style={{borderWidth:0.3, fontSize:scale(8), paddingBottom:scale(5), paddingRight:scale(10), paddingLeft:scale(10), paddingTop:scale(4), borderRadius:50}}><Icon4 name="circle-dot" color="green" size={scale(9)} style={{color:'green'}}/>  Online</Text>                      
                             </TouchableOpacity>
                   
@@ -232,7 +232,7 @@ const JoinSession = ()=>{
 
 
 
-           <View style={{marginTop:scale(80), alignItems:'center'}}>
+           <View style={{marginTop:scale(50), alignItems:'center'}}>
 
              <CountdownCircleTimer
                 isPlaying
@@ -259,8 +259,8 @@ const JoinSession = ()=>{
 
                 <Text style={{fontSize:scale(11), marginTop:scale(15), fontWeight:300}}>Pastor Smith has been notified of your</Text>
 
-                <Text style={{fontSize:scale(11), marginTop:scale(5), fontWeight:300}}>request and will respond shortly. Please</Text>
-                <Text style={{fontSize:scale(11), marginTop:scale(5), fontWeight:300}}>wait a few moments</Text>
+                <Text style={{fontSize:scale(11), marginTop:scale(3), fontWeight:300}}>request and will respond shortly. Please</Text>
+                <Text style={{fontSize:scale(11), marginTop:scale(3), fontWeight:300}}>wait a few moments</Text>
 
 
 

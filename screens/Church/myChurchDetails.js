@@ -169,7 +169,7 @@ const Step1 = ({onPrevious,  onNext, showCounselling,  setModalVisible,  categor
               
               style={{
                 height:scale(30),
-                width:scale(90),
+                width:scale(97),
                 backgroundColor: selectedCategory===option ? '#2B04DB' :  'transparent',
                 marginTop:scale(10),
                 borderWidth:0.7,
@@ -247,7 +247,7 @@ const Step2 = ({onPrevious,  onNext, setDate, selectedDate, OndateChange, curren
     
          
 
-  <View style={{marginTop:scale(20),}}>
+  <View style={{marginTop:scale(30),}}>
 
 
    <View style={{flexDirection:'row', alignItems:'center', paddingHorizontal:scale(20),  justifyContent:'space-between'}}>
@@ -280,8 +280,8 @@ const Step2 = ({onPrevious,  onNext, setDate, selectedDate, OndateChange, curren
              selectedDayTextColor='white'
              nextTitle={ <Icon2 name="arrow-forward-ios" color="black" size={scale(17)}/>}
              previousTitle={ <Icon2 name="arrow-back-ios" color="black" size={scale(17)}/>}
-             previousTitleStyle={{paddingHorizontal:scale(40)}}
-             nextTitleStyle={{paddingHorizontal:scale(40)}}
+             previousTitleStyle={{paddingHorizontal:scale(20)}}
+             nextTitleStyle={{paddingHorizontal:scale(20)}}
              width='320'
 
               />
@@ -680,8 +680,8 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
 
 
          <TouchableOpacity activeOpacity={0.7} onPress={onPrevious}>
-              <View style={{flexDirection:'row',  gap:scale(2)}}>
-              <Icon2 name="arrow-back-ios" style={{marginTop:scale(20)}} color="white" size={scale(17)}/>
+              <View style={{marginTop:scale(20)}}>
+              <Icon2 name="arrow-back-ios"  color="white" size={scale(17)}/>
                      </View>
            </TouchableOpacity>
 
@@ -789,7 +789,7 @@ const Step4 = ({onPrevious,  onNext, navigation, showCounselling, setModalVisibl
 
 
 
-   <View style={{justifyContent:'center', marginTop:scale(70), alignItems:'center'}}>
+   <View style={{justifyContent:'center', marginTop:scale(35), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                           <View style={styles.btn2} onPress={onNext}>
@@ -893,7 +893,7 @@ const Step6 = ({onPrevious,  onNext, GoToCalendar, navigation, toggleSwitch, isE
                            
                         <TouchableOpacity activeOpacity={0.9}>
                 
-                                <View style={{borderWidth:0.3, width:scale(250), marginTop:scale(70),  borderRadius:15, borderColor:'gray', paddingHorizontal:scale(10), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(60)}}>
+                                <View style={{borderWidth:0.3, width:scale(250), marginTop:scale(40),   borderRadius:15, borderColor:'gray', paddingHorizontal:scale(10), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(60)}}>
                 
                                     <View style={{flexDirection:'row', gap:15,  alignItems:'center',}}>
                                            <Icon name="calendar" color="black" size={scale(17)}/>
@@ -944,7 +944,7 @@ const Step6 = ({onPrevious,  onNext, GoToCalendar, navigation, toggleSwitch, isE
 
   
 
-                 <View style={{justifyContent:'center', marginTop:scale(100), alignItems:'center'}}>
+                 <View style={{justifyContent:'center', marginTop:scale(50),  alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7}  onPress={GoToCalendar}>
                                           <View style={styles.btn2} >
@@ -953,12 +953,18 @@ const Step6 = ({onPrevious,  onNext, GoToCalendar, navigation, toggleSwitch, isE
                                             </View>
                                             </TouchableOpacity>
 
-                          </View>
 
 
 
 
-                            <View style={{justifyContent:'center', marginTop:scale(30), alignItems:'center'}}>
+
+
+
+
+
+
+
+                                                <View style={{justifyContent:'center', marginTop:scale(30), alignItems:'center'}}>
 
                   <TouchableOpacity activeOpacity={0.7} >
                                           <View 
@@ -980,6 +986,19 @@ const Step6 = ({onPrevious,  onNext, GoToCalendar, navigation, toggleSwitch, isE
                                             </TouchableOpacity>
 
                           </View>
+
+
+
+
+
+
+
+                          </View>
+
+
+
+
+                        
 
 
 
@@ -1770,7 +1789,7 @@ const styles = StyleSheet.create({
 
 
       btn2:{
-        height: scale(45),
+        height: scale(50),
         width:scale(280),
         backgroundColor: '#2B04DB',
         borderWidth:0.3,

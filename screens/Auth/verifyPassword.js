@@ -287,8 +287,8 @@ fontSize:20
        
 
 
-        height: scale(45),
-        width:scale(270),
+        height: scale(50),
+        width:scale(280),
         backgroundColor:'#2B04DB',
        // marginTop:30,
         borderWidth:0.3,

@@ -415,7 +415,7 @@ const Home = ()=>{
 
 
              <TouchableOpacity activeOpacity={0.7}  >
-             <View style={{ flexDirection:'row',  marginTop:scale(90), alignItems:'center', gap:scale(12)}}   >
+             <View style={{ flexDirection:'row',  marginTop:scale(40), alignItems:'center', gap:scale(12)}}   >
              <Icon4 name="hands-holding-circle" size={scale(13)}  color='white' />
              <Text style={{fontWeight:400, fontSize:scale(12), color:'white'}} >Support Worsship</Text>
 

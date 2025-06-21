@@ -220,7 +220,7 @@ const VerifyEmail = ()=>{
 
 
 
-<View style={{marginTop:scale(150), justifyContent:'center', alignItems:'center' }}>
+<View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
 <TouchableOpacity activeOpacity={0.7} onPress={ShowBottomSheet} >
             <View style={styles.btn}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Verify</Text>
@@ -265,7 +265,7 @@ const VerifyEmail = ()=>{
         <BottomSheetScrollView contentContainerStyle={styles.contentContainer}>
 
           <View style={{alignItems:'center', marginTop:scale(10)}}>
-          <Image source={require('../../images/SuccessMsg.png')} style={{width:scale(250), height:scale(220)}}/>
+          <Image source={require('../../images/SuccessMsg.png')} style={{width:scale(250), height:scale(200)}}/>
 
 
           <Text style={{fontWeight:600, fontSize:scale(13)}}>Congrats!</Text>
@@ -274,7 +274,8 @@ const VerifyEmail = ()=>{
 
          
 
-          <Text style={{marginTop:scale(10), fontSize:scale(11), fontWeight:300, width:scale(210), alignItems:'center', justifyContent:'center'}}>You have successfully verified your account. Let’s personalize your experience in a few steps</Text>
+          <Text style={{marginTop:scale(10), fontSize:scale(11), fontWeight:300,  alignItems:'center', justifyContent:'center'}}>You have successfully verified your account. Let’s</Text>
+          <Text style={{marginTop:scale(2), fontSize:scale(11), fontWeight:300, alignItems:'center', justifyContent:'center'}}>personalize your experience in a few steps</Text>
        </View>
           </View>
 
@@ -283,7 +284,7 @@ const VerifyEmail = ()=>{
 
 
           
-         <View style={{marginTop:scale(50), justifyContent:'center', alignItems:'center' }}>
+         <View style={{marginTop:scale(40), justifyContent:'center', alignItems:'center' }}>
              <TouchableOpacity activeOpacity={0.7} onPress={GoToPersonalization} >
             <View style={styles.btn5}>
                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Start my Personalization</Text>
@@ -453,8 +454,8 @@ fontSize:scale(17)
        
 
 
-        height: scale(45),
-        width:scale(270),
+        height: scale(50),
+        width:scale(280),
         backgroundColor:'#2B04DB',
        // marginTop:30,
         borderWidth:0.3,
@@ -476,8 +477,8 @@ fontSize:scale(17)
        
 
 
-        height: scale(45),
-        width:scale(270),
+        height: scale(50),
+        width:scale(280),
         backgroundColor:'#573EFF',
        // marginTop:30,
         borderWidth:0.3,

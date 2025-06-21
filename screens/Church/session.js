@@ -215,7 +215,7 @@ const Session = ()=>{
 
 
             
-            <View style={{marginTop:scale(20)}} >
+            <View style={{marginTop:scale(5)}} >
 
 
 
@@ -237,7 +237,7 @@ const Session = ()=>{
                   
 
 
-                          <TouchableOpacity activeOpacity={0.7}  onPress={()=>setShowCard(!showCard)}>
+                          <TouchableOpacity activeOpacity={0.7}  >
                           <Text style={{borderWidth:0.3, fontSize:scale(8), paddingBottom:scale(5), paddingRight:scale(10), paddingLeft:scale(10), paddingTop:scale(4), borderRadius:50}}><Icon4 name="circle-dot" color="green" size={scale(9)} style={{color:'green'}}/>  Online</Text>                      
                             </TouchableOpacity>
                   
@@ -254,7 +254,7 @@ const Session = ()=>{
 
 
 
-           <View style={{marginTop:scale(80), alignItems:'center'}}>
+           <View style={{marginTop:scale(50), alignItems:'center'}}>
 
             <Image source={require('../../images/session.png')} style={{width:scale(170), height:scale(130)}}/>
 
@@ -269,7 +269,7 @@ const Session = ()=>{
 
                 <Text style={{fontSize:scale(12), marginTop:scale(15), fontWeight:300}}>Pastor Smith is online now. You can send</Text>
 
-                <Text style={{fontSize:scale(12), marginTop:scale(5), fontWeight:300}}>a request to join the session for 1 hour</Text>
+                <Text style={{fontSize:scale(12), marginTop:scale(3), fontWeight:300}}>a request to join the session for 1 hour</Text>
 
 
 
@@ -279,7 +279,7 @@ const Session = ()=>{
 
 
 
-                                 <View style={{flexDirection:'row', marginTop:scale(70), alignItems:'center', justifyContent:'center', gap:scale(15)}}>
+                                 <View style={{flexDirection:'row', marginTop:scale(50), alignItems:'center', justifyContent:'center', gap:scale(15)}}>
 
 
                     

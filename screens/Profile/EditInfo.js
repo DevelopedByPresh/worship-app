@@ -257,7 +257,7 @@ const EditProfile = ()=>{
 
 
 
-<View style={{marginTop:scale(70)}}>
+<View style={{marginTop:scale(40)}}>
 
 
 

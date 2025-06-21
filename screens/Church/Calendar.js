@@ -73,7 +73,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
 
 
-                <View style={{marginTop:scale(70)}}>
+                <View style={{marginTop:scale(60)}}>
          <Text style={{paddingHorizontal:scale(30), fontWeight:600, fontSize:scale(11)}}>Choose a reason</Text>
   <View style={{alignItems:'center', marginTop:scale(-10) }}>
 
@@ -89,7 +89,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
         <View style={styles.dropdownButtonStyle}>
          
           <Text style={styles.dropdownButtonTxtStyle}>
-            {(selectedItem && selectedItem) || 'Choose Card'}
+            {(selectedItem && selectedItem) || 'Choose a reason'}
           </Text>
           <Icon name={isOpened ? 'chevron-up' : 'chevron-down'} style={styles.dropdownButtonArrowStyle} />
         </View>
@@ -114,7 +114,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
 
               
-                          <View style={{marginTop:scale(50), justifyContent:'center' }}>
+                          <View style={{marginTop:scale(30), justifyContent:'center' }}>
             
                             <Text style={{paddingVertical:scale(10), paddingHorizontal:scale(30), fontWeight:600, fontSize:scale(10)}}>Comment</Text>
                                  
@@ -161,7 +161,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
               
   
     
-                     <View style={{justifyContent:'center', marginTop:scale(100), alignItems:'center'}}>
+                     <View style={{justifyContent:'center', marginTop:scale(40), alignItems:'center'}}>
     
                       <TouchableOpacity activeOpacity={0.7}  onPress={onNext}>
                                               <View style={styles.btn2} >
@@ -254,7 +254,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
     
       
     
-                     <View style={{justifyContent:'center', marginTop:scale(170), alignItems:'center'}}>
+                     <View style={{justifyContent:'center', marginTop:scale(100), alignItems:'center'}}>
     
                       <TouchableOpacity activeOpacity={0.7}  onPress={DismissModal}>
                                               <View style={styles.btn2} >
@@ -827,8 +827,8 @@ const styles = StyleSheet.create({
 
 
       btn2:{
-        height: scale(40),
-        width:scale(230),
+        height: scale(50),
+        width:scale(270),
         backgroundColor: '#2B04DB',
         borderWidth:0.3,
         borderColor: 'gray',

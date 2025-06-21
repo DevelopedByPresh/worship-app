@@ -33,13 +33,13 @@ const Swiper1 = ()=>{
         <ImageBackground source={require('../../images/image6.jpg')} style={{flex:1}}>
               <StatusBar style="light"  />
 
-              <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(550)}}>
+              <View style={{justifyContent:'center', alignItems:'center', marginTop:scale(530)}}>
                  <Text style={{  color:'white', alignItems:'center', fontWeight:900,  fontSize:scale(23), fontWeight:'bold'}}>Experience  Worship</Text>
                <Text style={{  color:'white',  marginTop:scale(10), fontWeight:900, alignItems:'center',  fontSize:scale(23), fontWeight:'bold'}}>Anytime,  Anywhere</Text>
               </View>
       
 
-        <View style={{ paddingHorizontal:scale(40), position:'absolute', right:scale(0), top:scale(100) }}>
+        <View style={{ paddingHorizontal:scale(30), position:'absolute', right:scale(0), top:scale(100) }}>
             <TouchableOpacity activeOpacity={0.3} onPress={()=>navigation.navigate('Swiper2')}>
             <Text style={{color:'white', fontSize:scale(17), fontWeight:500}}>Skip</Text>
             </TouchableOpacity>
