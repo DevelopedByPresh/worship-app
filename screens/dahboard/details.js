@@ -1823,7 +1823,7 @@ const Details = ({route})=>{
 
 
 
-<View style={{ position:'absolute', bottom:scale(250)}}>
+<View style={{ position:'absolute', bottom:scale(270)}}>
 
 
 
@@ -2618,10 +2618,10 @@ const Details = ({route})=>{
 
       </View>
 
-
+{!join &&
       <View style={{backgroundColor:'whitesmoke', height:scale(40),}}>
 
-      </View>
+      </View>}
 
 
   

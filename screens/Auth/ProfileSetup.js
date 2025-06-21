@@ -182,14 +182,14 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
       </Text>
   
 
-    <View style={{ paddingHorizontal:scale(20), marginTop:scale(25), width:screenWidth -40, }}>
+    <View style={{ paddingHorizontal:scale(20), marginTop:scale(15), width:screenWidth -40, }}>
     <Text style={{fontSize:scale(12), fontWeight:800}}>Tell us a little About you.</Text>
     <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Age range?</Text>
     <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>We need this for better Personalization for Worsship </Text>
     <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>content and Recommendation.</Text>
     </View>
 
-<View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+<View style={{justifyContent:'center', marginTop:scale(10),   gap:scale(15), paddingHorizontal:scale(20), width:screenWidth -40,}}>
 
     {options.map((option) => (
     <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheck(option)}  key={option}  >
@@ -199,7 +199,8 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
                   height: scale(50),
                   width:scale(270),
                   backgroundColor: 'transparent',
-                  marginTop:30,
+                
+                
                   borderWidth:0.7,
                   borderColor: selectedOption ===option ? '#2B04DB' : 'gray',
                   borderRadius:10,
@@ -226,7 +227,7 @@ const Step1 = ({ onNext,  options, navigation, selectedOption, handleCheck, scre
 
 
 
-                   <View style={{marginTop:scale(30),  flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
+                   <View style={{marginTop:scale(20),  flexDirection:'row', gap:scale(35), justifyContent:'center', alignItems:'center'}}>
                         
                    
                                      <TouchableOpacity activeOpacity={0.7} >
@@ -292,7 +293,7 @@ const Step2 = ({onPrevious, onNext,  Journeyoptions, selectedJourney, handleChec
                         
 
 
-  <View style={{  paddingHorizontal:scale(20), marginTop:scale(30)}}>
+  <View style={{  paddingHorizontal:scale(20), marginTop:scale(10)}}>
   <Text style={{fontSize:scale(12), fontWeight:800}}>What Best Describes Your</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Faith Journey?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
@@ -398,7 +399,7 @@ const Step3 = ({onPrevious, onNext,  ExperienceOptions, selectedExperience, hand
                                    </View>
 
 
-  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(20)}}>
+  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(10)}}>
   <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Worship</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Experience?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Please Select one, we will use this to Personalize </Text>
@@ -498,7 +499,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
                                    </View>
 
 
-  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(20)}}>
+  <View style={{ paddingHorizontal:scale(20),  marginTop:scale(10)}}>
   <Text style={{fontSize:scale(12), fontWeight:800}}>What is your Prefered Church</Text>
   <Text style={{fontSize:scale(12), fontWeight:800}}>Style?</Text>
   <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:scale(10)}}>Please Select one, we will use this to Personalize </Text>
@@ -507,7 +508,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
 
 
 
-  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+  <View style={{justifyContent:'center',  marginTop:scale(10), gap:scale(15), paddingHorizontal:scale(20), width:screenWidth -40,}}>
   {ChurchStyleOptions.map((option) => (
   <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckChurchStyle(option)} key={option}  >
               <View key={option}
@@ -516,7 +517,7 @@ const Step4 = ({onPrevious, onNext,  ChurchStyleOptions, selectedChurchStyle, ha
                 height: scale(50),
                 width:scale(270),
                 backgroundColor: 'transparent',
-                marginTop:30,
+               
                 borderWidth:0.7,
                 borderColor: selectedChurchStyle ===option ? '#2B04DB' : 'gray',
                 borderRadius:10,
@@ -749,7 +750,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
   <Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(-5)}}>your Feed.</Text>
   </View>
 
-  <View style={{justifyContent:'center', paddingHorizontal:scale(20), width:screenWidth -40,}}>
+  <View style={{justifyContent:'center', marginTop:scale(20), gap:scale(15), paddingHorizontal:scale(20), width:screenWidth -40,}}>
   {OftenOptions.map((option) => (
   <TouchableOpacity activeOpacity={0.7}  onPress={() => handleCheckOften(option)} key={option}  >
               <View key={option}
@@ -758,7 +759,7 @@ const Step6 = ({onPrevious, onNext,  OftenOptions, selectedOften, handleCheckOft
                 height: scale(50),
                 width:scale(270),
                 backgroundColor: 'transparent',
-                marginTop:30,
+             
                 borderWidth:0.7,
                 borderColor: selectedOften ===option ? '#2B04DB' : 'gray',
                 borderRadius:10,
