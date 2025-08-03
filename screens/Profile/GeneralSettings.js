@@ -3,11 +3,11 @@
 
 
 
-import {React, useState,  useRef, useEffect, useCallback, useMemo} from 'react'
+import { React, useState, useRef, useEffect, useCallback, useMemo } from 'react'
 
-import { useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 
-import {View, Animated, FlatList, TouchableWithoutFeedback, Pressable, Platform, Alert,  Button, ImageBackground,  Modal, ActivityIndicator, Text,  Image, TouchableOpacity, TextInput,  Dimensions, ScrollView, SafeAreaView, StyleSheet} from "react-native"
+import { View, Animated, FlatList, TouchableWithoutFeedback, Pressable, Platform, Alert, Button, ImageBackground, Modal, ActivityIndicator, Text, Image, TouchableOpacity, TextInput, Dimensions, ScrollView, SafeAreaView, StyleSheet } from "react-native"
 
 import { useEvent } from 'expo';
 
@@ -33,55 +33,183 @@ import * as Clipboard from 'expo-clipboard';
 
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
-  
-
-
-    import { MoreOrLess } from "@rntext/more-or-less";
 
 
 
+import { MoreOrLess } from "@rntext/more-or-less";
 
 
 
 
-const GeneralSettings = ()=>{
-
-
-    const navigation = useNavigation();
-
-    const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
- 
 
 
 
-    return(
+const GeneralSettings = () => {
+
+
+  const navigation = useNavigation();
+
+  const [screenWidth, setScreenWidth] = useState(Dimensions.get('window').width)
 
 
 
 
-      <View style={{flex:1}}>
-
-        <StatusBar style="dark"/>
-
-        <View style={styles.container}>
-          <View style={{   width:'100%', backgroundColor:'whitesmoke', height: scale(120)}}>
+  return (
 
 
-                 <View style={{marginTop:scale(50), gap:scale(70), flexDirection:'row', alignItems:'center', paddingHorizontal:scale(25)}}>
-                    <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Profile')}>
-                          <View style={{}}>
-                          <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
-                                 </View>
-                    </TouchableOpacity>
-                    <Text style={{fontWeight:700, fontSize:scale(15)}}>General Settings</Text>
+
+
+    <View style={{ flex: 1 }}>
+
+      <StatusBar style="dark" />
+
+      <View style={styles.container}>
+        <View style={{ width: '100%', backgroundColor: 'whitesmoke', height: scale(120) }}>
+
+
+          <View style={{ marginTop: scale(50), gap: scale(70), flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(25) }}>
+            <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('Profile')}>
+              <View style={{}}>
+                <Icon2 name="arrow-back-ios" color="black" size={scale(25)} />
+              </View>
+            </TouchableOpacity>
+
+             <View style={{position:'absolute', top:0, bottom:0, left:0,right:0, margin:'auto', alignItems:'center',justifyContent:'center'}}>
+            <Text style={{ fontWeight: 700, fontSize: scale(15) }}>General Settings</Text>
+           </View>
+
+
+          </View>
+
+
+
+
+
+
+
+
+
+        </View>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <ScrollView style={styles.headerContainer} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
+
+          <View style={{marginTop:scale(20)}}>
+
+
+            <TouchableOpacity activeOpacity={0.5} onPress={() => navigation.navigate('Privacy')}>
+
+              <View style={{ borderWidth: 0.6, borderRadius: 15, borderColor: 'gray', paddingHorizontal: scale(10), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: scale(60) }}>
+
+                <View style={{ flexDirection: 'row', gap: 15, alignItems: 'center', }}>
+                  <Icon name="shield-key-outline" color="#1E675E" size={scale(17)} />
+                  <View>
+                    <Text style={{ fontWeight: 600, fontSize: scale(10) }}>Privacy and Security</Text>
+                    <Text style={{ fontWeight: 300, fontSize: scale(9) }}>Edit your password, PIN and privacy</Text>
+                  </View>
+
+                </View>
+
+
+                <View>
+                  <Icon2 name="arrow-forward" />
                 </View>
 
 
 
-                      
+              </View>
+            </TouchableOpacity>
 
 
-             
+
+
+
+
+            <TouchableOpacity activeOpacity={0.5}>
+
+              <View style={{ borderWidth: 0.6, marginTop: scale(20), borderRadius: 15, borderColor: 'gray', paddingHorizontal: scale(10), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: scale(60) }}>
+
+                <View style={{ flexDirection: 'row', gap: 15, alignItems: 'center', }}>
+                  <Icon3 name="settings" color="#1E675E" size={scale(17)} />
+                  <View>
+                    <Text style={{ fontWeight: 600, fontSize: scale(10) }}>Notifications</Text>
+                    <Text style={{ fontWeight: 300, fontSize: scale(9) }}>Manage how you receive notification updates</Text>
+                  </View>
+
+                </View>
+
+
+                <View>
+                  <Icon2 name="arrow-forward" />
+                </View>
+
+
+
+              </View>
+            </TouchableOpacity>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <TouchableOpacity activeOpacity={0.5}>
+
+              <View style={{ borderWidth: 0.6, marginTop: scale(20), borderRadius: 15, borderColor: 'gray', paddingHorizontal: scale(10), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: scale(60) }}>
+
+                <View style={{ flexDirection: 'row', gap: 15, alignItems: 'center', }}>
+                  <Icon3 name="settings" color="#1E675E" size={scale(17)} />
+                  <View>
+                    <Text style={{ fontWeight: 600, fontSize: scale(10) }}>Preferences</Text>
+                    <Text style={{ fontWeight: 300, fontSize: scale(8) }}>Customize your preferences to see more of the results you want</Text>
+                  </View>
+
+                </View>
+
+
+                <View>
+                  <Icon2 name="arrow-forward" />
+                </View>
+
+
+
+              </View>
+            </TouchableOpacity>
+
+
 
 
           </View>
@@ -112,154 +240,31 @@ const GeneralSettings = ()=>{
 
 
 
-          <ScrollView style={styles.headerContainer} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
-            
-            <View>
 
-
-        <TouchableOpacity activeOpacity={0.5} onPress={()=>navigation.navigate('Privacy')}>
-
-                <View style={{borderWidth:0.6,  borderRadius:15, borderColor:'gray', paddingHorizontal:scale(10), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(60)}}>
-
-                    <View style={{flexDirection:'row', gap:15,  alignItems:'center',}}>
-                          <Icon name="shield-key-outline" color="#1E675E" size={scale(17)}/>
-                          <View>
-                            <Text style={{fontWeight:600, fontSize:scale(10)}}>Privacy and Security</Text>
-                            <Text style={{fontWeight:300, fontSize:scale(9)}}>Edit your password, PIN and privacy</Text>
-                          </View>
-
-                    </View>
-
-
-                      <View>
-                          <Icon2 name="arrow-forward"/>
-                    </View>
-                  
-
-
-                </View>
-         </TouchableOpacity>
-
-
-
-
-     
-         
-        <TouchableOpacity activeOpacity={0.5}>
-
-                <View style={{borderWidth:0.6, marginTop:scale(20),  borderRadius:15, borderColor:'gray', paddingHorizontal:scale(10), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(60)}}>
-
-                    <View style={{flexDirection:'row', gap:15,  alignItems:'center',}}>
-                          <Icon3 name="settings" color="#1E675E" size={scale(17)}/>
-                          <View>
-                            <Text style={{fontWeight:600, fontSize:scale(10)}}>Notifications</Text>
-                            <Text style={{fontWeight:300, fontSize:scale(9)}}>Manage how you receive notification updates</Text>
-                          </View>
-
-                    </View>
-
-
-                      <View>
-                          <Icon2 name="arrow-forward"/>
-                    </View>
-                  
-
-
-                </View>
-         </TouchableOpacity>
-
-
-
-
-
-
-
-
-
-
-
-
-
-           
-        <TouchableOpacity activeOpacity={0.5}>
-
-                <View style={{borderWidth:0.6, marginTop:scale(20),  borderRadius:15, borderColor:'gray', paddingHorizontal:scale(10), flexDirection:'row', justifyContent:'space-between', alignItems:'center', height:scale(60)}}>
-
-                    <View style={{flexDirection:'row', gap:15,  alignItems:'center',}}>
-                          <Icon3 name="settings" color="#1E675E" size={scale(17)}/>
-                          <View>
-                            <Text style={{fontWeight:600, fontSize:scale(10)}}>Preferences</Text>
-                            <Text style={{fontWeight:300, fontSize:scale(8)}}>Customize your preferences to see more of the results you want</Text>
-                          </View>
-
-                    </View>
-
-
-                      <View>
-                          <Icon2 name="arrow-forward"/>
-                    </View>
-                  
-
-
-                </View>
-         </TouchableOpacity>
-
-
-
-
-            </View>
-           
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            </ScrollView>
+        </ScrollView>
 
 
       </View>
 
 
-      <View style={{backgroundColor:'white', height:scale(45)}}>
+      <View style={{ backgroundColor: 'whitesmoke', height: scale(45) }}>
 
       </View>
 
 
-  
-    
-    
-
-  
-
-      </View>
-    
 
 
 
-      
-    )
+
+
+
+    </View>
+
+
+
+
+
+  )
 }
 
 
@@ -272,132 +277,130 @@ const styles = StyleSheet.create({
 
 
 
-     focusedInput: {
-        height: scale(40),
-        padding: 10,
-        width:scale(280),
-        borderRadius:12,
-        borderWidth: 0.6,
-       
-      },
+  focusedInput: {
+    height: scale(40),
+    padding: 10,
+    width: scale(280),
+    borderRadius: 12,
+    borderWidth: 0.6,
+
+  },
 
 
-   contentContainer: {
-   // flex: 1,
-   // padding: 14
-   
-    
-  //  alignItems: 'center',
+  contentContainer: {
+    // flex: 1,
+    // padding: 14
+
+
+    //  alignItems: 'center',
   },
 
 
 
 
 
-      btn2:{
-        height: scale(40),
-        width:scale(230),
-        backgroundColor: '#2B04DB',
-        borderWidth:0.3,
-        borderColor: 'gray',
-        borderRadius:50,
-        justifyContent:'center',
-        textAlign:'center',
-        alignItems:'center'
-      //elevation:5
-        
-
-    },
+  btn2: {
+    height: scale(40),
+    width: scale(230),
+    backgroundColor: '#2B04DB',
+    borderWidth: 0.3,
+    borderColor: 'gray',
+    borderRadius: 50,
+    justifyContent: 'center',
+    textAlign: 'center',
+    alignItems: 'center'
+    //elevation:5
 
 
+  },
 
 
 
 
- dropdownButtonStyle: {
-      width: scale(280),
-      height: scale(40),
-     // backgroundColor: '#E9ECEF',
-      marginTop:scale(20),
-      borderRadius: 12,
-      flexDirection: 'row',
-      borderWidth:0.3,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: 12,
-    },
+
+
+  dropdownButtonStyle: {
+    width: scale(280),
+    height: scale(40),
+    // backgroundColor: '#E9ECEF',
+    marginTop: scale(20),
+    borderRadius: 12,
+    flexDirection: 'row',
+    borderWidth: 0.3,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+  },
 
 
 
-     dropdownButtonStyle2: {
-      width: scale(120),
-      height: scale(45),
-     // backgroundColor: '#E9ECEF',
-      marginTop:scale(40),
-      borderRadius: 10,
-      flexDirection: 'row',
-      borderWidth:0.3,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: 12,
-    },
+  dropdownButtonStyle2: {
+    width: scale(120),
+    height: scale(45),
+    // backgroundColor: '#E9ECEF',
+    marginTop: scale(40),
+    borderRadius: 10,
+    flexDirection: 'row',
+    borderWidth: 0.3,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+  },
 
 
 
-        dropdownButtonTxtStyle2: {
-      flex: 1,
-      fontSize: scale(8),
-      fontWeight: '600',
-      color: '#151E26',
-    },
+  dropdownButtonTxtStyle2: {
+    flex: 1,
+    fontSize: scale(8),
+    fontWeight: '600',
+    color: '#151E26',
+  },
 
 
 
-    dropdownButtonTxtStyle: {
-      flex: 1,
-      fontSize: scale(12),
-      fontWeight: '400',
-      color: '#151E26',
-    },
-    dropdownButtonArrowStyle: {
-      fontSize: scale(20),
-    },
-    dropdownButtonIconStyle: {
-      fontSize: 28,
-      marginRight: 8,
-    },
-    dropdownMenuStyle: {
-      backgroundColor: '#E9ECEF',
-      borderRadius: 8,
-    },
-    dropdownItemStyle: {
-      width: '100%',
-      flexDirection: 'row',
-      paddingHorizontal: 12,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingVertical: 8,
-    },
-    dropdownItemTxtStyle: {
-      flex: 1,
-      fontSize: 18,
-      fontWeight: '500',
-      color: '#151E26',
-    },
+  dropdownButtonTxtStyle: {
+    flex: 1,
+    fontSize: scale(12),
+    fontWeight: '400',
+    color: '#151E26',
+  },
+  dropdownButtonArrowStyle: {
+    fontSize: scale(20),
+  },
+  dropdownButtonIconStyle: {
+    fontSize: 28,
+    marginRight: 8,
+  },
+  dropdownMenuStyle: {
+    backgroundColor: '#E9ECEF',
+    borderRadius: 8,
+  },
+  dropdownItemStyle: {
+    width: '100%',
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  dropdownItemTxtStyle: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: '500',
+    color: '#151E26',
+  },
 
 
-     dropdownItemTxtStyle2: {
-      flex: 1,
-      fontSize: 10,
-      fontWeight: '500',
-      color: '#151E26',
-    },
-    dropdownItemIconStyle: {
-      fontSize: 28,
-      marginRight: 8,
-    },
-
-
+  dropdownItemTxtStyle2: {
+    flex: 1,
+    fontSize: 10,
+    fontWeight: '500',
+    color: '#151E26',
+  },
+  dropdownItemIconStyle: {
+    fontSize: 28,
+    marginRight: 8,
+  },
 
 
 
@@ -417,40 +420,42 @@ const styles = StyleSheet.create({
 
 
 
-  
-
-
-    input2: {
-        height: scale(45),
-        padding: 15,
-        width:scale(300),
-        borderRadius:50,
-        borderWidth: 0.4,
-      },
 
 
 
-      
-    input3: {
-        height: scale(45),
-        padding: 15,
-        width:scale(300),
-        borderRadius:10,
-        borderWidth: 0.4,
-      },
+
+
+  input2: {
+    height: scale(45),
+    padding: 15,
+    width: scale(300),
+    borderRadius: 50,
+    borderWidth: 0.4,
+  },
 
 
 
-     input: {
+
+  input3: {
+    height: scale(45),
+    padding: 15,
+    width: scale(300),
+    borderRadius: 10,
+    borderWidth: 0.4,
+  },
+
+
+
+  input: {
     height: scale(40),
     margin: scale(12),
     borderWidth: 1,
     padding: scale(10),
-    width:scale(140),
-    borderRadius:50,
-    borderColor:'gray',
-    backgroundColor:'transparent'
-    
+    width: scale(140),
+    borderRadius: 50,
+    borderColor: 'gray',
+    backgroundColor: 'transparent'
+
 
 
   },
@@ -458,55 +463,55 @@ const styles = StyleSheet.create({
 
   video: {
     width: '100%',
-    height:scale(245),
+    height: scale(245),
   },
 
 
 
 
 
-    
 
 
-    btn:{
-       
+
+  btn: {
 
 
-        height: scale(30),
-        width:scale(150),
-        backgroundColor:'transparent',
-     //   marginTop:scale(30),
-        borderWidth:1,
-        borderColor:'white',
-        borderRadius:50,
-        justifyContent:'center',
-        alignItems:'center',
-        flexDirection:'row',
-        elevation:15
-        
 
-    }, 
+    height: scale(30),
+    width: scale(150),
+    backgroundColor: 'transparent',
+    //   marginTop:scale(30),
+    borderWidth: 1,
+    borderColor: 'white',
+    borderRadius: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    elevation: 15
+
+
+  },
 
 
 
 
   headerContainer: {
-    marginTop:scale(13),
-   // marginHorizontal: scale(10),
-    paddingHorizontal:scale(20)
+    marginTop: scale(13),
+    // marginHorizontal: scale(10),
+    paddingHorizontal: scale(20)
 
-   
+
   },
 
 
 
   animatedBox: {
-     
+
     backgroundColor: "#100076",
-    height:'150%',
+    height: '150%',
     zIndex: 0,
-  //  marginTop:40
-   
+    //  marginTop:40
+
   },
 
 
@@ -522,26 +527,26 @@ const styles = StyleSheet.create({
 
   container2: {
     flex: 1,
-   // paddingTop: 200,
-    
+    // paddingTop: 200,
+
   },
- 
+
 
 
 
   container1: {
     flex: 1,
-  
+
   },
 
 
 
-    container: {
-         flex: 1,
-      
-      },
-     
-    
+  container: {
+    flex: 1,
+
+  },
+
+
 
 
 });

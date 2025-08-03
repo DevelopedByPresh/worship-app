@@ -1,3 +1,89 @@
+
+export  const LatestData = [
+
+
+       { 
+        id: '1',
+       name:'Pray for the World Special Conference',
+       image:require('../images/event.png'),
+       time:'Thur 29 June, 09:00 pm',
+       options2 :['Virtual', 'Going',]
+       
+       },
+
+       { 
+        id: '2',
+       name:'Pray for the World Special Conference',
+       image:require('../images/event.png'),
+       time:'Thur 29 June, 09:00 pm',
+        options2 :['Podcast', 'Physical',]
+       
+       },
+
+
+     
+
+       { 
+        id: '3',
+       name:'Pray for the World Special Conference',
+       image:require('../images/event.png'),
+       time:'Thur 29 June, 09:00 pm',
+        options2 :['Live', 'Hello',]
+       
+       },
+
+
+    
+
+       { 
+        id: '4',
+       name:'Pray for the World Special Conference',
+       image:require('../images/event.png'),
+       time:'Thur 29 June, 09:00 pm',
+        options2 :['Praise', 'Give',]
+       
+       },
+
+
+    
+
+       { 
+        id: '5',
+       name:'Pray for the World Special Conference',
+       image:require('../images/event.png'),
+       time:'Thur 29 June, 09:00 pm',
+        options2 :['Join', 'Goings',]
+       
+       },
+
+
+
+   
+    ];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export  const TrendingData = [
       { 
         id: '1',

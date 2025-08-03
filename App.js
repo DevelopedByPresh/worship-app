@@ -24,13 +24,19 @@ import ResetPassword from './screens/Auth/ResetPassword';
 import ProfileSetUp from './screens/Auth/ProfileSetup';
 import Home from "./screens/dahboard/home"
 import Details from './screens/dahboard/details';
-import Donate from "./screens/Donate"
+import Request from './screens/Request';
+import Merchandize from './screens/Merchandize';
 import MyChurch from "./screens/Church/myChurch"
 import MyChurchDetails from "./screens/Church/myChurchDetails"
 import Calendar from './screens/Church/Calendar';
 import JoinSession from './screens/Church/joinSession';
 import Session from './screens/Church/session';
 import ChurchDetails from './screens/Church/churchDetails';
+
+
+import Event from './screens/events/event';
+import EventDetails from './screens/events/eventDetails';
+import EventCalendar from './screens/events/EventCalendar';
 
 
 
@@ -114,13 +120,23 @@ export default  function App() {
       <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
       <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="Details" component={Details} />
-      <Stack.Screen name="Donate" component={Donate} />
+      <Stack.Screen name="Request" component={Request} />
+      <Stack.Screen name="Merchandize" component={Merchandize} />
       <Stack.Screen name="MyChurch" component={MyChurch} />
       <Stack.Screen name="MyChurchDetails" component={MyChurchDetails} />
       <Stack.Screen name="Calendar" component={Calendar} />
       <Stack.Screen name="JoinSession" component={JoinSession} />
       <Stack.Screen name="Session" component={Session} />
       <Stack.Screen name="ChurchDetails" component={ChurchDetails} />
+
+
+
+
+
+      <Stack.Screen name="Event" component={Event} />
+      <Stack.Screen name="EventDetails" component={EventDetails} />
+      <Stack.Screen name="EventCalendar" component={EventCalendar} />
+
 
 
 

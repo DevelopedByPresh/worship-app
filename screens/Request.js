@@ -44,7 +44,7 @@ import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
 
 
-const Donate = ()=>{
+const Request = ()=>{
 
 
     const navigation = useNavigation();
@@ -73,8 +73,14 @@ const Donate = ()=>{
                           <Icon2 name="arrow-back-ios" color="black" size={scale(25)}/>
                                  </View>
                     </TouchableOpacity>
-                    <Text style={{fontWeight:700, fontSize:scale(13)}}>My Donations</Text>
-                    <Text style={{fontWeight:700, fontSize:scale(15)}}><Icon size={scale(20)} name='dots-vertical'/></Text>
+
+
+
+                          <View style={{position:'absolute', top:0, bottom:0, left:0,right:0, margin:'auto', alignItems:'center',justifyContent:'center'}}>
+                                                    <Text style={{ fontWeight: 700, fontSize: scale(15) }}>Requests</Text>
+                                        
+                                                   </View>
+                    
                 </View>
 
 
@@ -131,7 +137,8 @@ const Donate = ()=>{
 
                     <View style={{ justifyContent:'center', alignItems:'center', textAlign:'center', marginBottom:'auto', marginTop:'auto'  }}>
                             <Text style={{textAlign:'center', borderWidth:1, padding:scale(15), borderRadius:50, backgroundColor:'#2B04DB'}}><Icon name="hand-coin" color="white" size={scale(25)}/></Text>
-                            <Text style={{color:'black', marginTop:scale(10), fontWeight:600, fontSize:scale(14)}}>Donate Now</Text>
+                            <Text style={{color:'black', marginTop:scale(10), fontWeight:600, fontSize:scale(14)}}>Counselling</Text>
+                            <Text style={{color:'black', marginTop:scale(3), fontWeight:400, fontSize:scale(11)}}>Book a counselling Session</Text>
 
                     </View>
 
@@ -142,11 +149,35 @@ const Donate = ()=>{
 
 
                      <TouchableOpacity activeOpacity={0.6}>
-                  <View style={{borderWidth:0.3, width:scale(300), marginTop:scale(40),  borderRadius:15, borderColor:'gray', backgroundColor:'#D3F4EC',    height:scale(150)}}>
+                  <View style={{borderWidth:0.3, width:scale(300), marginTop:scale(20),  borderRadius:15, borderColor:'gray', backgroundColor:'#D3F4EC',    height:scale(150)}}>
 
                     <View style={{ justifyContent:'center', alignItems:'center', textAlign:'center', marginBottom:'auto', marginTop:'auto'  }}>
-                            <Text style={{textAlign:'center', borderWidth:1, padding:scale(15), borderRadius:50, backgroundColor:'#4CA5A2', borderColor:'#4CA5A2'}}><Icon name="calendar-search" color="white" size={scale(25)}/></Text>
-                            <Text style={{color:'black', marginTop:scale(10), fontWeight:600, fontSize:scale(13)}}>Donation History</Text>
+                            <Text style={{textAlign:'center', borderWidth:1, padding:scale(15), borderRadius:50, backgroundColor:'#4CA5A2', borderColor:'#4CA5A2'}}><Icon2 name="collections-bookmark" color="white" size={scale(25)}/></Text>
+                            <Text style={{color:'black', marginTop:scale(10), fontWeight:600, fontSize:scale(13)}}>Prayer</Text>
+                             <Text style={{color:'black', marginTop:scale(3), fontWeight:400, fontSize:scale(11)}}>Send in a Prayer Request</Text>
+
+                    </View>
+
+                    
+                </View>
+                           </TouchableOpacity>
+
+
+
+
+
+
+
+
+
+                           
+                     <TouchableOpacity activeOpacity={0.6}>
+                  <View style={{borderWidth:0.3, width:scale(300), marginTop:scale(20),  borderRadius:15, borderColor:'gray', backgroundColor:'#FFF9EB',    height:scale(150)}}>
+
+                    <View style={{ justifyContent:'center', alignItems:'center', textAlign:'center', marginBottom:'auto', marginTop:'auto'  }}>
+                            <Text style={{textAlign:'center', borderWidth:1, padding:scale(15), borderRadius:50, backgroundColor:'#DD6302', borderColor:'#DD6302'}}><Icon2 name="collections-bookmark" color="white" size={scale(25)}/></Text>
+                            <Text style={{color:'black', marginTop:scale(10), fontWeight:600, fontSize:scale(13)}}>Testimony</Text>
+                             <Text style={{color:'black', marginTop:scale(3), fontWeight:400, fontSize:scale(11)}}>Send in a Testimony Request</Text>
 
                     </View>
 
@@ -214,7 +245,7 @@ const Donate = ()=>{
       </View>
 
 
-      <View style={{backgroundColor:'white', height:scale(45)}}>
+      <View style={{backgroundColor:'whitesmoke', height:scale(45)}}>
 
       </View>
 
@@ -519,4 +550,4 @@ const styles = StyleSheet.create({
 });
 
 
-export default Donate
+export default Request

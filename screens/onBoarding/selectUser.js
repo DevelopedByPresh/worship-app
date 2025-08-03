@@ -37,7 +37,7 @@ const SelectUser = ()=>{
             <Text style={{color:'#FFFFFF', fontFamily:'Nunito', fontWeight:400, fontSize:scale(17), paddingVertical:10}}>How would you like to join us?</Text>
 
 
-<View style={{marginTop:scale(120), justifyContent:'center', alignItems:'center'}}>
+<View style={{marginTop:scale(80), justifyContent:'center', alignItems:'center'}}>
 
 
 
@@ -52,7 +52,7 @@ const SelectUser = ()=>{
 
 
 
-                  <View style={{marginTop:scale(30)}}>
+                  <View style={{marginTop:scale(35)}}>
 
 
 
@@ -109,8 +109,8 @@ const styles = StyleSheet.create({
 
     
     btn2:{
-        height: scale(45),
-        width:scale(290),
+        height: scale(55),
+        width:scale(270),
         backgroundColor:'#5EC4B3',
 
         borderRadius:50,
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
 
 
     btn:{
-        height: scale(45),
-        width:scale(290),
+        height: scale(55),
+        width:scale(270),
         backgroundColor:'#2B04DB',
 
         borderRadius:50,
