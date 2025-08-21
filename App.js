@@ -51,7 +51,7 @@ import EditProfile from "./screens/Profile/EditInfo"
 import store from "./store"
 import {Provider} from 'react-redux'
 
-
+import Hey from "./screens/hey"
 
 
 
@@ -146,6 +146,9 @@ export default  function App() {
       <Stack.Screen name="GeneralSettings" component={GeneralSettings} />
       <Stack.Screen name="Privacy" component={Privacy} />
       <Stack.Screen name="EditProfile" component={EditProfile} />
+
+
+      <Stack.Screen name="Hey" component={Hey} />
   
   
 

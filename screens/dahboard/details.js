@@ -1071,7 +1071,7 @@ const Details = ({ route }) => {
     <TouchableOpacity style={styles.checkboxContainer} onPress={onCheck}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
 
-        <Icon2 name={isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ? "#2B04DB" : 'gray'} size={scale(20)} />
+        <Icon2 name={isChecked ? 'check-circle' : 'radio-button-unchecked'} color={isChecked ? "#564e78ff" : 'gray'} size={scale(20)} />
         <Text style={{ fontSize: scale(8), fontWeight: 400, whiteSpace: 'nowrap' }}>{label}</Text>
       </View>
 
