@@ -23,7 +23,8 @@ import ResetPassword from './screens/Auth/ResetPassword';
 
 import ProfileSetUp from './screens/Auth/ProfileSetup';
 import Home from "./screens/dahboard/home"
-import Details from './screens/dahboard/details';
+import VideoInfo from './screens/dahboard/VideoInfo';
+import LiveStream from "./screens/dahboard/LiveStream"
 import Request from './screens/Request';
 import Merchandize from './screens/Merchandize';
 import MyChurch from "./screens/Church/myChurch"
@@ -48,10 +49,13 @@ import Privacy from "./screens/Profile/Privacy"
 import EditProfile from "./screens/Profile/EditInfo"
 
 
+
+
+
 import store from "./store"
 import {Provider} from 'react-redux'
 
-import Hey from "./screens/hey"
+
 
 
 
@@ -119,7 +123,6 @@ export default  function App() {
 
       <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
       <Stack.Screen name="Home" component={Home} />
-      <Stack.Screen name="Details" component={Details} />
       <Stack.Screen name="Request" component={Request} />
       <Stack.Screen name="Merchandize" component={Merchandize} />
       <Stack.Screen name="MyChurch" component={MyChurch} />
@@ -148,7 +151,8 @@ export default  function App() {
       <Stack.Screen name="EditProfile" component={EditProfile} />
 
 
-      <Stack.Screen name="Hey" component={Hey} />
+      <Stack.Screen name="LiveStream" component={LiveStream} />
+      <Stack.Screen name="VideoInfo" component={VideoInfo} />
   
   
 

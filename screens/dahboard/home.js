@@ -107,7 +107,7 @@ const Home = () => {
       <View>
 
 
-        <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('Details', item)}>
+        <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('VideoInfo', item)}>
 
           <View style={{ marginRight: scale(10) }} >
             <Image source={{ uri: item.image }} style={{ width: scale(200), resizeMode: 'cover', height: scale(120), }} />
@@ -604,7 +604,7 @@ const Home = () => {
                     <Text style={{ marginTop: scale(5), fontSize: scale(10) }}>Living Faith Church (LFC)</Text>
 
 
-                    <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Hey')} >
+                    <TouchableOpacity activeOpacity={0.7}  >
                       <View style={styles.btn}>
                         <Text style={{ fontSize: scale(10), color: 'white' }}>Join Live Stream</Text>
                       </View>
