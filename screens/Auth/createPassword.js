@@ -1,306 +1,217 @@
 
 
-import { StatusBar } from 'expo-status-bar';
 
-import {View, Alert, TextInput, ScrollView,   Modal,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
 
+
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useNavigation} from '@react-navigation/native';
+import { LinearGradient } from "expo-linear-gradient";
 
-import React, {useState, useEffect} from 'react'
 
 
-import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
 
-import Icon from 'react-native-vector-icons/MaterialIcons'
-import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons'
-import Icon3 from 'react-native-vector-icons/FontAwesome5'
-import Icon4 from 'react-native-vector-icons/FontAwesome'
+const PRIMARY = "#4F46E5";         
+const CHIP_BG = "#EEF2FF";
 
 
 
 
 
-const CreatePassword = ()=>{
 
-    const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
+
+
+export default function CreatePassword() {
+  
     const navigation = useNavigation()
-
-    const [visible, setVisible] = useState(true)
-    const [confirmVisible, setConfirmVisible] = useState(true)
-    const [password, setPassword] = useState('')
-    const [confirmPassword, setConfirmPassword] = useState('')
-
-
-      const [focus, setFocused] = useState(false)
-        const [focus1, setFocused1] = useState(false)
-
-
-
-    // this function changes the border color of one and sets the other one to a different color
-    
-        const handleFocus =  ()=>{
-          setFocused(true)
-          setFocused1(false)
-        }
-
-
-      // this function changes the border color of one and sets the other one to a different color
-        const handleFocus1 =  ()=>{
-          setFocused1(true)
-          setFocused(false)
-        }
-
-
-
-
-    
-      
-    
-    
-    
-    
-
-    return(
-        <SafeAreaView style={{flex:1}}>
-   <StatusBar style="dark"/>
-
-            <ScrollView >
-
-
-            <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
-
-<Text style={{paddingHorizontal:scale(15), marginBottom:scale(20)}}  onPress={()=>navigation.navigate('SignUp')}>
-    <Icon name="arrow-back-ios" size={scale(23)}  onPress={()=>navigation.navigate('SignUp')}/>
-</Text>
-
-
-<View style={{marginTop:scale(10),  flex:1, paddingHorizontal:scale(15) }}>
-<Text style={{fontSize:scale(13), fontWeight:600}}>Welcome to <Text style={{color:'#2B04DB'}}>Worsship</Text></Text>
-<Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:10}}>Create your Password to complete Account Registration.</Text>
-</View>
-
-<View style={{ width:screenWidth-40,  justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
-
-
-<View>
-
-<TextInput
-    placeholder= "Password.."
-    type="password"
-    onFocus={handleFocus}
-    style={ focus ? styles.focusedInput : styles.input}
-    secureTextEntry={visible}
-    autoCorrect={false}
-        onChangeText={text => setPassword(text)}
-        value={password }
-    />
- 
-  <Icon2  name={visible ? 'eye-off' : 'eye-outline'} style={{position:'absolute',  right:scale(10),   top:scale(13)}} size={scale(15)} onPress={()=>setVisible(!visible)} />
-
-
-</View>
-
-
-
-
-
-
-
-<View style={{marginTop:scale(20)}}>
-
-
-<TextInput
- onFocus={handleFocus1}
- style={ focus1 ? styles.focusedInput : styles.input}
-     placeholder= "confirm Password.."
-     type="password"
-     secureTextEntry={confirmVisible}
-     autoCorrect={false}
-   
-     onChangeText={text => setConfirmPassword(text)}
-       value={confirmPassword }
-       label='Confirm Password'
-    />
- 
-    <Icon2  name={confirmVisible ? 'eye-off' : 'eye-outline'} style={{position:'absolute', right:scale(10), top:scale(13)}} size={scale(15)} onPress={()=>setConfirmVisible(!confirmVisible)} />
-        <Text style={{ alignItems:'center', width:scale(200), marginTop:scale(5), marginLeft:scale(5), justifyContent:'center', fontSize:scale(8), }}>Password must be 8-20 characters, with at least 1 number, 1 letter, and 1 special Character. </Text>
-     
-   
-</View>
-
-
-
-
-
-
-
-
-</View>
-
-
-<View style={{marginTop:scale(100),   justifyContent:'center', alignItems:'center' }}>
-<TouchableOpacity activeOpacity={0.7}   onPress={()=>navigation.navigate('VerifyEmail')}>
-            <View style={styles.btn}>
-                <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Create Account</Text>
-              </View>
-              </TouchableOpacity>
-
-              </View>
-
-
-
-
-
-
-
-
-
-
-
-
-           <View style={{display:'flex', marginTop:scale(20), width:screenWidth -40,  flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
-                              <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
-                                         <View style={styles.btn4}>
-                                                                            
-                                         <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#2B04DB' }} >Already Have an Account?  Login </Text>
-                                            </View>
-                                          </TouchableOpacity>
-                                    </View>
-
-
-
-
-
-</View>
-
-            </ScrollView>
-
-
-
-
-        </SafeAreaView>
-
-   
-
-
-
-    
-      
-    )
-
-
-
-
-
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+
+
+
+
+
+
+
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: "#fff" }}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+      >
+        {/* Header */}
+        <View style={styles.header}>
+          <Ionicons name="chevron-back" size={26} color='black' />
+        </View>
+
+        {/* Title */}
+        <Text style={styles.title}>
+          Welcome to <Text style={styles.highlight}>Worsship</Text>
+        </Text>
+        <Text style={styles.subtitle}>
+          Create your password to complete your account registration.
+        </Text>
+
+        {/* Password Input */}
+        <View style={styles.inputWrapper}>
+          <TextInput
+            placeholder="Password"
+            placeholderTextColor="#aaa"
+            style={styles.input}
+            secureTextEntry={!showPassword}
+            value={password}
+            onChangeText={setPassword}
+          />
+          <TouchableOpacity
+            style={styles.eyeIcon}
+            onPress={() => setShowPassword(!showPassword)}
+          >
+            <Ionicons
+              name={showPassword ? "eye-off-outline" : "eye-outline"}
+              size={22}
+              color="#666"
+            />
+          </TouchableOpacity>
+        </View>
+
+        {/* Confirm Password Input */}
+        <View style={styles.inputWrapper}>
+          <TextInput
+            placeholder="Confirm Password"
+            placeholderTextColor="#aaa"
+            style={styles.input}
+            secureTextEntry={!showConfirmPassword}
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+          />
+          <TouchableOpacity
+            style={styles.eyeIcon}
+            onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+          >
+            <Ionicons
+              name={showConfirmPassword ? "eye-off-outline" : "eye-outline"}
+              size={22}
+              color="#666"
+            />
+          </TouchableOpacity>
+        </View>
+
+        {/* Create Account Button */}
+        <TouchableOpacity style={{ width: "100%", marginTop: 30 }} activeOpacity={0.6} onPress={()=>navigation.navigate('VerifyEmail')}>
+          <LinearGradient
+            colors={["#6C63FF", "#3A0CA3"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.button}
+          >
+            <Text style={styles.buttonText}>Create Account</Text>
+          </LinearGradient>
+        </TouchableOpacity>
+
+        {/* Login Link */}
+        <TouchableOpacity activeOpacity={0.8} style={styles.loginChip} onPress={()=>navigation.navigate('Login')}>
+                  <Text style={styles.loginChipText}>
+                    Already have an account? <Text style={{ fontWeight: "700" }}>Login</Text>
+                  </Text>
+                </TouchableOpacity>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
 }
-
-
-export default CreatePassword
-
 
 const styles = StyleSheet.create({
 
-
-
-    btn4:{
-      height: scale(35),
-      width:scale(200),
-  backgroundColor: '#F1F2FF',
-      marginTop:scale(20),
-      borderWidth:0.2,
-      borderColor: 'gray',
-      borderRadius:50,
-      justifyContent:'center',
-     
-      textAlign:'center',
-      alignItems:'center',
-      elevation:10
-      
-  
+    loginChip: {
+    alignSelf: "center",
+    marginTop: 16,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    backgroundColor: CHIP_BG,
   },
-  
-
-
-
-
-        
-  focusedInput: {
-    height: scale(40),
-   // margin:scale(12),
-    padding: 10,
-    width:scale(300),
-    borderRadius:10,
-    borderWidth: 0.6,
-    backgroundColor:'#F2F3F5',
-    elevation:10,
-    borderColor:'#2B04DB'
- 
-
+  loginChipText: {
+    color: PRIMARY,
+    fontSize: 12,
+    fontWeight: "600",
   },
 
 
 
+  container: {
+    padding: 20,
+    paddingTop: 40,
+  },
+  header: {
+    marginBottom: 20,
+    marginTop:20
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "700",
+    marginBottom: 10,
+    marginTop:30
+  },
+  highlight: {
+    color: "#3A0CA3", // Purple brand color
+  },
+  subtitle: {
+    fontSize: 14,
+    color: "#666",
+    marginBottom: 30,
+  },
+  inputWrapper: {
+    position: "relative",
+    marginBottom: 20,
+  },
+  input: {
+    width: "100%",
+    height: 50,
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    fontSize: 16,
+    backgroundColor: "#fff",
+  },
+  eyeIcon: {
+    position: "absolute",
+    right: 15,
+    top: 15,
+  },
+  button: {
+    paddingVertical: 15,
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  loginText: {
+    fontSize: 14,
+    textAlign: "center",
+    color: "#666",
+  },
+  loginLink: {
+    color: "#3A0CA3",
+    fontWeight: "600",
+  },
+});
 
-       
-    btn2:{
-        height: scale(50),
-        width:scale(270),
-        backgroundColor:'transparent',
-        marginTop:30,
-        borderWidth:0.3,
-        borderColor:'gray',
-        borderRadius:10,
-        justifyContent:'center',
-        alignItems:'center',
-        flexDirection:'row'
-     
-        //elevation:5
-        
-
-    },
-
-
-
-
-
-
-    input: {
-        height: scale(40),
-       // margin:scale(12),
-        padding: 10,
-        width:scale(300),
-        borderRadius:10,
-        borderWidth: 0.2,
-        backgroundColor:'#F2F3F5',
-        elevation:10,
-        borderColor:'gray'
-     
-
-      },
-
-
-
-
-
-
-    btn:{
-       
-
-
-        height: scale(50),
-        width:scale(280),
-        backgroundColor:'#2B04DB',
-       // marginTop:30,
-        borderWidth:0.3,
-        borderColor:'gray',
-        borderRadius:50,
-        justifyContent:'center',
-        alignItems:'center',
-        flexDirection:'row',
-        elevation:15
-        
-
-    }, 
-
-    
-})

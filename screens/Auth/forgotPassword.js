@@ -1,251 +1,335 @@
 
+import React, {useState} from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Image
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 import { StatusBar } from 'expo-status-bar';
 
-import {View, Alert, TextInput, ScrollView,   Modal,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
-
 import { useNavigation} from '@react-navigation/native';
 
-import React, {useState, useEffect} from 'react'
 
 
-import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
+ import { scale,} from 'react-native-size-matters'
+ import { LinearGradient } from "expo-linear-gradient";
 
-import Icon from 'react-native-vector-icons/MaterialIcons'
+ import Icon from 'react-native-vector-icons/MaterialIcons'
 import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons'
 import Icon3 from 'react-native-vector-icons/FontAwesome5'
 import Icon4 from 'react-native-vector-icons/FontAwesome'
 
 
 
+const PRIMARY = "#4F46E5";         
+const TEXT_DARK = "#0F0F12";
+const TEXT_MUTED = "#6B7280";
+const BORDER = "#E6E7EC";
+const INPUT_BG = "#F7F8FC";
+const CHIP_BG = "#EEF2FF";
+
+const HEADER_H = 56; 
+
+export default function ForgotPassword() {
+
+  const navigation = useNavigation()
+  const [email, setEmail] = useState('')
+  const [fullName, setFullName] = useState('')
+   const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
 
-const ForgotPassword = ()=>{
-
-    const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
-
-    const [fullName, setFullName] = useState('')
-    const [email, setEmail] = useState('')
 
 
-    
-        const navigation = useNavigation()
 
-        const [focus, setFocused] = useState(false)
+
+
+
+
+
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar style="dark"/>
+
+
+
+
+      {/* Fixed Header */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          onPress={() => navigation?.goBack?.()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
+          <Ionicons name="chevron-back" size={26} color={TEXT_DARK} />
+        </TouchableOpacity>
+      </View>
+
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        keyboardVerticalOffset={HEADER_H} // aligns with fixed header
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Title */}
+          <Text style={styles.title}>
+            Reset Password 
+          </Text>
+          <Text style={styles.subtitle}>
+            Add your Email Registered to this Account, we will {"\n"}send you a link via email to reset password
+          </Text>
+
+          {/* Inputs */}
+
+
+
             
-            
-                const handleFocus =  ()=>{
-                  setFocused(true)
-           
-                }
-    
-    
-    
-    
 
-    return(
-        <SafeAreaView style={{flex:1}}>
-   <StatusBar style="dark"/>
-
-            <ScrollView >
-
-
-            <View style={{  marginTop:scale(70),  paddingHorizontal:scale(20)}}>
-
-                <TouchableOpacity onPress={()=>navigation.navigate('Login')} activeOpacity={0.6}>
-
-                    <Text style={{   paddingHorizontal:scale(15)}}>
-           <Icon name="arrow-back-ios" size={scale(25)}  />
-              </Text>
-
-                </TouchableOpacity>
+               <View style={[styles.inputWrapper, {marginTop:20}]}>
+                    <TextInput
+                      placeholder="Email"
+                      placeholderTextColor="#aaa"
+                      style={styles.input}
+                      value={email}
+                      onChangeText={setEmail}
+                    />
+                    {email &&
+                    <TouchableOpacity
+                      style={styles.eyeIcon}
+                      onPress={() => setEmail('')}
+                    >
+                          <Icon
+                        name= "cancel"
+                        size={22}
+                        color="#666"
+                      />
+                    </TouchableOpacity>}
+                  </View>
 
 
 
-
-<View style={{marginTop:scale(50), paddingHorizontal:scale(10)  }}>
-<Text style={{fontSize:scale(13), fontWeight:800}}>Reset Password</Text>
-<Text style={{fontSize:scale(9), fontWeight:300, marginTop:scale(10)}}>Add your email registered to this Account. We will </Text>
-<Text style={{fontSize:scale(9), fontWeight:300,paddingVertical:scale(1) }}>send you a link via email to reset password </Text>
-</View>
-
-<View style={{   justifyContent:'center', alignItems:'center',  marginTop:scale(20)}}>
+                
 
 
 
+                             <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }}  onPress={()=>navigation.navigate('VerifyPassword')} >
+                                         <LinearGradient
+                                           colors={["#573EFF", "#100076"]}
+                                           start={{ x: 0, y: 0 }}
+                                           end={{ x: 1, y: 0 }}
+                                           style={styles.button}
+                                         >
+                                           <Text style={styles.buttonText}>Send</Text>
+                                         </LinearGradient>
+                                       </TouchableOpacity>
 
 
 
 
 
 
+      
 
-<View style={{marginTop:scale(10)}}>
+       
 
-<TextInput
-    type="text"
-    placeholder= 'email'
-    onFocus={handleFocus}
-    style={ focus ? styles.focusedInput : styles.input}
-      onChangeText={text => setEmail(text)}
-      value={email}
-    />
-    {email  &&
-    <Icon4 name="times-circle-o"  style={{position:'absolute', right:scale(10), top:scale(13)}} size={scale(15)} onPress={()=>setEmail('')} />}
-</View>
-
-
-
-
-
-
-</View>
-
-
-<View style={{marginTop:scale(70),  justifyContent:'center', alignItems:'center' }}>
-<TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('VerifyPassword')} >
-            <View style={styles.btn}>
-                <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Send</Text>
-              </View>
-              </TouchableOpacity>
-
-              </View>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</View>
-
-            </ScrollView>
-
-
-
-
-        </SafeAreaView>
 
    
+        
 
-
-
-    
-      
-    )
-
-
-
-
-
+          {/* Bottom spacer to match mock safe area */}
+          <View style={{ height: 16 }} />
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
 }
 
 
-export default ForgotPassword
+
+
+
+
+
+
+
+
+
+
+
 
 
 const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: "#FFFFFF" },
 
 
 
 
-        
-    focusedInput: {
-        height: scale(40),
-       // margin:scale(12),
-        padding: 10,
-        width:scale(300),
-        borderRadius:10,
-        borderWidth: 0.6,
-        backgroundColor:'#F2F3F5',
-        elevation:10,
-        borderColor:'#2B04DB'
-     
-  
-      },
+    inputWrapper: {
+    position: "relative",
+    marginBottom: 20,
+   
+  },
+  input: {
+    width: "100%",
+    height: 50,
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    fontSize: 16,
+    backgroundColor: "#fff",
+  },
+  eyeIcon: {
+    position: "absolute",
+    right: 15,
+    top: 15,
+  },
+
+
+
+    button: {
+    paddingVertical: 15,
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
 
 
 
 
+   
 
-       
-    btn2:{
-        height: scale(40),
-        width:scale(270),
-        backgroundColor:'transparent',
-        marginTop:30,
-        borderWidth:0.3,
-        borderColor:'gray',
-        borderRadius:10,
-        justifyContent:'center',
-        alignItems:'center',
-        flexDirection:'row'
-     
-        //elevation:5
-        
+  /* Fixed header */
+  header: {
+    height: HEADER_H,
+    paddingHorizontal: 18,
+    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: "rgba(0,0,0,0.05)",
+    marginTop:40
+  },
 
-    },
+  /* Scroll area */
+  scroll: {
+    paddingHorizontal: 18,
+    paddingTop: 18, // creates space below the fixed header
+  },
 
+  /* Titles */
+  title: {
+    fontSize: 22,
+    lineHeight: 28,
+    color: TEXT_DARK,
+    fontWeight: "800",
+    marginTop:30
+  },
+  brand: { color: PRIMARY, fontWeight: "800" },
+  subtitle: {
+    marginTop: 6,
+    color: TEXT_MUTED,
+    fontSize: 13,
+    lineHeight: 18,
+  },
 
+  /* Inputs */
+  // input: {
+  //   height: 48,
+  //   borderRadius: 10,
+  //   borderWidth: 1,
+  //   borderColor: BORDER,
+  //   backgroundColor: INPUT_BG,
+  //   paddingHorizontal: 14,
+  //   marginTop: 14,
+  //   fontSize: 14,
+  //   color: TEXT_DARK,
+  // },
 
-
-
-
-    input: {
-        height: scale(40),
-       // margin:scale(12),
-        padding: 10,
-        width:scale(300),
-        borderRadius:10,
-        borderWidth: 0.2,
-        backgroundColor:'#F2F3F5',
-        elevation:10,
-        borderColor:'gray'
-     
-
-      },
-
-
-    container:{
-        display:'flex',
-        justifyContent:'center',
-        alignItems:'center',
-        marginTop:30
-
-    },
-
-
-
-
-
-    btn:{
-       
-
-
-        height: scale(50),
-        width:scale(280),
-        backgroundColor:'#2B04DB',
-       // marginTop:30,
-        borderWidth:0.3,
-        borderColor:'gray',
-        borderRadius:50,
-        justifyContent:'center',
-        alignItems:'center',
-        flexDirection:'row'
-        
-
-    }, 
-
+  /* Guest chip */
+  guestChip: {
+    alignSelf: "center",
+    marginTop: 30,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    backgroundColor: CHIP_BG,
+    borderWidth: 1,
+    borderColor: "#DDE3FF",
+  },
+  guestText: {
+    fontSize: 12,
+    color: '#218073',
+    fontWeight: "700",
     
-})
+  },
+
+  /* Divider */
+  dividerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 28,
+    marginBottom: 14,
+  },
+  divider: { flex: 1, height: 1, backgroundColor: BORDER },
+  dividerLabel: {
+    marginHorizontal: 10,
+    color: TEXT_MUTED,
+    fontSize: 12,
+  },
+
+  /* Social buttons */
+  socialBtn: {
+    height: 50,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: BORDER,
+    backgroundColor: "#FFFFFF",
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    marginTop: 12,
+    justifyContent:'center',
+    width:300,
+    margin:'auto'
+  },
+  socialText: {
+    marginLeft: 12,
+    fontSize: 14,
+    color: TEXT_DARK,
+    fontWeight: "600",
+    textAlign:'center',
+    alignItems:'center'
+  },
+
+  /* Footer chip */
+  loginChip: {
+    alignSelf: "center",
+    marginTop: 16,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    backgroundColor: CHIP_BG,
+  },
+  loginChipText: {
+    color: PRIMARY,
+    fontSize: 12,
+    fontWeight: "600",
+  },
+});

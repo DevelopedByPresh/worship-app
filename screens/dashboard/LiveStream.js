@@ -1053,9 +1053,10 @@ export default function LiveStream() {
 
 
 
-  const player = useVideoPlayer(require("../../assets/videos/cece.mp4"), (player) => {
+  const player = useVideoPlayer(require("../../assets/videos/praise.mp4"), (player) => {
     player.play();
     player.loop = true;
+  
   });
 
 

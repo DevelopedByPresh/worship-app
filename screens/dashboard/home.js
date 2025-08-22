@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import {
     View,
     Text,
@@ -10,28 +10,110 @@ import {
     Image,
     ScrollView,
 } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import Feather from "react-native-vector-icons/Feather";
+import { useNavigation } from '@react-navigation/native';
+
+import Icon2 from 'react-native-vector-icons/MaterialIcons'
+import Icon3 from 'react-native-vector-icons/Octicons'
+import Icon4 from 'react-native-vector-icons/SimpleLineIcons'
+import Icon5 from 'react-native-vector-icons/FontAwesome6'
+import Icon6 from 'react-native-vector-icons/FontAwesome'
+
+
+
+const { width, height } = Dimensions.get("window");
 
 import { scale, moderateScale } from 'react-native-size-matters'
+import avatar from "../../images/avatar.png"
 
-const { width } = Dimensions.get("window");
 
-const Dash = () => {
+
+
+import { useVideoPlayer, VideoView } from 'expo-video';
+
+
+
+
+
+
+
+
+
+
+const Home = () => {
+
+    const navigation = useNavigation()
     const slideAnim = useRef(new Animated.Value(-width * 0.75)).current;
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [activeTab, setActiveTab] = useState("All");
 
+    const [isPlaying, setIsPlaying] = useState(true);
+    const [isMuted, setIsMuted] = useState(false);
+
+
+
 
     const menuItems = [
-        { icon: "video", label: "Stream Library" },
-        { icon: "calendar", label: "Events Calendar" },
-        { icon: "book", label: "Bible Study" },
-        { icon: "tune", label: "Preferences" },
+        { icon: "book-cross", label: "Stream Library" },
+        { icon: "calendar-blank-outline", label: "Events Calendar" },
+        { icon: "book-open-variant", label: "Bible Study" },
+        { icon: "steering", label: "Preferences" },
         { icon: "earth", label: "Language" },
         { icon: "cog", label: "Settings" },
         { icon: "logout", label: "Log Out" },
     ];
+
+
+
+
+    const togglePlay = () => {
+        if (isPlaying) {
+            player.pause();
+        } else {
+            player.play();
+        }
+        setIsPlaying(!isPlaying);
+    };
+
+    const toggleMute = () => {
+        player.muted = !isMuted;
+        setIsMuted(!isMuted);
+    };
+
+
+
+    const Clips = ({ item }) => {
+
+        return (
+
+            <View>
+                <TouchableOpacity activeOpacity={0.7}>
+                    <View style={{ marginRight: scale(10) }} >
+                        <Image source={{ uri: item.img }} style={{ width: scale(135), resizeMode: 'cover', height: scale(270), }} />
+                    </View>
+                    <Text style={{ fontWeight: 600, marginTop: scale(5), fontSize: scale(11) }}>{item.title}</Text>
+                    <Text style={{ fontWeight: 300, fontSize: scale(8) }}>{item.name}</Text>
+                </TouchableOpacity>
+
+                <Text style={{ position: 'absolute', top: scale(9), left: scale(10) }}>
+                    <Icon name="play-circle" size={scale(30)} color="white" />
+
+                </Text>
+            </View>
+
+
+
+
+
+        )
+    }
+
+
+
+
+
 
     const toggleDrawer = () => {
         Animated.timing(slideAnim, {
@@ -49,6 +131,7 @@ const Dash = () => {
         {
             id: "1",
             title: "Youth Conference",
+            desc: 'living Faith Church',
             img: "https://images.unsplash.com/flagged/photo-1557896279-080cb03b9ca6?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cGFzdG9ycyUyMHByZWFjaGluZ3xlbnwwfHwwfHx8MA%3D%3D",
             time: "3:05:10",
         },
@@ -56,17 +139,20 @@ const Dash = () => {
         {
             id: "2",
             title: "Shiloh 2025",
+            desc: 'House on the rock assembly',
             img: "https://plus.unsplash.com/premium_photo-1663047020313-3e6761f63502?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cGFzdG9ycyUyMHByZWFjaGluZ3xlbnwwfHwwfHx8MA%3D%3D",
             time: "2:30:45",
         },
         {
             id: "3",
             title: "Sunday Service",
+            desc: 'Salvation ministries international',
             img: "https://media.istockphoto.com/id/1443625215/photo/black-congregation-attend-black-baptist-church-service.webp?a=1&b=1&s=612x612&w=0&k=20&c=Wr63qCdSUYSR3iEiZy15qXxr6d4azeIEqc5ElDsegZQ=",
             time: "1:15:20",
         },
         {
             id: "4",
+            desc: 'living Faith Church',
             title: "Youth Conference",
             img: "https://images.unsplash.com/flagged/photo-1557896279-080cb03b9ca6?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cGFzdG9ycyUyMHByZWFjaGluZ3xlbnwwfHwwfHx8MA%3D%3D",
             time: "3:05:10",
@@ -74,11 +160,37 @@ const Dash = () => {
     ];
 
     const quickAccess = [
-        { id: "1", title: "My Church", color: "#f87171", icon: "home" },
+        { id: "1", title: "My Church", color: "#f87171", icon: "home", moveTo: 'MyChurch' },
         { id: "2", title: "My Community", color: "#60a5fa", icon: "users" },
-        { id: "3", title: "Requests", color: "#34d399", icon: "message-square" },
-        { id: "4", title: "Merchandise", color: "#fbbf24", icon: "shopping-bag" },
+        { id: "3", title: "Requests", color: "#7421CF", icon: "message-square", moveTo: 'Request' },
+        { id: "4", title: "Merchandise", color: "#fbbf24", icon: "shopping-bag", moveTo: 'Merchandize' },
     ];
+
+
+
+
+    // 🎥 Local video
+    const player = useVideoPlayer(require("../../assets/videos/cece.mp4"), (p) => {
+        p.play();
+        p.loop = true;
+        p.muted = true
+    });
+
+
+
+
+    useFocusEffect(
+        useCallback(() => {
+            // Screen comes into focus → play
+            player.play();
+
+            // Screen loses focus → pause/stop
+            return () => {
+                player.pause();   // or player.stop();
+            };
+        }, [player])
+    );
+
 
     return (
         <View style={styles.container}>
@@ -95,17 +207,29 @@ const Dash = () => {
             <Animated.View style={[styles.drawer, { left: slideAnim }]}>
                 {/* Drawer Header */}
                 <View style={styles.drawerHeader}>
-                    <Image
-                        source={{ uri: "https://i.ibb.co/jykb7sn/profile.jpg" }}
-                        style={styles.profileImage}
-                    />
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.profileName}>Blessing Ola</Text>
-                        <Text style={styles.profileSubtitle}>Worshipper since 2023</Text>
+                    <View>
+                        <Image
+                            source={avatar}
+                            style={styles.profileImage}
+                        />
+
+                        <Image source={require('../../images/verify.png')} style={{ position: 'absolute', right: 5, top: 2 }} />
+                        
+
                     </View>
-                    <TouchableOpacity onPress={toggleDrawer}>
-                        <Feather name="x" size={22} color="#000" />
+
+                    
+                    <TouchableOpacity activeOpacity={0.4} onPress={() => navigation.navigate('Profile')}>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.profileName}>Blessing Ola</Text>
+                            <Text style={styles.profileSubtitle}>Worshipper since 2023</Text>
+                        </View>
+
                     </TouchableOpacity>
+
+                    {/* <TouchableOpacity onPress={toggleDrawer}>
+                        <Feather name="x" size={25} color="#000" style={{position:'absolute', left:60}} />
+                    </TouchableOpacity> */}
                 </View>
 
                 {/* Drawer Menu Items */}
@@ -121,7 +245,7 @@ const Dash = () => {
                 {/* Bottom Support Button */}
                 <View style={styles.supportWrapper}>
                     <TouchableOpacity style={styles.supportButton}>
-                        <Icon name="headset" size={20} color="#fff" />
+                        <Icon name="hand-coin" size={20} color="#fff" />
                         <Text style={styles.supportText}>Support Worsship</Text>
                     </TouchableOpacity>
                 </View>
@@ -141,10 +265,14 @@ const Dash = () => {
                                 <Text style={styles.badgeText}>5</Text>
                             </View>
                         </View>
-                        <Image
-                            source={{ uri: "https://i.ibb.co/jykb7sn/profile.jpg" }}
-                            style={styles.avatar}
-                        />
+                        <TouchableOpacity activeOpacity={0.5} onPress={() => navigation.navigate('Profile')}>
+                            <Image
+                                source={avatar}
+                                style={styles.avatar}
+                            />
+
+                        </TouchableOpacity>
+
                     </View>
                 </View>
 
@@ -182,6 +310,8 @@ const Dash = () => {
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={(item) => item.id}
                     renderItem={({ item }) => (
+                        <TouchableOpacity onPress={()=>navigation.navigate('VideoInfo', item)}>
+                  
                         <View style={styles.streamCard}>
                             <Image source={{ uri: item.img }} style={styles.streamImage} />
                             {/* Time Overlay */}
@@ -189,7 +319,10 @@ const Dash = () => {
                                 <Text style={styles.timeText}>{item.time}</Text>
                             </View>
                             <Text style={styles.streamTitle}>{item.title}</Text>
+                            <Text style={{ fontWeight: 300, fontSize: 12 }}>{item.desc}</Text>
                         </View>
+                                  
+                        </TouchableOpacity>
                     )}
                 />
 
@@ -236,6 +369,7 @@ const Dash = () => {
                 <View style={styles.quickAccessContainer}>
                     {quickAccess.map((item) => (
                         <TouchableOpacity
+                            onPress={() => navigation.navigate(item.moveTo)}
                             key={item.id}
                             style={[styles.quickCard, { backgroundColor: item.color }]}
                         >
@@ -246,33 +380,105 @@ const Dash = () => {
                 </View>
 
                 {/* Weekly Stream */}
-                <Text style={[styles.sectionTitle, { marginTop: 30 }]}>Weekly Stream</Text>
-                <Image
-                    source={{ uri: "https://i.ibb.co/wWwLWYw/weekly-service.jpg" }}
-                    style={styles.weeklyImage}
-                />
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+
+                    <Text style={[styles.sectionTitle, { marginTop: 30 }]}>Weekly Stream</Text>
+                    <View style={{ flexDirection: 'row', gap: scale(5), alignItems: 'center', justifyContent: 'center' }} >
+                        <Text style={{ fontWeight: '700', fontSize: scale(13), color: '#2B04DB' }}>More</Text>
+                        <Icon2 name="arrow-forward-ios" size={scale(15)} color='#2B04DB' />
+
+                    </View>
+                </View>
+
+
+                <View style={styles.videoContainer}>
+                    <View>
+
+
+                        <VideoView
+                            style={{ width: "100%", height: "100%" }}
+                            player={player}
+                            contentFit="cover"
+                            nativeControls={false}
+                        />
+
+
+                        <TouchableOpacity activeOpacity={0.4} onPress={togglePlay}>
+                            <View style={{ position: 'absolute', bottom: 120, left: 10 }} >
+                                <Icon name={isPlaying ? "pause-circle" : "play-circle"} size={scale(30)} color="white" />
+                            </View>
+
+                        </TouchableOpacity>
+
+
+                        <TouchableOpacity activeOpacity={0.4} onPress={toggleMute}>
+                            <View style={{ position: 'absolute', bottom: 10, right: 10 }}>
+                                <Icon3 name={isMuted ? "unmute" : "mute"} size={scale(20)} color="white" />
+                            </View>
+
+                        </TouchableOpacity>
+
+
+                    </View>
+
+                </View>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                 {/* Clips */}
-                <Text style={styles.sectionTitle}>Clips</Text>
-                <FlatList
-                    data={streams}
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    keyExtractor={(item) => item.id}
-                    renderItem={({ item }) => (
-                        <View style={styles.clipCard}>
-                            <Image source={{ uri: item.img }} style={styles.clipImage} />
-                            <Text style={styles.clipTitle}>{item.title}</Text>
-                        </View>
-                    )}
-                />
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: scale(10) }}>
+
+                    <Text style={[styles.sectionTitle, { marginTop: 30 }]}>Clips</Text>
+                    <View style={{ flexDirection: 'row', gap: scale(5), alignItems: 'center', justifyContent: 'center' }} >
+                        <Text style={{ fontWeight: '700', fontSize: scale(13), color: '#2B04DB' }}>More</Text>
+                        <Icon2 name="arrow-forward-ios" size={scale(15)} color='#2B04DB' />
+
+                    </View>
+                </View>
+                <View style={{ marginBottom: 40 }}>
+
+
+                    <FlatList
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        data={streams}
+                        renderItem={({ item }) => <Clips item={item}
+                            keyExtractor={(item) => item.id}
+                        />} />
+                </View>
+
             </ScrollView>
+
+            <View style={{ backgroundColor: 'white', height: 45 }}></View>
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: "#fff" },
+
+    videoContainer: {
+        width: "100%",
+        height: height * 0.2,
+        backgroundColor: "#000",
+    },
 
 
 
@@ -321,21 +527,25 @@ const styles = StyleSheet.create({
         alignItems: "center",
         backgroundColor: "#fff",
         paddingHorizontal: 15,
-        paddingVertical: 20,
+        paddingVertical: 70,
         borderBottomWidth: 1,
         borderBottomColor: "#eee",
+        gap:10,
+        
+       
     },
     profileImage: { width: 50, height: 50, borderRadius: 25, marginRight: 10 },
     profileName: { color: "#000", fontSize: 16, fontWeight: "bold" },
     profileSubtitle: { color: "#666", fontSize: 12 },
-    menuContainer: { marginTop: 20, paddingHorizontal: 15 },
+    menuContainer: { marginTop: 40, paddingHorizontal: 15, },
     menuItem: {
         flexDirection: "row",
         alignItems: "center",
         marginBottom: 20,
+        paddingVertical: 10
     },
     menuText: { color: "#fff", marginLeft: 15, fontSize: 14 },
-    supportWrapper: { marginTop: "auto", paddingHorizontal: 15, paddingBottom: 20 },
+    supportWrapper: { marginTop: "auto", paddingHorizontal: 15, paddingBottom: 100 },
     supportButton: { flexDirection: "row", alignItems: "center" },
     supportText: { color: "#fff", marginLeft: 10, fontSize: 14 },
 
@@ -411,7 +621,7 @@ const styles = StyleSheet.create({
     /* Time Overlay */
     timeOverlay: {
         position: "absolute",
-        bottom: 30,
+        bottom: 60,
         right: 8,
         backgroundColor: "#2CA08E",
         paddingHorizontal: 6,
@@ -440,4 +650,4 @@ const styles = StyleSheet.create({
     clipTitle: { fontSize: 12, fontWeight: "600" },
 });
 
-export default Dash;
+export default Home;

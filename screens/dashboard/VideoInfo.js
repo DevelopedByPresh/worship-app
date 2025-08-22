@@ -18,12 +18,20 @@ import { useFocusEffect } from "@react-navigation/native";
 import MCI from "react-native-vector-icons/MaterialCommunityIcons";
 import MI from "react-native-vector-icons/MaterialIcons";
 import FA6 from "react-native-vector-icons/FontAwesome6";
+import Icon2 from "react-native-vector-icons/Octicons";
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 
 const { width, height } = Dimensions.get("window");
 
-export default function VideoInfo() {
+
+
+
+
+
+export default function VideoInfo({route}) {
+
+  const item = route.params
 
   const  navigation = useNavigation()
 
@@ -32,7 +40,7 @@ export default function VideoInfo() {
 
 
   // 🎥 Local video
-  const player = useVideoPlayer(require("../../assets/videos/cece.mp4"), (p) => {
+  const player = useVideoPlayer(require("../../assets/videos/praise.mp4"), (p) => {
     p.play();
     p.loop = true;
   });
@@ -97,7 +105,7 @@ export default function VideoInfo() {
           style={styles.gradientOverlay}
         >
           <View style={{flexDirection:'row',justifyContent:'space-between'}}>
-              <Text style={styles.titleOnVideo}>The Experience ‘25</Text>
+              <Text style={styles.titleOnVideo}>{item?.title}</Text>
 
                  <TouchableOpacity activeOpacity={0.8} onPress={openMenu}>
               <MCI name="dots-vertical" size={20} color="#fff" />
@@ -218,7 +226,7 @@ export default function VideoInfo() {
         <View style={styles.drawerList}>
           <MenuItem icon={<MI name="share" size={20} color="#fff" />} label="Share" />
           <MenuItem
-            icon={<MCI name="bookmark-multiple-outline" size={20} color="#fff" />}
+            icon={<Icon2 name="download" size={20} color="#fff" />}
             label="Save for later"
           />
           <MenuItem icon={<MCI name="volume-mute" size={20} color="#fff" />} label="Mute" />
