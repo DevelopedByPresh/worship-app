@@ -604,7 +604,7 @@ const Home = () => {
                     <Text style={{ marginTop: scale(5), fontSize: scale(10) }}>Living Faith Church (LFC)</Text>
 
 
-                    <TouchableOpacity activeOpacity={0.7}  >
+                    <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Dash')} >
                       <View style={styles.btn}>
                         <Text style={{ fontSize: scale(10), color: 'white' }}>Join Live Stream</Text>
                       </View>

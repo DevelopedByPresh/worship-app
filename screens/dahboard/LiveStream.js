@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   View,
   TextInput,
@@ -13,6 +13,7 @@ import {
   SafeAreaView,
   Modal
 } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { LinearGradient } from "expo-linear-gradient";
 import { scale } from "react-native-size-matters";
@@ -889,6 +890,8 @@ export default function LiveStream() {
 
   const [hearts, setHearts] = useState([]);
   const [toasts, setToasts] = useState([]);
+  const [floatingComments, setFloatingComments] = useState([]);
+
   const [controlsVisible, setControlsVisible] = useState(true);
   const controlsTimeout = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -909,6 +912,8 @@ export default function LiveStream() {
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("Pay with Card");
     const [accept, setAccept] = useState(null)
 
+    const [commentText, setCommentText] = useState(null)
+
 
 
     const category = ["One-time", "Weekly", "Monthly",];
@@ -919,6 +924,23 @@ export default function LiveStream() {
     const CardList = ['Access Bank', 'First Bank', 'UBA', 'Fidelity Bank']
     const AcceptList = ['yes',]
     const [modalVisible, setModalVisible] = useState(false);
+
+
+
+    const addComment = (text) => {
+  if (!text.trim()) return;
+
+  const id = Date.now();
+  setFloatingComments((prev) => [...prev, { id, text }]);
+
+  // Auto remove after 3s
+  setTimeout(() => {
+    setFloatingComments((prev) => prev.filter((c) => c.id !== id));
+  }, 3000);
+};
+
+
+
 
 
 
@@ -1038,6 +1060,21 @@ export default function LiveStream() {
 
 
 
+    useFocusEffect(
+    useCallback(() => {
+      // Screen comes into focus → play
+      player.play();
+
+      // Screen loses focus → pause/stop
+      return () => {
+        player.pause();   // or player.stop();
+      };
+    }, [player])
+  );
+
+
+
+
   // floating hearts
   const spawnHeart = (emoji) => {
     const id = Date.now() + Math.random();
@@ -1107,6 +1144,47 @@ export default function LiveStream() {
       setControlsVisible(false);
     }, 3000);
   };
+
+
+
+
+  function AnimatedComment({ text }) {
+  const translateY = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(translateY, {
+        toValue: -150,
+        duration: 3000,
+        useNativeDriver: true,
+      }),
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 3000,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, []);
+
+  return (
+    <Animated.View
+      style={{
+        position: "absolute",
+        bottom: 80, // just above input box
+        left: 20,
+        transform: [{ translateY }],
+        opacity,
+        backgroundColor: "rgba(0,0,0,0.6)",
+        paddingHorizontal: 10,
+        paddingVertical: 6,
+        borderRadius: 12,
+      }}
+    >
+      <Text style={{ color: "#fff" }}>{text}</Text>
+    </Animated.View>
+  );
+}
 
 
 
@@ -1240,6 +1318,15 @@ export default function LiveStream() {
           );
         })}
       </View>
+
+
+      
+
+      {floatingComments.map((comment) => (
+     <AnimatedComment key={comment.id} text={comment.text} />
+    ))}
+
+
 
       {/* Reactions */}
       <View style={styles.reactionsRow}>
@@ -1775,18 +1862,48 @@ export default function LiveStream() {
             bottom: scale(50),
           }}
         >
-          <TouchableOpacity activeOpacity={0.7} onPress={CommentDrawer}>
+
+{/* 
+<View style={styles.commentBox}>
+  <TextInput
+    style={styles.commentInput}
+    placeholder="Add a comment..."
+    placeholderTextColor="#999"
+    value={commentText}
+    onChangeText={setCommentText}
+  />
+  <TouchableOpacity
+    style={styles.sendBtn}
+    onPress={() => {
+      addComment(commentText);
+      setCommentText("");
+    }}
+  >
+    <Text style={{ color: "#fff" }}>Send</Text>
+  </TouchableOpacity>
+</View> */}
+
+
+  
+
+
+
+          <View>
             <TextInput
               style={styles.input}
-              onChangeText={onChangeText}
-              value={text}
+            //  onChangeText={onChangeText}
+             // value={text}
               placeholder="Comment..."
-              editable={false}
+             // editable={false}
               placeholderTextColor={"white"}
+               value={commentText}
+              onChangeText={setCommentText}
             />
-          </TouchableOpacity>
+            {/* <Icon name='send'/> */}
+          
+          </View> 
 
-          <TouchableOpacity activeOpacity={0.7}>
+          <TouchableOpacity activeOpacity={0.7} onPress={CommentDrawer}>
             <Icon name="bookmark-box-multiple-outline" color="gray" size={scale(17)} />
           </TouchableOpacity>
 
@@ -1822,6 +1939,46 @@ export default function LiveStream() {
 
 
 const styles = StyleSheet.create({
+
+
+
+
+
+
+
+commentBox: {
+  position: "absolute",
+  bottom: 0,
+  left: 0,
+  right: 0,
+  flexDirection: "row",
+  alignItems: "center",
+  padding: 10,
+  backgroundColor: "rgba(0,0,0,0.6)",
+},
+commentInput: {
+  flex: 1,
+  backgroundColor: "#222",
+  color: "#fff",
+  paddingHorizontal: 10,
+  paddingVertical: 6,
+  borderRadius: 20,
+  marginRight: 8,
+},
+sendBtn: {
+  backgroundColor: "#2563eb",
+  paddingHorizontal: 16,
+  paddingVertical: 8,
+  borderRadius: 20,
+},
+
+
+
+
+
+
+
+
 
 
    viewersPill: {

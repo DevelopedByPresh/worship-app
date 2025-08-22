@@ -25,6 +25,7 @@ import ProfileSetUp from './screens/Auth/ProfileSetup';
 import Home from "./screens/dahboard/home"
 import VideoInfo from './screens/dahboard/VideoInfo';
 import LiveStream from "./screens/dahboard/LiveStream"
+import Dash from "./screens/dahboard/dash"
 import Request from './screens/Request';
 import Merchandize from './screens/Merchandize';
 import MyChurch from "./screens/Church/myChurch"
@@ -153,6 +154,7 @@ export default  function App() {
 
       <Stack.Screen name="LiveStream" component={LiveStream} />
       <Stack.Screen name="VideoInfo" component={VideoInfo} />
+      <Stack.Screen name="Dash" component={Dash} />
   
   
 

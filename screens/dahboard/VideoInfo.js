@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { scale } from "react-native-size-matters";
+import { useFocusEffect } from "@react-navigation/native";
 
 import MCI from "react-native-vector-icons/MaterialCommunityIcons";
 import MI from "react-native-vector-icons/MaterialIcons";
@@ -35,6 +36,21 @@ export default function VideoInfo() {
     p.play();
     p.loop = true;
   });
+
+
+
+    useFocusEffect(
+    useCallback(() => {
+      // Screen comes into focus → play
+      player.play();
+
+      // Screen loses focus → pause/stop
+      return () => {
+        player.pause();   // or player.stop();
+      };
+    }, [player])
+  );
+
 
   // Slide-out menu
   const [menuOpen, setMenuOpen] = useState(false);
