@@ -26,6 +26,8 @@ import Home from './screens/dashboard/home';
 import VideoInfo from './screens/dashboard/VideoInfo';
 import LiveStream from "./screens/dashboard/LiveStream"
 import Request from './screens/Request';
+
+
 import Merchandize from './screens/Merchandize/Merchandize';
 import ChurchStore from './screens/Merchandize/churchStore'
 import StoreDetails from "./screens/Merchandize/storeDetails"
@@ -36,6 +38,9 @@ import Cart from "./screens/Merchandize/cart"
 import ProductDetails from "./screens/Merchandize/productDetails"
 import Checkout from './screens/Merchandize/checkout';
 import OrderConfirmed from "./screens/Merchandize/orderConfirmed"
+import EmptyCart from './screens/Merchandize/emptyCart';
+
+
 import MyChurch from "./screens/Church/myChurch"
 import MyChurchDetails from "./screens/Church/myChurchDetails"
 import Calendar from './screens/Church/Calendar';
@@ -56,6 +61,15 @@ import SupportWorrship from "./screens/Profile/supportWorrship"
 import GeneralSettings from "./screens/Profile/GeneralSettings"
 import Privacy from "./screens/Profile/Privacy"
 import EditProfile from "./screens/Profile/EditInfo"
+
+
+
+import Community from './screens/Community/community'
+import AllGroups from "./screens/Community/allGroups"
+import MyGroups from "./screens/Community/myGroups"
+import GroupEvents from "./screens/Community/groupEvents"
+import GroupDiscussions from "./screens/Community/groupDiscussions"
+import GroupLeadership from './screens/Community/groupLeaderShip'
 
 
 
@@ -165,6 +179,7 @@ export default  function App() {
       <Stack.Screen name="Cart" component={Cart} />
       <Stack.Screen name="Checkout" component={Checkout} />
       <Stack.Screen name="OrderConfirmed" component={OrderConfirmed} />
+      <Stack.Screen name="EmptyCart" component={EmptyCart} />
 
 
 
@@ -177,14 +192,26 @@ export default  function App() {
 
 
 
-
+    {/* profile */}
       <Stack.Screen name="Profile" component={Profile} />
       <Stack.Screen name="SupportWorrship" component={SupportWorrship} />
       <Stack.Screen name="GeneralSettings" component={GeneralSettings} />
       <Stack.Screen name="Privacy" component={Privacy} />
       <Stack.Screen name="EditProfile" component={EditProfile} />
 
+     
 
+
+
+
+      {/* community */}
+
+     <Stack.Screen name="Community" component={Community} />
+     <Stack.Screen name="AllGroups" component={AllGroups} />
+     <Stack.Screen name="MyGroups" component={MyGroups} />
+     <Stack.Screen name="GroupEvents" component={GroupEvents} />
+     <Stack.Screen name="GroupDiscussions" component={GroupDiscussions} />
+     <Stack.Screen name="GroupLeadership" component={GroupLeadership} />
    
   
   

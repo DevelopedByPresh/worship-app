@@ -48,6 +48,7 @@ export default function Cart() {
       image:
         "https://images.unsplash.com/photo-1676742427408-7c0a98a75675?w=400&auto=format&fit=crop&q=60",
     },
+
   ]);
 
   const suggestions = [
@@ -65,6 +66,25 @@ export default function Cart() {
       price: 12000,
       image:
         "https://plus.unsplash.com/premium_photo-1703113592039-4ed08300ed5c?w=400",
+    },
+
+
+        {
+      id: "3",
+      name: "Sing my soul shirt",
+      store: "Daystar store",
+      price: 10500,
+      image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500",
+    },
+
+
+
+        {
+      id: "4",
+      name: "Sing my soul shirt",
+      store: "Daystar store",
+      price: 10500,
+      image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500",
     },
   ];
 

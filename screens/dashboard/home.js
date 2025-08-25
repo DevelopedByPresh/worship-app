@@ -161,7 +161,7 @@ const Home = () => {
 
     const quickAccess = [
         { id: "1", title: "My Church", color: "#f87171", icon: "home", moveTo: 'MyChurch' },
-        { id: "2", title: "My Community", color: "#60a5fa", icon: "users" },
+        { id: "2", title: "My Community", color: "#60a5fa", icon: "users", moveTo:'Community' },
         { id: "3", title: "Requests", color: "#7421CF", icon: "message-square", moveTo: 'Request' },
         { id: "4", title: "Merchandise", color: "#fbbf24", icon: "shopping-bag", moveTo: 'Merchandize' },
     ];

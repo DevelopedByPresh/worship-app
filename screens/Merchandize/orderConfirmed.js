@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 export default function OrderConfirmed() {
 
 
+const navigation = useNavigation()
 
 
 
@@ -26,12 +27,11 @@ export default function OrderConfirmed() {
 
 
 
-
-
-
-    
   return (
     <View style={styles.container}>
+
+
+
       {/* Illustration */}
       <Image
         source={require('../../images/conf.png')}
@@ -50,25 +50,22 @@ export default function OrderConfirmed() {
     
 
       <TouchableOpacity
+        style={styles.trackBtn}
+        onPress={() => navigation.navigate("EmptyCart")}
+      >
+        <Text style={styles.trackText}>Track Order</Text>
+      </TouchableOpacity>
+
+
+       <TouchableOpacity
         style={styles.continueBtn}
-       // onPress={() => navigation.navigate("Home")} // navigate back home
+        onPress={() => navigation.navigate("EmptyCart")} 
       >
         <Text style={styles.continueText}>Continue Shopping</Text>
       </TouchableOpacity>
 
 
-        <TouchableOpacity
-        activeOpacity={0.8}
-      >
-        <LinearGradient
-          colors={["#573EFF", "#100076"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.trackBtn}
-        >
-          <Text style={styles.trackText}>Track Order</Text>
-        </LinearGradient>
-      </TouchableOpacity>
+   
     </View>
   );
 }
@@ -107,6 +104,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#573EFF",
     alignItems: "center",
+    backgroundColor:'#573EFF'
   },
   trackText: {
     color: "#fff",
@@ -120,6 +118,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#573EFF",
     alignItems: "center",
+    marginTop:20
   },
   continueText: {
     color: "#573EFF",

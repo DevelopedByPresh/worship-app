@@ -132,7 +132,7 @@ export default function WishList() {
 
   const renderProduct = ({ item }) => (
 
-    <TouchableOpacity onPress={()=>navigation.navigate('ProductDetails')}>
+    <TouchableOpacity onPress={()=>navigation.navigate('ProductDetails')} activeOpacity={0.8}>
 
             <View style={styles.productCard}>
       {item.discount && (
@@ -158,7 +158,7 @@ export default function WishList() {
   );
 
   const renderWishlist = ({ item }) => (
-    <TouchableOpacity onPress={()=>navigation.navigate('ProductDetails')}>
+    <TouchableOpacity onPress={()=>navigation.navigate('ProductDetails')} activeOpacity={0.8}>
 
            <View style={styles.wishlistSection}>
       {/* Section Header */}
