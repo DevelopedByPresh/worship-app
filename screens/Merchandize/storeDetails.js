@@ -24,7 +24,7 @@ const bannerSlides = [
     title: "Get ready the\nChristian way",
     subtitle: "Specially designed for you!",
     cta: "Shop now",
-    image:require('../images/cloth1.png')
+    image:require('../../images/laugh.png')
 
   },
   {
@@ -32,14 +32,14 @@ const bannerSlides = [
     title: "Faith apparel",
     subtitle: "Fresh drops this week",
     cta: "Shop now",
-     image:require('../images/cloth4.png')
+     image:require('../../images/data.png')
   },
   {
     id: "b3",
     title: "Modest & comfy",
     subtitle: "Curated picks for you",
     cta: "Shop now",
-    image:require('../images/cloth5.png')
+    image:require('../../images/cloth5.png')
   },
 ];
 
@@ -129,7 +129,9 @@ const trendingItems = [
 ];
 
 /* ---------- Screen ---------- */
-export default function ChurchMerchandiseScreen() {
+export default function StoreDetails({route}) {
+
+    const item = route.params
 
   const navigation = useNavigation()
   const [active, setActive] = useState(0);
@@ -150,7 +152,7 @@ export default function ChurchMerchandiseScreen() {
 
 
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Church Merchandise</Text>
+          <Text style={styles.headerTitle}>{item?.name}</Text>
         </View>
         <View style={styles.headerRight}>
           <Ionicons name="search-outline" size={22} color="#111" />
@@ -159,7 +161,7 @@ export default function ChurchMerchandiseScreen() {
       </View>
 
       {/* Greeting row */}
-      <View style={styles.greetingRow}>
+      {/* <View style={styles.greetingRow}>
         <View>
           <Text style={styles.hello}>Hello Blessing,</Text>
           <Text style={styles.subHello}>Shop your favorite items here</Text>
@@ -168,7 +170,7 @@ export default function ChurchMerchandiseScreen() {
           <Ionicons name="heart-outline" size={22} color="#111" />
           <Ionicons name="cart-outline" size={22} color="#111" />
         </View>
-      </View>
+      </View> */}
 
       {/* Banner carousel */}
       <View style={{ paddingHorizontal: H_PADDING }}>
@@ -202,19 +204,36 @@ export default function ChurchMerchandiseScreen() {
 
       {/* Shop by Store */}
    {/* Shop by Store */}
-<Text style={styles.sectionTitle}>Shop by Store</Text>
+ <View style={styles.sectionHeader}>
+   
+         <Text style={styles.sectionTitle}>Shop by Category</Text>
+
+     <TouchableOpacity onPress={()=>navigation.navigate('Category')}>
+        <Text style={styles.seeAll}>See all</Text>
+        </TouchableOpacity>
+      </View>
 <View style={styles.storeRow}>
   <TouchableOpacity style={styles.storeCard} activeOpacity={0.85}>
     <Text style={styles.storeEmoji}>👌</Text>
     <Text style={styles.storeLabel}>Just for you</Text>
   </TouchableOpacity>
 
-  <TouchableOpacity style={styles.storeCard} activeOpacity={0.85}>
+  <TouchableOpacity style={styles.storeCard} activeOpacity={0.85} onPress={()=>navigation.navigate('ChurchStore')}>
     <Image
       source={{ uri: "https://img.icons8.com/color/96/000000/t-shirt.png" }} // simple shirt icon
       style={styles.storeIcon}
     />
-    <Text style={styles.storeLabel}>Church Stores</Text>
+    <Text style={styles.storeLabel}>New Arrivals</Text>
+  </TouchableOpacity>
+
+
+
+   <TouchableOpacity style={styles.storeCard} activeOpacity={0.85} onPress={()=>navigation.navigate('ChurchStore')}>
+    <Image
+      source={require('../../images/books.png')} // simple shirt icon
+      style={styles.storeIcon}
+    />
+    <Text style={styles.storeLabel}>Books</Text>
   </TouchableOpacity>
 </View>
 

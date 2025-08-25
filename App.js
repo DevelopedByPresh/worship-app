@@ -26,7 +26,16 @@ import Home from './screens/dashboard/home';
 import VideoInfo from './screens/dashboard/VideoInfo';
 import LiveStream from "./screens/dashboard/LiveStream"
 import Request from './screens/Request';
-import Merchandize from './screens/Merchandize';
+import Merchandize from './screens/Merchandize/Merchandize';
+import ChurchStore from './screens/Merchandize/churchStore'
+import StoreDetails from "./screens/Merchandize/storeDetails"
+import Category from './screens/Merchandize/category';
+import CreateWishlist from "./screens/Merchandize/createWishList"
+import WishList from "./screens/Merchandize/wishList"
+import Cart from "./screens/Merchandize/cart"
+import ProductDetails from "./screens/Merchandize/productDetails"
+import Checkout from './screens/Merchandize/checkout';
+import OrderConfirmed from "./screens/Merchandize/orderConfirmed"
 import MyChurch from "./screens/Church/myChurch"
 import MyChurchDetails from "./screens/Church/myChurchDetails"
 import Calendar from './screens/Church/Calendar';
@@ -103,6 +112,8 @@ export default  function App() {
     <NavigationContainer>
 
     <Stack.Navigator screenOptions={{headerShown: false}}>
+
+      {/* onBoarding */}
       <Stack.Screen name="SplashScreen1" component={SplashScreen1} />
       <Stack.Screen name="SplashScreen2" component={SplashScreen2} />
       <Stack.Screen name="Swiper1" component={Swiper1} />
@@ -110,7 +121,7 @@ export default  function App() {
       <Stack.Screen name="SelectUser" component={SelectUser} />
 
 
-
+      {/* Auth */}
       <Stack.Screen name="SignUp" component={SignUp} />
       <Stack.Screen name="CreatePassword" component={CreatePassword} />
       <Stack.Screen name="Login" component={Login} />
@@ -118,13 +129,22 @@ export default  function App() {
       <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
       <Stack.Screen name="VerifyPassword" component={VerifyPassword} />
       <Stack.Screen name="ResetPassword" component={ResetPassword} />
+       <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
 
 
 
-      <Stack.Screen name="ProfileSetUp" component={ProfileSetUp} />
+      {/* Home */}
       <Stack.Screen name="Home" component={Home} />
-      <Stack.Screen name="Request" component={Request} />
-      <Stack.Screen name="Merchandize" component={Merchandize} />
+       <Stack.Screen name="LiveStream" component={LiveStream} />
+      <Stack.Screen name="VideoInfo" component={VideoInfo} />
+      
+
+       {/* Request */}
+       <Stack.Screen name="Request" component={Request} />
+
+
+
+      {/* church */}
       <Stack.Screen name="MyChurch" component={MyChurch} />
       <Stack.Screen name="MyChurchDetails" component={MyChurchDetails} />
       <Stack.Screen name="Calendar" component={Calendar} />
@@ -134,8 +154,22 @@ export default  function App() {
 
 
 
+    {/* Merchandize */}
+      <Stack.Screen name="Merchandize" component={Merchandize} />
+      <Stack.Screen name="ChurchStore" component={ChurchStore} />
+      <Stack.Screen name="StoreDetails" component={StoreDetails} />
+      <Stack.Screen name="Category" component={Category} />
+      <Stack.Screen name="CreateWishlist" component={CreateWishlist} />
+      <Stack.Screen name="WishList" component={WishList} />
+      <Stack.Screen name="ProductDetails" component={ProductDetails} />
+      <Stack.Screen name="Cart" component={Cart} />
+      <Stack.Screen name="Checkout" component={Checkout} />
+      <Stack.Screen name="OrderConfirmed" component={OrderConfirmed} />
 
 
+
+
+      {/* Event */}
       <Stack.Screen name="Event" component={Event} />
       <Stack.Screen name="EventDetails" component={EventDetails} />
       <Stack.Screen name="EventCalendar" component={EventCalendar} />
@@ -151,8 +185,7 @@ export default  function App() {
       <Stack.Screen name="EditProfile" component={EditProfile} />
 
 
-      <Stack.Screen name="LiveStream" component={LiveStream} />
-      <Stack.Screen name="VideoInfo" component={VideoInfo} />
+   
   
   
 

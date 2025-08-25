@@ -88,7 +88,8 @@ const ProfileSetUp = () => {
 
   // --- config
   const stepsConfig = useMemo(
-    () => [
+    () => 
+      [
       { key: "age", layout: "list", titleLines: ["Tell us a little About you.", "What is your Age range?"], bodyLines: ["We need this for better Personalization for Worsship", "content and Recommendation."], options: ["Under 18", "18 -34", "35 - 44", "45 - 64", "65+"], searchable: false, minSelect: 1 },
       { key: "journey", layout: "list", titleLines: ["What Best Describes Your", "Faith Journey?"], bodyLines: ["Please Select one, we will use this to Personalize", "your Feed."], options: ["I'm new to Faith", "I'm Growing in Faith", "I'm deeply Committed to Faith"], searchable: false, minSelect: 1 },
       { key: "experience", layout: "list", titleLines: ["What is your Prefered Worship", "Experience?"], bodyLines: ["You can select multiple, we will use this to personalize", "your Feed."], options: ["Live Streaming Sermons", "Worship Music and Choir Sessions", "Bible Study and Devotionals"], searchable: false, minSelect: 1 },
