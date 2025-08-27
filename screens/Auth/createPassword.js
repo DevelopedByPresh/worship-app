@@ -3,7 +3,7 @@
 
 
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -13,10 +13,17 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  ActivityIndicator
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation} from '@react-navigation/native';
 import { LinearGradient } from "expo-linear-gradient";
+
+import { ClearMessage, ClearError, SignUpUser } from "../../slices/SignUpSlice"
+import { useSelector, useDispatch } from 'react-redux';
+
+import Toast from 'react-native-toast-message';
+import { useNetInfo, NetInfoState } from "@react-native-community/netinfo";
 
 
 
@@ -31,13 +38,109 @@ const CHIP_BG = "#EEF2FF";
 
 
 
-export default function CreatePassword() {
+export default function CreatePassword({route}) {
+
+  const items = route.params
+
+
+
+  const dispatch = useDispatch()
   
+      const internetState = useNetInfo();
     const navigation = useNavigation()
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [confirmError, setConfirmError] = useState('')
+
+
+      const error = useSelector((state) => state.signUp?.error)
+  const message = useSelector((state) => state.signUp?.message)
+  const loading = useSelector((state) => state.signUp?.loading)
+
+  console.log(error, 'here e')
+  console.log(message, 'here m')
+
+
+
+
+
+  
+  useEffect(() => {
+    if (error) {
+      Toast.show({
+        type: "error",
+        text1: "🚫   Sign up Failed",
+        text2: error || confirmError,
+        position: "top",
+        visibilityTime: 4000,
+        topOffset: 70,
+      });
+      dispatch(ClearError());
+      setConfirmError('')
+    }
+  }, [error, confirmError]);
+
+
+  useEffect(() => {
+    if (message) {
+      Toast.show({
+        type: "success",
+        text1: "✅   Account Created Successfully",
+        text2: message,
+        position: "top",
+        visibilityTime: 4000,
+        topOffset: 70,
+      });
+      dispatch(ClearMessage());
+      navigation.navigate("VerifyEmail"); 
+    }
+  }, [message]);
+
+
+
+
+   const HandleSubmit = (e) => {
+ 
+       const fullName = items.fullName
+      const email = items.email
+    const data = { email, fullName, password }
+
+    console.log(data)
+
+    if (password !== confirmPassword) {
+      setConfirmError("Passwords don't match!")
+    } else if (internetState.isConnected === false) {
+      Alert.alert(
+        "No Internet Connection!",
+        "Please check your Internet Connection.",
+        [{ text: "Okay" }]
+      );
+
+    } else {
+      dispatch(SignUpUser(data))
+    }
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -120,7 +223,7 @@ export default function CreatePassword() {
             end={{ x: 1, y: 0 }}
             style={styles.button}
           >
-            <Text style={styles.buttonText}>Create Account</Text>
+            <Text style={styles.buttonText}> {loading ? <ActivityIndicator size="small" color="white" /> : 'Create Account'}</Text>
           </LinearGradient>
         </TouchableOpacity>
 
@@ -131,6 +234,8 @@ export default function CreatePassword() {
                   </Text>
                 </TouchableOpacity>
       </ScrollView>
+
+        <Toast />
     </KeyboardAvoidingView>
   );
 }

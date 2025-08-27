@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     position: 'absolute',
-    bottom: scale(150),
+    bottom: scale(160),
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   },
   btnWrapper: {
     position: 'absolute',
-    bottom: scale(60),
+    bottom: scale(80),
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

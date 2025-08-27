@@ -1,5 +1,5 @@
 
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
   SafeAreaView,
   View,
@@ -10,7 +10,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
-  Image
+  Image,
+  Alert,
+  ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -29,6 +31,13 @@ import Icon3 from 'react-native-vector-icons/FontAwesome5'
 import Icon4 from 'react-native-vector-icons/FontAwesome'
 
 
+import { ClearMessage, ClearError, LoginUser } from "../../slices/LoginSlice"
+import { useSelector, useDispatch } from 'react-redux';
+
+import Toast from 'react-native-toast-message';
+import { useNetInfo, NetInfoState } from "@react-native-community/netinfo";
+
+
 
 const PRIMARY = "#4F46E5";         
 const TEXT_DARK = "#0F0F12";
@@ -41,15 +50,78 @@ const HEADER_H = 56;
 
 export default function Login() {
 
+    const dispatch = useDispatch()
+      const internetState = useNetInfo();
+
   const navigation = useNavigation()
   const [email, setEmail] = useState('')
-  const [fullName, setFullName] = useState('')
    const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
 
+      const error = useSelector((state) => state.login?.error)
+  const message = useSelector((state) => state.login?.message)
+  const loading = useSelector((state) => state.login?.loading)
 
 
+
+
+
+
+
+
+  
+  useEffect(() => {
+    if (error) {
+      Toast.show({
+        type: "error",
+        text1: "🚫   Login Failed",
+        text2: error,
+        position: "top",
+        visibilityTime: 4000,
+        topOffset: 70,
+      });
+      dispatch(ClearError());
+    }
+  }, [error]);
+
+
+  useEffect(() => {
+    if (message) {
+      Toast.show({
+        type: "success",
+        text1: "Welcome Back!",
+        text2: message,
+        position: "top",
+        visibilityTime: 3000,
+        topOffset: 70,
+      });
+      dispatch(ClearMessage());
+      navigation.navigate("Home"); // optional redirect on success
+    }
+  }, [message]);
+
+
+
+
+
+    const HandleSubmit = (e) => {
+
+    const data = { email, password }
+    if (internetState.isConnected === false) {
+      Alert.alert(
+        "No Internet Connection!",
+        " Please check your Internet Connection.",
+        [{ text: "Okay" }]
+      );
+
+
+    } else {
+      dispatch(LoginUser(data))
+    }
+
+
+  }
 
 
 
@@ -89,7 +161,7 @@ export default function Login() {
             Welcome Back <Text style={styles.brand}>Precious</Text>
           </Text>
           <Text style={styles.subtitle}>
-            Login into your Account to Enjoy our Amazing {"\n"}Features
+            Log into your Account to Enjoy our Amazing {"\n"}Features
           </Text>
 
           {/* Inputs */}
@@ -150,14 +222,14 @@ export default function Login() {
 
 
 
-                             <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }}  onPress={()=>navigation.navigate('Home')} >
+                             <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }}  onPress={HandleSubmit} >
                                          <LinearGradient
                                            colors={["#573EFF", "#100076"]}
                                            start={{ x: 0, y: 0 }}
                                            end={{ x: 1, y: 0 }}
                                            style={styles.button}
                                          >
-                                           <Text style={styles.buttonText}>Log in</Text>
+                                           <Text style={styles.buttonText}>{loading ? <ActivityIndicator size="small" color="white" /> : 'Login'}</Text>
                                          </LinearGradient>
                                        </TouchableOpacity>
 
@@ -184,6 +256,8 @@ export default function Login() {
           <View style={{ height: 16 }} />
         </ScrollView>
       </KeyboardAvoidingView>
+
+         <Toast />
     </SafeAreaView>
   );
 }

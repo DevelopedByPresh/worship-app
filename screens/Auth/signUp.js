@@ -1,5 +1,5 @@
 
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
   SafeAreaView,
   View,
@@ -24,6 +24,9 @@ import Icon4 from 'react-native-vector-icons/FontAwesome'
 
  import { scale,} from 'react-native-size-matters'
  import { useNavigation} from '@react-navigation/native';
+ 
+ import Toast from 'react-native-toast-message'
+ import { useNetInfo, NetInfoState } from "@react-native-community/netinfo";
 
 
 
@@ -48,16 +51,64 @@ import { LinearGradient } from "expo-linear-gradient";
 export default function SignUp() {
 
   const navigation = useNavigation()
+     const internetState = useNetInfo()
 
     const [email, setEmail] = useState('')
     const [fullName, setFullName] = useState('')
 
+    const [error, setError] = useState('')
+
+    console.log(error)
 
 
 
 
+      
+      useEffect(() => {
+        if (error) {
+          Toast.show({
+            type: "error",
+            text1: "🚫  Failed",
+            text2: error,
+            position: "top",
+            visibilityTime: 4000,
+            topOffset: 70,
+          });
+          setError('')
+        }
+      }, [error]);
 
 
+
+  
+
+    
+    
+    
+    
+        const HandleNext = (e) => {
+
+          if(email === '' && fullName === ''){
+            setError('Full Name and Email  are  required!')
+          }
+    
+      
+       else if(internetState.isConnected === false) {
+          Alert.alert(
+            "No Internet Connection!",
+            " Please check your Internet Connection.",
+            [{ text: "Okay" }]
+          );
+    
+    
+        } else {
+          const data = {email, fullName}
+          navigation.navigate('CreatePassword', data)
+        }
+    
+    
+      }
+    
 
 
 
@@ -154,7 +205,7 @@ export default function SignUp() {
 
 
 
-                 <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }} onPress={()=>navigation.navigate('CreatePassword')}>
+                 <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }} onPress={HandleNext}>
                           <LinearGradient
                             colors={["#573EFF", "#100076"]}
                             start={{ x: 0, y: 0 }}
@@ -204,6 +255,7 @@ export default function SignUp() {
           <View style={{ height: 16 }} />
         </ScrollView>
       </KeyboardAvoidingView>
+        <Toast />
     </SafeAreaView>
   );
 }

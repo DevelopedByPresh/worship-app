@@ -129,9 +129,9 @@ const EditProfile = () => {
 
 
           <View style={{ marginTop: scale(50), gap: scale(65), flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(25) }}>
-            <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('Profile')}>
+            <TouchableOpacity  onPress={() => navigation.navigate('Profile')}>
               <View style={{}}>
-                <Icon2 name="arrow-back-ios" color="black" size={scale(25)} />
+                <Icon2 name="arrow-back-ios" color="black" size={scale(20)} />
               </View>
             </TouchableOpacity>
             <Text style={{ fontWeight: 700, fontSize: scale(15) }}>Edit Personal Info</Text>
@@ -386,7 +386,7 @@ const EditProfile = () => {
       </View>
 
 
-      <View style={{ backgroundColor: 'white', height: scale(45) }}>
+      <View style={{  height: scale(45) }}>
 
       </View>
 

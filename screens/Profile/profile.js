@@ -70,9 +70,9 @@ const Profile = () => {
 
 
           <View style={{ marginTop: scale(50), gap: scale(90), flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(25) }}>
-            <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('Home')}>
+            <TouchableOpacity  onPress={() => navigation.navigate('Home')}>
               <View style={{}}>
-                <Icon2 name="arrow-back-ios" color="black" size={scale(25)} />
+                <Icon2 name="arrow-back-ios" color="black" size={scale(20)} />
               </View>
             </TouchableOpacity>
         <View style={{position:'absolute', top:0, bottom:0, left:0,right:0, margin:'auto', alignItems:'center',justifyContent:'center'}}>
@@ -94,28 +94,9 @@ const Profile = () => {
                     <Image source={require('../../images/avatar.png')} style={{ width: scale(50), height: scale(50), borderRadius: 50 }} />
                   </View>
 
-                  <Text
-                    style={{
-                      position: 'absolute',
-                      borderColor: '#100076',
-                      borderWidth: 1.5,
-                      borderStyle: 'dashed',
-                      fontSize: scale(10),
-                      left: scale(33),
-                      top: scale(-10),
-                      backgroundColor: 'white',
-                      width: scale(19),
-                      height: scale(19),
-                      color: 'white',
-                      borderRadius: 50,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      textAlign: 'center'
-                    }}
-                  >
-                    <Icon size={scale(17)} name="check-bold" style={{ color: '#100076', textAlign: 'center' }} />
+                  
+                               <Image source={require('../../images/verify.png')} style={{ position: 'absolute', right: scale(-5), bottom:scale(30),  }} />
 
-                  </Text>
 
                 </View>
               </TouchableOpacity>

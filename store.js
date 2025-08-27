@@ -1,11 +1,13 @@
 import {configureStore} from '@reduxjs/toolkit'
 
-import AuthSlice from './slices/AuthSlice';
+import SignUpSlice from './slices/SignUpSlice';
+import LoginSlice from "./slices/LoginSlice"
 
 
 const store = configureStore({
     reducer:{
-        auth:AuthSlice
+        signUp:SignUpSlice,
+        login:LoginSlice
     }
 })
 

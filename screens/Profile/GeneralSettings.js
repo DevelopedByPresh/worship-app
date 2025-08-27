@@ -70,7 +70,7 @@ const GeneralSettings = () => {
           <View style={{ marginTop: scale(50), gap: scale(70), flexDirection: 'row', alignItems: 'center', paddingHorizontal: scale(25) }}>
             <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('Profile')}>
               <View style={{}}>
-                <Icon2 name="arrow-back-ios" color="black" size={scale(25)} />
+                <Icon2 name="arrow-back-ios" color="black" size={scale(20)} />
               </View>
             </TouchableOpacity>
 

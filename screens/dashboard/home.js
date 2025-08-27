@@ -56,13 +56,13 @@ const Home = () => {
 
 
     const menuItems = [
-        { icon: "book-cross", label: "Stream Library" },
-        { icon: "calendar-blank-outline", label: "Events Calendar" },
-        { icon: "book-open-variant", label: "Bible Study" },
-        { icon: "steering", label: "Preferences" },
-        { icon: "earth", label: "Language" },
-        { icon: "cog", label: "Settings" },
-        { icon: "logout", label: "Log Out" },
+        { icon: "book-cross", label: "Stream Library", moveTo:'Home' },
+        { icon: "calendar-blank-outline", label: "Events Calendar", moveTo:'Home' },
+        { icon: "book-open-variant", label: "Bible Study", moveTo:'Home' },
+        { icon: "steering", label: "Preferences", moveTo:'Home' },
+        { icon: "earth", label: "Language", moveTo:'Home' },
+        { icon: "cog", label: "Settings", moveTo:'Home' },
+        { icon: "logout", label: "Log Out",  moveTo:'Login' },
     ];
 
 
@@ -235,7 +235,7 @@ const Home = () => {
                 {/* Drawer Menu Items */}
                 <View style={styles.menuContainer}>
                     {menuItems.map((item, index) => (
-                        <TouchableOpacity key={index} style={styles.menuItem}>
+                        <TouchableOpacity key={index} style={styles.menuItem} onPress={()=>navigation.navigate(item.moveTo)}>
                             <Icon name={item.icon} size={22} color="#fff" />
                             <Text style={styles.menuText}>{item.label}</Text>
                         </TouchableOpacity>
