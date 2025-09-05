@@ -46,7 +46,7 @@ export const LoginUser = createAsyncThunk('LoginUser', async(data, {rejectWithVa
  
     }).catch((error)=>{
 
-       // console.log(error.response.data.message)
+        console.log(error.response.data)
 
         
        
@@ -58,6 +58,10 @@ export const LoginUser = createAsyncThunk('LoginUser', async(data, {rejectWithVa
  
         }
            else if(error?.response?.status === 502){
+            return rejectWithValue({ message: 'Network error, Please try again later!'})
+
+        }
+            else if(error?.response?.status === 500){
             return rejectWithValue({ message: 'Network error, Please try again later!'})
 
         }

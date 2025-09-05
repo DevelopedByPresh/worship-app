@@ -75,7 +75,7 @@ export default function Login() {
     if (error) {
       Toast.show({
         type: "error",
-        text1: "🚫   Login Failed",
+         text1: "Log in Failed" + " " + '🚫' + ' ' ,
         text2: error,
         position: "top",
         visibilityTime: 4000,

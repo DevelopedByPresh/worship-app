@@ -1,329 +1,6 @@
 
 
-// import { StatusBar } from 'expo-status-bar';
-
-// import {View, Alert, TextInput, ScrollView,   Modal,  TouchableOpacity, StyleSheet, Text,  Dimensions, ImageBackground, Image, SafeAreaView}from 'react-native';
-
-// import { useNavigation} from '@react-navigation/native';
-
-// import React, {useState, useEffect} from 'react'
-// import { OtpInput } from "react-native-otp-entry";
-
-
-// import { scale, verticalScale, moderateScale } from 'react-native-size-matters'
-
-// import Icon from 'react-native-vector-icons/MaterialIcons'
-// import Icon2 from 'react-native-vector-icons/MaterialCommunityIcons'
-// import Icon3 from 'react-native-vector-icons/FontAwesome5'
-// import Icon4 from 'react-native-vector-icons/FontAwesome'
-
-
-
-
-
-// const VerifyPassword = ()=>{
-
-//     const [screenWidth, setScreenWidth]  = useState(Dimensions.get('window').width)
-
-//     const [otp, onChangeOtp] = useState('');
-
-
-
-
-    
-//         const navigation = useNavigation()
-    
-    
-    
-    
-
-//     return(
-//         <SafeAreaView style={{flex:1}}>
-//    <StatusBar style="dark"/>
-
-//             <ScrollView >
-
-
-//             <View style={{  marginTop:scale(80),  paddingHorizontal:scale(20)}}>
-
-//               <TouchableOpacity onPress={()=>navigation.navigate('ForgotPassword')} activeOpacity={0.6}>
-
-// <Text style={{paddingHorizontal:scale(20)}} >
-//     <Icon name="arrow-back-ios" size={scale(25)} />
-// </Text>
-
-//     </TouchableOpacity>
-
-
-// <View style={{marginTop:scale(30),    paddingHorizontal:scale(20)}}>
-// <Text style={{fontSize:scale(13), fontWeight:800}}>We sent a Code</Text>
-// <Text style={{fontSize:scale(9), fontWeight:300, paddingVertical:scale(5)}}>We sent a 4 digit code to your email to reset Password. </Text>
-
-// </View>
-
-// <View style={{   justifyContent:'center', alignItems:'center', flex:1,  marginTop:scale(20)}}>
-
-
-
-
-
-
-
-
-// </View>
-
-
-
-
-// <View style={{marginTop:scale(30),  paddingHorizontal:scale(20) }}>
-// <TouchableOpacity activeOpacity={0.7} >
-//             <View style={styles.btn2}>
-//                 <Text style={{fontSize:scale(10), fontWeight:'bold', color:'black'}}>preciousatmyworsship@gmail.com  </Text>
-//                 <Icon name="edit" size={scale(12)} />
-//               </View>
-//               </TouchableOpacity>
-
-//               </View>
-
-
-//               <View style={{marginTop:scale(15)}}>
-//               <OtpInput
-//             numberOfDigits={4}
-//             value={otp} 
-//             onTextChange={(text) => onChangeOtp(text)}
-//             type="numeric"
-
-
-//             theme={{
-//               containerStyle: styles.container1,
-//               pinCodeContainerStyle: styles.pinCodeContainer,
-//               pinCodeTextStyle: styles.pinCodeText,
-//               focusStickStyle: styles.focusStick,
-//               focusedPinCodeContainerStyle: styles.activePinCodeContainer,
-//               filledPinCodeContainerStyle: styles.filledPinCodeContainer,
-//             }}
-          
-//           />
-
-//           </View>
-
-
-
-
-
-
-
-
-
-      
-
-
-
-// <View style={{display:'flex', marginTop:scale(40),   flexDirection:'row', alignItems:'center', justifyContent:'center',  gap:10}}>
-//           <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('Login')} >
-//                                         <View style={styles.btn4}>
-                                                                           
-//                                         <Text style={{fontSize:scale(9), fontWeight:'bold', color:'#2B04DB' }} >Didn't receive a code? Request Again </Text>
-//                                            </View>
-//                                          </TouchableOpacity>
-
-
-//           </View>
-
-
-
-
-
-
-// <View style={{marginTop:scale(40),   flex:1, justifyContent:'center', alignItems:'center' }}>
-// <TouchableOpacity activeOpacity={0.7} onPress={()=>navigation.navigate('ResetPassword')} >
-//             <View style={styles.btn}>
-//                 <Text style={{fontSize:scale(14), fontWeight:'bold', color:'white'}}>Verify</Text>
-//               </View>
-//               </TouchableOpacity>
-
-//               </View>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// </View>
-
-//             </ScrollView>
-
-
-
-
-//         </SafeAreaView>
-
-   
-
-
-
-    
-      
-//     )
-
-
-
-
-
-// }
-
-
-// export default VerifyPassword
-
-
-// const styles = StyleSheet.create({
-
-
-
-
-//   btn4:{
-//     height: scale(35),
-//     width:scale(205),
-//     backgroundColor: '#F1F2FF',
-//    // backgroundColor: '#aaa7ff',
-//     marginTop:scale(20),
-//     borderWidth:0.2,
-//     borderColor: 'gray',
-//     borderRadius:50,
-//     justifyContent:'center',
-   
-//     textAlign:'center',
-//     alignItems:'center',
-//   elevation:5
-    
-
-// },
-
-
-
-
-    
-//   filledPinCodeContainer:{
-//     borderColor:'black'
-
-
-// },
-// activePinCodeContainer:{
-// borderColor:'#2B04DB'
-// },
-
-// focusStick:{
-// height:15,
-// backgroundColor:'#2B04DB'
-
-// },
-
-// container1:{
- 
-//   justifyContent:'center',
-//   alignItems:'center',
-// gap:20,
-//   marginTop:20,
-//   elevation:20
-  
-//   },
-
-// pinCodeContainer:{
-// height:50,
-
-
-// },
-// pinCodeText:{
-// fontSize:20
-
-// },
-
-
-
-
-
-       
-//     btn2:{
-//         height: scale(30),
-//         width:scale(200),
-//         backgroundColor:'#F1F2FF',
-//         borderRadius:50,
-//         justifyContent:'center',
-//         alignItems:'center',
-//         flexDirection:'row'
-     
-//         //elevation:5
-        
-
-//     },
-
-
-
-
-
-
-
-//     container:{
-//         display:'flex',
-//         justifyContent:'center',
-//         alignItems:'center',
-//         marginTop:30
-
-//     },
-
-
-
-
-
-//     btn:{
-       
-
-
-//         height: scale(50),
-//         width:scale(280),
-//         backgroundColor:'#2B04DB',
-//        // marginTop:30,
-//         borderWidth:0.3,
-//         borderColor:'gray',
-//         borderRadius:50,
-//         justifyContent:'center',
-//         alignItems:'center',
-//         flexDirection:'row'
-        
-
-//     }, 
-
-    
-// })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
   SafeAreaView,
   View,
@@ -334,7 +11,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
-  Image
+  Image,
+  Alert,
+   ActivityIndicator
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -354,6 +33,11 @@ import Icon3 from 'react-native-vector-icons/FontAwesome5'
 import Icon4 from 'react-native-vector-icons/FontAwesome'
 
 import { OtpInput } from "react-native-otp-entry";
+import { useSelector, useDispatch } from "react-redux";
+
+import { VerifyUser, ClearError, ClearMessage } from "../../slices/verifyEmailSlice";
+import Toast from 'react-native-toast-message';
+import { useNetInfo, NetInfoState } from "@react-native-community/netinfo";
 
 
 
@@ -366,15 +50,101 @@ const CHIP_BG = "#EEF2FF";
 
 const HEADER_H = 56; 
 
-export default function VerifyEmail() {
+export default function VerifyEmail({route}) {
 
+  const item = route.params
+const dispatch = useDispatch()
+const internetState = useNetInfo();
   const navigation = useNavigation()
+
   const [email, setEmail] = useState('')
   const [fullName, setFullName] = useState('')
    const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
         const [otp, onChangeOtp] = useState('');
+
+
+          const error = useSelector((state) => state.VerifyEmail?.error)
+      const message = useSelector((state) => state.VerifyEmail?.message)
+      const loading = useSelector((state) => state.VerifyEmail?.loading)
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+        
+        useEffect(() => {
+          if (error ) {
+            Toast.show({
+              type: "error",
+              text1: "Email Verification Failed" + " " + '🚫' + ' ' ,
+              text2:  error,
+              position: "top",
+              visibilityTime: 4000,
+              topOffset: 70,
+            });
+            dispatch(ClearError());
+         
+          }
+        }, [error]);
+      
+      
+        useEffect(() => {
+          if (message) {
+            Toast.show({
+              type: "success",
+              text1: "✅   Successfully",
+              text2: message,
+              position: "top",
+              visibilityTime: 4000,
+              topOffset: 70,
+            });
+      
+            setTimeout(()=>{
+                  dispatch(ClearMessage());
+            navigation.navigate("ProfileSetUp"); 
+      
+            },2000)
+        
+          }
+        }, [message]);
+      
+      
+      
+      
+         const HandleSubmit = () => {
+       
+            const email = item
+          const data = { otp,  email, }
+      
+          console.log(data)
+      
+         if (internetState.isConnected === false) {
+            Alert.alert(
+              "No Internet Connection!",
+              "Please check your Internet Connection.",
+              [{ text: "Okay" }]
+            );
+      
+          } else {
+            dispatch(VerifyUser(data))
+          }
+      
+      
+      
+      
+      
+        }
+      
 
 
 
@@ -418,7 +188,7 @@ export default function VerifyEmail() {
                      Welcome To <Text style={styles.brand}>Worsship</Text>
                    </Text>
           <Text style={styles.subtitle}>
-            Verify your email with the 4 digit code sent to {'\n'}your email
+            Verify your email with the 6 digit code sent to {'\n'}your email
           </Text>
 
           {/* Inputs */}
@@ -429,7 +199,7 @@ export default function VerifyEmail() {
 <View style={{marginTop:scale(30),  paddingHorizontal:scale(20) }}>
 <TouchableOpacity activeOpacity={0.7} >
             <View style={styles.btn2}>
-                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'black'}}>preciousatmyworsship@gmail.com  </Text>
+                <Text style={{fontSize:scale(10), fontWeight:'bold', color:'black'}}>{item || ''} </Text>
                 <Icon name="edit" size={scale(12)} />
               </View>
               </TouchableOpacity>
@@ -439,7 +209,7 @@ export default function VerifyEmail() {
 
               <View style={{marginTop:scale(15)}}>
               <OtpInput
-            numberOfDigits={4}
+            numberOfDigits={6}
             value={otp} 
             onTextChange={(text) => onChangeOtp(text)}
             type="numeric"
@@ -467,14 +237,14 @@ export default function VerifyEmail() {
 
 
 
-                             <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }}  onPress={()=>navigation.navigate('ProfileSetUp')} >
+                             <TouchableOpacity activeOpacity={0.6} style={{ width: "100%", marginTop: 30 }}  onPress={HandleSubmit} >
                                          <LinearGradient
                                            colors={["#573EFF", "#100076"]}
                                            start={{ x: 0, y: 0 }}
                                            end={{ x: 1, y: 0 }}
                                            style={styles.button}
                                          >
-                                           <Text style={styles.buttonText}>Verify</Text>
+                                           <Text style={styles.buttonText}>{loading ? <ActivityIndicator size="small" color="white" /> : 'Verify'}</Text>
                                          </LinearGradient>
                                        </TouchableOpacity>
 
@@ -497,10 +267,13 @@ export default function VerifyEmail() {
             </Text>
           </TouchableOpacity>
 
-          {/* Bottom spacer to match mock safe area */}
+        
           <View style={{ height: 16 }} />
         </ScrollView>
+
       </KeyboardAvoidingView>
+      
+          <Toast />
     </SafeAreaView>
   );
 }

@@ -28,26 +28,31 @@ export const SignUpUser = createAsyncThunk('signUp', async(data, {rejectWithValu
 
     const response = await axios(config).then((response)=>{
 
-        console.log(response.data.message)
+        console.log(response.data)
       
              
-        return  response.data.message
+        return  response.data
  
     }).catch((error)=>{
-        console.log(error.response)
+    //    console.log(error.response.data,'hhhh')
     
       
  
-           if(error?.response?.status === 401){
-         return rejectWithValue({ message: error?.response?.data?.message } )
+           if(error?.response?.status === 400){
+         return rejectWithValue({ message: error?.response?.data?.message || 'Bad Request' } )
  
         }
 
         else if(error?.response?.status === 409){
-            return rejectWithValue({ message: error?.response?.data?.message})
+            return rejectWithValue({ message: error?.response?.data})
 
         }
           else if(error?.response?.status === 502){
+            return rejectWithValue({ message: 'Network error, Please try again later!'})
+
+        }
+
+           else if(error?.response?.status === 500){
             return rejectWithValue({ message: 'Network error, Please try again later!'})
 
         }
@@ -56,6 +61,37 @@ export const SignUpUser = createAsyncThunk('signUp', async(data, {rejectWithValu
 
     return response
 })
+
+
+
+// export const SignUpUser = createAsyncThunk('signUp',  async (data, { rejectWithValue }) => {
+//     try {
+//       const response = await axios.post(
+//         `${BaseUrl}/auth/register`,
+//         data,
+//         { headers: { 'Content-Type': 'application/json' } }
+//       );
+      
+//       console.log(response.data.message);
+//       return response.data.message;
+//     } catch (error) {
+//       console.log(error.response?.data);
+
+//       if (error.response?.status === 400) {
+//         return rejectWithValue({ message: error.response.data?.message || 'Bad Request' });
+//       } else if (error.response?.status === 401) {
+//         return rejectWithValue({ message: error.response.data?.message });
+//       } else if (error.response?.status === 409) {
+//         return rejectWithValue({ message: error.response.data?.message });
+//       } else if (error.response?.status === 502) {
+//         return rejectWithValue({ message: 'Network error, Please try again later!' });
+//       } else {
+//         return rejectWithValue({ message: 'Unexpected error' });
+//       }
+//     }
+//   }
+// );
+
 
 
 

@@ -59,8 +59,8 @@ export default function CreatePassword({route}) {
   const message = useSelector((state) => state.signUp?.message)
   const loading = useSelector((state) => state.signUp?.loading)
 
-  console.log(error, 'here e')
-  console.log(message, 'here m')
+
+
 
 
 
@@ -68,11 +68,11 @@ export default function CreatePassword({route}) {
 
   
   useEffect(() => {
-    if (error) {
+    if (error || confirmError) {
       Toast.show({
         type: "error",
-        text1: "🚫   Sign up Failed",
-        text2: error || confirmError,
+        text1: "Sign up Failed" + " " + '🚫' + ' ' ,
+        text2:  error || confirmError,
         position: "top",
         visibilityTime: 4000,
         topOffset: 70,
@@ -93,21 +93,26 @@ export default function CreatePassword({route}) {
         visibilityTime: 4000,
         topOffset: 70,
       });
-      dispatch(ClearMessage());
-      navigation.navigate("VerifyEmail"); 
+
+      setTimeout(()=>{
+            dispatch(ClearMessage());
+      navigation.navigate("VerifyEmail", items.email); 
+
+      },2000)
+  
     }
   }, [message]);
 
 
 
 
-   const HandleSubmit = (e) => {
+   const HandleSubmit = () => {
  
        const fullName = items.fullName
       const email = items.email
-    const data = { email, fullName, password }
+    const data = { fullName,  email, password }
 
-    console.log(data)
+  
 
     if (password !== confirmPassword) {
       setConfirmError("Passwords don't match!")
@@ -159,9 +164,11 @@ export default function CreatePassword({route}) {
         keyboardShouldPersistTaps="handled"
       >
         {/* Header */}
+        <TouchableOpacity onPress={()=>navigation.navigate('SignUp')}>
         <View style={styles.header}>
           <Ionicons name="chevron-back" size={26} color='black' />
         </View>
+         </TouchableOpacity>
 
         {/* Title */}
         <Text style={styles.title}>
@@ -216,7 +223,7 @@ export default function CreatePassword({route}) {
         </View>
 
         {/* Create Account Button */}
-        <TouchableOpacity style={{ width: "100%", marginTop: 30 }} activeOpacity={0.6} onPress={()=>navigation.navigate('VerifyEmail')}>
+        <TouchableOpacity style={{ width: "100%", marginTop: 30 }} activeOpacity={0.6} onPress={HandleSubmit}>
           <LinearGradient
             colors={["#6C63FF", "#3A0CA3"]}
             start={{ x: 0, y: 0 }}
